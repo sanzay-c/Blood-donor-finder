@@ -46,15 +46,31 @@ flutter build apk --flavor dev -t lib/main_dev.dart
 flutter build apk --flavor prod -t lib/main_prod.dart
 ```
 
-Screenshots
+## 📱 Screenshots
 
-App walkthrough from onboarding to home screen:
+<p align="center">
+  <em>App walkthrough — from onboarding to home screen</em>
+</p>
 
-<div align="center">
-
-Onboarding	Language Selection	Blood Donor Profile
-<img src="https://github.com/user-attachments/assets/f71d9d26-b36d-4b79-bb61-7f714d5d894f" width="180"/>	<img src="https://github.com/user-attachments/assets/feedda4c-f74e-4df2-8cc5-5f0eb6c61873" width="180"/>	<img src="https://github.com/user-attachments/assets/c7c4f737-1fbf-4950-9620-894f2d3feadf" width="180"/>
-Donor Profile	Home Screen	Blood Donor Details
-<img src="https://github.com/user-attachments/assets/d1f75ac1-433d-4d70-9eb2-e85df7b69ef5" width="180"/>	<img src="https://github.com/user-attachments/assets/fa9b3c34-c288-440a-b4cc-8307583d795e" width="180"/>	<img src="https://github.com/user-attachments/assets/8e1c1297-59f9-4fe0-9597-32522f6fdf44" width="180"/>
-
-</div>
+<table align="center">
+  <tr>
+    <th>🚀 Onboarding</th>
+    <th>🌐 Language Selection</th>
+    <th>🩸 Blood Donor Profile</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://github.com/user-attachments/assets/f71d9d26-b36d-4b79-bb61-7f714d5d894f" width="240" alt="Onboarding screen"/></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/feedda4c-f74e-4df2-8cc5-5f0eb6c61873" width="240" alt="Language selection screen"/></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/c7c4f737-1fbf-4950-9620-894f2d3feadf" width="240" alt="Blood donor profile screen"/></td>
+  </tr>
+  <tr>
+    <th>👤 Donor Profile</th>
+    <th>🏠 Home Screen</th>
+    <th>📋 Blood Donor Details</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://github.com/user-attachments/assets/d1f75ac1-433d-4d70-9eb2-e85df7b69ef5" width="240" alt="Donor profile screen"/></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/fa9b3c34-c288-440a-b4cc-8307583d795e" width="240" alt="Home screen"/></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/8e1c1297-59f9-4fe0-9597-32522f6fdf44" width="240" alt="Blood donor details screen"/></td>
+  </tr>
+</table>
