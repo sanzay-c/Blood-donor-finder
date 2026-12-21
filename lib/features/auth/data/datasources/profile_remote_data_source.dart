@@ -1,0 +1,123 @@
+import 'package:blood_donor_finder/core/error/error_code_mapper.dart';
+import 'package:blood_donor_finder/core/error/exceptions.dart'
+    as app_exceptions;
+import 'package:blood_donor_finder/features/auth/data/models/profile_model.dart';
+import 'package:blood_donor_finder/features/auth/domain/entities/profile.dart';
+import 'package:injectable/injectable.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// Remote profile operations on `public.profiles`.
+abstract interface class ProfileRemoteDataSource {
+  Future<Profile> getMyProfile();
+
+  Future<Profile> saveMyProfile({
+    required String fullName,
+    required String phone,
+  });
+}
+
+/// Maps Supabase/Postgres errors on profile writes to coded exceptions.
+app_exceptions.AppException mapProfilePostgrestException(
+  PostgrestException exception,
+) {
+  final code = exception.code;
+  final details = '${exception.message} ${exception.details ?? ''}';
+  final lowerDetails = details.toLowerCase();
+
+  if (code == '23505' &&
+      (lowerDetails.contains('phone') ||
+          lowerDetails.contains('profiles_phone_unique'))) {
+    return app_exceptions.ServerException(
+      code: BackendErrorCode.phoneTaken,
+      message: exception.message,
+    );
+  }
+
+  if (code == '23514' &&
+      (lowerDetails.contains('phone') ||
+          lowerDetails.contains('profiles_phone_format'))) {
+    return app_exceptions.ServerException(
+      code: BackendErrorCode.phoneInvalid,
+      message: exception.message,
+    );
+  }
+
+  if (code == '42501') {
+    return app_exceptions.ServerException(
+      code: BackendErrorCode.notAllowed,
+      message: exception.message,
+    );
+  }
+
+  return app_exceptions.ServerException(
+    code: code ?? 'server_error',
+    message: exception.message,
+  );
+}
+
+/// Supabase-backed implementation of [ProfileRemoteDataSource].
+@LazySingleton(as: ProfileRemoteDataSource)
+class SupabaseProfileRemoteDataSource implements ProfileRemoteDataSource {
+  const SupabaseProfileRemoteDataSource(this._client);
+
+  static const String _columns =
+      'id, email, full_name, phone, preferred_locale';
+
+  final SupabaseClient _client;
+
+  @override
+  Future<Profile> getMyProfile() async {
+    final userId = _requireUserId();
+    try {
+      final row = await _client
+          .from('profiles')
+          .select(_columns)
+          .eq('id', userId)
+          .single();
+      return ProfileModel.fromJson(row).toEntity();
+    } on PostgrestException catch (e) {
+      throw mapProfilePostgrestException(e);
+    } on app_exceptions.AppException {
+      rethrow;
+    } catch (_) {
+      throw const app_exceptions.ServerException(
+        code: 'server_error',
+        message: 'Could not load the profile',
+      );
+    }
+  }
+
+  @override
+  Future<Profile> saveMyProfile({
+    required String fullName,
+    required String phone,
+  }) async {
+    final userId = _requireUserId();
+    try {
+      final row = await _client
+          .from('profiles')
+          .update({'full_name': fullName, 'phone': phone})
+          .eq('id', userId)
+          .select(_columns)
+          .single();
+      return ProfileModel.fromJson(row).toEntity();
+    } on PostgrestException catch (e) {
+      throw mapProfilePostgrestException(e);
+    } on app_exceptions.AppException {
+      rethrow;
+    } catch (_) {
+      throw const app_exceptions.ServerException(
+        code: 'server_error',
+        message: 'Could not save the profile',
+      );
+    }
+  }
+
+  String _requireUserId() {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) {
+      throw const app_exceptions.AuthException('No active session');
+    }
+    return userId;
+  }
+}

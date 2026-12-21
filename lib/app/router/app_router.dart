@@ -1,0 +1,166 @@
+import 'package:blood_donor_finder/app/pages/app_shell.dart';
+import 'package:blood_donor_finder/app/pages/coming_soon_page.dart';
+import 'package:blood_donor_finder/app/router/app_routes.dart';
+import 'package:blood_donor_finder/app/router/auth_route_guard.dart';
+import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
+import 'package:blood_donor_finder/features/auth/presentation/bloc/session_cubit.dart';
+import 'package:blood_donor_finder/features/auth/presentation/pages/complete_profile_page.dart';
+import 'package:blood_donor_finder/features/auth/presentation/pages/email_login_page.dart';
+import 'package:blood_donor_finder/features/auth/presentation/pages/otp_verification_page.dart';
+import 'package:blood_donor_finder/features/home/presentation/pages/home_page.dart';
+import 'package:blood_donor_finder/features/profile/presentation/pages/donor_profile_page.dart';
+import 'package:blood_donor_finder/features/profile/presentation/pages/donor_registration_page.dart';
+import 'package:blood_donor_finder/features/profile/presentation/pages/edit_donor_profile_page.dart';
+import 'package:blood_donor_finder/features/profile/presentation/pages/profile_tab_page.dart';
+import 'package:blood_donor_finder/features/request/presentation/pages/create_request_page.dart';
+import 'package:blood_donor_finder/features/request/presentation/pages/request_details_placeholder_page.dart';
+import 'package:blood_donor_finder/features/splash/presentation/pages/language_choice_page.dart';
+import 'package:blood_donor_finder/features/splash/presentation/pages/onboarding_page.dart';
+import 'package:blood_donor_finder/features/splash/presentation/pages/splash_page.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+/// Creates the application [GoRouter] configuration.
+GoRouter createAppRouter({
+  required SessionCubit sessionCubit,
+  required Listenable refreshListenable,
+}) {
+  return GoRouter(
+    initialLocation: AppRoutes.splashPath,
+    refreshListenable: refreshListenable,
+    redirect: (context, state) => AuthRouteGuard.redirect(
+      path: state.uri.path,
+      session: sessionCubit.state,
+      isPhoneEdit: state.uri.queryParameters['mode'] == 'phone',
+    ),
+    routes: [
+      GoRoute(
+        name: AppRoutes.splashName,
+        path: AppRoutes.splashPath,
+        builder: (context, state) => const SplashPage(),
+      ),
+      GoRoute(
+        name: AppRoutes.languageName,
+        path: AppRoutes.languagePath,
+        builder: (context, state) => const LanguageChoicePage(),
+      ),
+      GoRoute(
+        name: AppRoutes.onboardingName,
+        path: AppRoutes.onboardingPath,
+        builder: (context, state) => const OnboardingPage(),
+      ),
+      GoRoute(
+        name: AppRoutes.loginName,
+        path: AppRoutes.loginPath,
+        builder: (context, state) => EmailLoginPage(
+          initialEmail: state.uri.queryParameters['email'] ?? '',
+        ),
+      ),
+      GoRoute(
+        name: AppRoutes.otpName,
+        path: AppRoutes.otpPath,
+        builder: (context, state) {
+          final rawEmail = state.uri.queryParameters['email']?.trim() ?? '';
+          if (rawEmail.isEmpty) {
+            return EmailLoginPage(initialEmail: rawEmail);
+          }
+          return OtpVerificationPage(email: rawEmail);
+        },
+      ),
+      GoRoute(
+        name: AppRoutes.completeProfileName,
+        path: AppRoutes.completeProfilePath,
+        builder: (context, state) => CompleteProfilePage(
+          isPhoneEdit: state.uri.queryParameters['mode'] == 'phone',
+        ),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            AppShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                name: AppRoutes.homeName,
+                path: AppRoutes.homePath,
+                builder: (context, state) => const HomePage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                name: AppRoutes.requestsName,
+                path: AppRoutes.requestsPath,
+                builder: (context, state) => ComingSoonPage(
+                  title: context.l10n.navRequests,
+                  body: context.l10n.requestsPlaceholderBody,
+                  icon: Icons.bloodtype_outlined,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                name: AppRoutes.historyName,
+                path: AppRoutes.historyPath,
+                builder: (context, state) => ComingSoonPage(
+                  title: context.l10n.navHistory,
+                  body: context.l10n.historyPlaceholderBody,
+                  icon: Icons.history_rounded,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                name: AppRoutes.profileName,
+                path: AppRoutes.profilePath,
+                builder: (context, state) => const ProfileTabPage(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        name: AppRoutes.notificationsName,
+        path: AppRoutes.notificationsPath,
+        builder: (context, state) => ComingSoonPage(
+          title: context.l10n.homeNotifications,
+          body: context.l10n.notificationsPlaceholderBody,
+          icon: Icons.notifications_none_rounded,
+          showBack: true,
+        ),
+      ),
+      GoRoute(
+        name: AppRoutes.newRequestName,
+        path: AppRoutes.newRequestPath,
+        builder: (context, state) => const CreateRequestPage(),
+      ),
+      GoRoute(
+        name: AppRoutes.requestDetailsName,
+        path: AppRoutes.requestDetailsPath,
+        builder: (context, state) => RequestDetailsPlaceholderPage(
+          requestId: state.pathParameters['id'] ?? '',
+        ),
+      ),
+      GoRoute(
+        name: AppRoutes.donorRegisterName,
+        path: AppRoutes.donorRegisterPath,
+        builder: (context, state) => const DonorRegistrationPage(),
+      ),
+      GoRoute(
+        name: AppRoutes.donorProfileName,
+        path: AppRoutes.donorProfilePath,
+        builder: (context, state) => const DonorProfilePage(),
+      ),
+      GoRoute(
+        name: AppRoutes.donorEditName,
+        path: AppRoutes.donorEditPath,
+        builder: (context, state) => const EditDonorProfilePage(),
+      ),
+    ],
+  );
+}

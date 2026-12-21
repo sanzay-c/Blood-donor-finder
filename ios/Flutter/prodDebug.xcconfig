@@ -1,0 +1,4 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include "Generated.xcconfig"
+BUNDLE_NAME=Blood Donor Finder
+BUNDLE_DISPLAY_NAME=Blood Donor Finder

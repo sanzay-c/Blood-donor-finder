@@ -1,0 +1,1158 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Blood Donor Finder';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get nepali => 'नेपाली';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get light => 'Light';
+
+  @override
+  String get dark => 'Dark';
+
+  @override
+  String get system => 'System';
+
+  @override
+  String get loading => 'Loading…';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get themeToggle => 'Toggle theme';
+
+  @override
+  String get splashTitle => 'Blood Donor Finder';
+
+  @override
+  String get splashTagline => 'Calm, fast donor matching across Nepal';
+
+  @override
+  String get splashPrivacyChip => 'Privacy-first • Verified community';
+
+  @override
+  String get splashEmergencyCaption =>
+      'Emergency? Request takes under 1 minute';
+
+  @override
+  String get languageTitle => 'Choose your language';
+
+  @override
+  String get languageTitleSecondary => 'आफ्नो भाषा छान्नुहोस्';
+
+  @override
+  String get languageSubtitle =>
+      'You can switch between English and Nepali anytime in Settings.';
+
+  @override
+  String get languageEnglishSubtitle => 'Clear, calm English interface';
+
+  @override
+  String get languageNepaliSubtitle => 'सहज र स्पष्ट नेपाली भाषा';
+
+  @override
+  String get continueInEnglish => 'Continue in English';
+
+  @override
+  String get continueInNepali => 'नेपालीमा अगाडि बढ्नुहोस्';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get onboardingTitle1 => 'Find compatible donors nearby';
+
+  @override
+  String get onboardingBody1 =>
+      'Create an urgent blood request in under one minute and notify verified donors near your hospital.';
+
+  @override
+  String get onboardingTitle2 => 'Your privacy comes first';
+
+  @override
+  String get onboardingBody2 =>
+      'Phone numbers and exact locations are never shown until a donor chooses to accept your request.';
+
+  @override
+  String get onboardingTitle3 => 'Safe, calm coordination';
+
+  @override
+  String get onboardingBody3 =>
+      'Track donor responses live, follow simple safety tips, and keep a clear record of every donation.';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get emailLoginTitle => 'Sign in with your email';
+
+  @override
+  String get emailLoginSubtitle =>
+      'Enter your email and we\'ll send you a 6-digit verification code.';
+
+  @override
+  String get emailLabel => 'Email address';
+
+  @override
+  String get emailHint => 'name@example.com';
+
+  @override
+  String get emailPrivacyNote =>
+      'Your phone number and location stay private until you accept a request.';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get otpTitle => 'Enter verification code';
+
+  @override
+  String otpSentTo(String email) {
+    return 'Sent to $email';
+  }
+
+  @override
+  String get otpInputLabel => '6-digit verification code';
+
+  @override
+  String resendInSeconds(int seconds) {
+    return 'Resend code in ${seconds}s';
+  }
+
+  @override
+  String get resendCodePrompt => 'Didn\'t receive the code?';
+
+  @override
+  String get resend => 'Resend';
+
+  @override
+  String get changeEmail => 'Change email';
+
+  @override
+  String get verifyAndContinue => 'Verify & Continue';
+
+  @override
+  String get completeProfileTitle => 'Complete Profile';
+
+  @override
+  String get fullNameLabel => 'Full name';
+
+  @override
+  String get phoneLabel => 'Phone number';
+
+  @override
+  String get phonePrefix => '+977';
+
+  @override
+  String get phoneHint => '98XXXXXXXX';
+
+  @override
+  String get phonePrivacyNote =>
+      'Your phone number is shown only to the person you are matched with, after a donor accepts.';
+
+  @override
+  String get saveAndGoHome => 'Save & Go to Home';
+
+  @override
+  String get logout => 'Log out';
+
+  @override
+  String get homePlaceholderTitle => 'Home';
+
+  @override
+  String get homePlaceholderBody => 'Home will be built in F04.';
+
+  @override
+  String get errorRequestFull =>
+      'This blood request already has enough donors.';
+
+  @override
+  String get errorNotAllowed => 'You are not allowed to perform this action.';
+
+  @override
+  String get errorRateLimited =>
+      'Too many attempts. Please wait a moment and try again.';
+
+  @override
+  String get errorPhoneRequired =>
+      'A verified phone number is required to continue.';
+
+  @override
+  String get errorMustBe18 =>
+      'You must be at least 18 years old to register as a donor.';
+
+  @override
+  String get errorAccountSuspended =>
+      'Your account has been suspended. Please contact support.';
+
+  @override
+  String get errorRequestClosed => 'This blood request has been closed.';
+
+  @override
+  String get errorAlreadyResponded =>
+      'You have already responded to this request.';
+
+  @override
+  String get errorInvalidEmail => 'Please enter a valid email address.';
+
+  @override
+  String get errorOtpInvalid =>
+      'That code is incorrect. Please check and try again.';
+
+  @override
+  String get errorOtpExpired =>
+      'That code has expired. Please request a new code.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Too many attempts. Please wait a moment and try again.';
+
+  @override
+  String get errorPhoneInvalid =>
+      'Enter a valid 10-digit Nepali mobile number starting with 9.';
+
+  @override
+  String get errorPhoneTaken =>
+      'This phone number is already linked to another account.';
+
+  @override
+  String get errorNameRequired => 'Please enter your full name.';
+
+  @override
+  String get errorNetwork =>
+      'No internet connection. Please check your connection and try again.';
+
+  @override
+  String get errorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get errorConsentRequired =>
+      'Please confirm that you are 18 or older and consent to receive request alerts.';
+
+  @override
+  String get errorInvalidLocation =>
+      'We couldn\'t use that location. Please try again.';
+
+  @override
+  String get errorInvalidDate => 'Please choose a valid date.';
+
+  @override
+  String get errorDistrictRequired => 'Please choose your district.';
+
+  @override
+  String get errorNotAuthenticated =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get errorLocationServicesDisabled =>
+      'Location services are off. Turn them on and try again.';
+
+  @override
+  String get errorLocationPermissionDenied =>
+      'Location permission is needed to continue.';
+
+  @override
+  String get errorLocationPermissionDeniedForever =>
+      'Location permission is blocked. Allow it in app settings and try again.';
+
+  @override
+  String get errorLocationUnavailable =>
+      'Couldn\'t get your location. Check your connection and try again.';
+
+  @override
+  String get errorBloodGroupRequired => 'Please choose your blood group.';
+
+  @override
+  String get errorDobRequired => 'Please choose your date of birth.';
+
+  @override
+  String get errorLocationRequired =>
+      'Please allow your approximate location to continue.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get homeTitle => 'Home';
+
+  @override
+  String get donorHomeCardTitle => 'Donor profile';
+
+  @override
+  String get donorHomeCardSubtitle =>
+      'Register as a donor or manage your availability.';
+
+  @override
+  String get donorProfileTitle => 'Donor profile';
+
+  @override
+  String get donorProfileEmptyTitle => 'You haven\'t registered as a donor yet';
+
+  @override
+  String get donorProfileEmptyBody =>
+      'Join our verified community and help people nearby find compatible blood when every minute counts.';
+
+  @override
+  String get becomeDonor => 'Become a donor';
+
+  @override
+  String get donorVerified => 'Verified donor';
+
+  @override
+  String donorAge(int age) {
+    return 'Age $age';
+  }
+
+  @override
+  String get donorAgeLabel => 'Age';
+
+  @override
+  String get donorBloodGroupLabel => 'Blood group';
+
+  @override
+  String get donorDistrictLabel => 'District';
+
+  @override
+  String get donorLastDonationLabel => 'Last donation';
+
+  @override
+  String get donorNeverDonated => 'Never donated';
+
+  @override
+  String get donorAvailabilityTitle => 'Available to donate';
+
+  @override
+  String get donorAvailabilityOnSubtitle =>
+      'You may receive urgent blood request alerts for your blood group.';
+
+  @override
+  String get donorAvailabilityOffSubtitle =>
+      'When off, you will not receive requests.';
+
+  @override
+  String get donorAvailabilityUpdating => 'Updating availability…';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get donorProfileUpdated => 'Profile updated';
+
+  @override
+  String get donorPrivacyNote =>
+      'Only your blood group and approximate area are shared with people who need help. Your phone number and exact location stay private until you accept a request.';
+
+  @override
+  String get donorSectionDetails => 'Donor details';
+
+  @override
+  String get donorRegisterTitle => 'Become a donor';
+
+  @override
+  String donorStepProgress(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get donorStepBloodGroupTitle => 'What is your blood group?';
+
+  @override
+  String get donorStepBloodGroupSubtitle =>
+      'Choose the blood group written on your donor card or blood test report.';
+
+  @override
+  String get donorBloodGroupUnknown => 'Not sure? How to find out';
+
+  @override
+  String get donorBloodGroupHelpTitle => 'How to find your blood group';
+
+  @override
+  String get donorBloodGroupHelpBody =>
+      'Check your blood donor card, a recent blood test report, or ask at any health facility. You can also register after a blood test confirms your group.';
+
+  @override
+  String get donorStepDobTitle => 'When were you born?';
+
+  @override
+  String get donorStepDobSubtitle =>
+      'Donors must be at least 18 years old. Your date of birth is never shown publicly.';
+
+  @override
+  String get donorDobPickerLabel => 'Date of birth';
+
+  @override
+  String get donorDobPick => 'Choose date of birth';
+
+  @override
+  String get donorStepLocationTitle => 'Why we need your approximate location';
+
+  @override
+  String get donorStepLocationBody =>
+      'We match you with nearby blood requests using an approximate area of about 1 km. Your exact GPS location is never shown before you accept a request.';
+
+  @override
+  String get donorLocationPrivacyPoint1 =>
+      'We round your coordinates to two decimal places.';
+
+  @override
+  String get donorLocationPrivacyPoint2 =>
+      'Your phone number and exact location stay private.';
+
+  @override
+  String get donorLocationAllow => 'Allow approximate location';
+
+  @override
+  String get donorLocationFinding => 'Finding your approximate location…';
+
+  @override
+  String get donorLocationFoundTitle => 'Approximate location saved';
+
+  @override
+  String get donorLocationFoundBody =>
+      'We\'ll use your district and approximate area to match nearby requests.';
+
+  @override
+  String get donorLocationUpdate => 'Update location';
+
+  @override
+  String get donorLocationServicesTitle => 'Turn on location services';
+
+  @override
+  String get donorLocationServicesBody =>
+      'Location is turned off on this device. Turn it on to continue, or try again.';
+
+  @override
+  String get donorLocationDeniedTitle => 'Location permission needed';
+
+  @override
+  String get donorLocationDeniedBody =>
+      'We only use your approximate location to find nearby blood requests. Please allow location access to continue.';
+
+  @override
+  String get donorLocationDeniedForeverTitle =>
+      'Location permission is blocked';
+
+  @override
+  String get donorLocationDeniedForeverBody =>
+      'Allow location access for Blood Donor Finder in your device settings, then try again.';
+
+  @override
+  String get donorLocationUnavailableTitle => 'Couldn\'t find your location';
+
+  @override
+  String get donorLocationUnavailableBody =>
+      'Check that location is on and you have a connection, then try again.';
+
+  @override
+  String get donorTryAgain => 'Try again';
+
+  @override
+  String get donorOpenLocationSettings => 'Open location settings';
+
+  @override
+  String get donorOpenAppSettings => 'Open app settings';
+
+  @override
+  String get donorStepDistrictTitle => 'Which district do you live in?';
+
+  @override
+  String get donorStepDistrictSubtitle =>
+      'Choose the district where you can donate. We use it to match you with nearby requests.';
+
+  @override
+  String get donorDistrictSelect => 'Choose district';
+
+  @override
+  String get donorDistrictSearchHint => 'Search district';
+
+  @override
+  String get donorDistrictNoResults => 'No districts found';
+
+  @override
+  String get donorDistrictSearchClear => 'Clear search';
+
+  @override
+  String get donorStepLastDonationTitle => 'When did you last donate blood?';
+
+  @override
+  String get donorStepLastDonationSubtitle =>
+      'This is optional. It helps us show a more accurate availability window.';
+
+  @override
+  String get donorLastDonationPick => 'Choose last donation date';
+
+  @override
+  String get donorLastDonationNone => 'I have never donated blood';
+
+  @override
+  String get donorStepConsentTitle => 'Review and register';
+
+  @override
+  String get donorStepConsentSubtitle =>
+      'Check your details and confirm before joining the donor list.';
+
+  @override
+  String get donorSummaryLocation => 'Approximate location';
+
+  @override
+  String get donorSummaryLocationSet => 'Set (within about 1 km)';
+
+  @override
+  String get donorSummaryLocationMissing => 'Not set';
+
+  @override
+  String get donorConsentText =>
+      'I am 18 years or older and consent to receive urgent blood request alerts when I am available.';
+
+  @override
+  String get donorPrivacyPolicy => 'Privacy Policy';
+
+  @override
+  String get donorTerms => 'Terms of Use';
+
+  @override
+  String get donorLegalPlaceholderTitle => 'Coming soon';
+
+  @override
+  String get donorLegalPlaceholderBody =>
+      'This document will be available in the app soon.';
+
+  @override
+  String get donorRegisterButton => 'Register as a donor';
+
+  @override
+  String get donorPrevious => 'Previous';
+
+  @override
+  String get donorLeaveTitle => 'Leave donor registration?';
+
+  @override
+  String get donorLeaveBody =>
+      'Your progress won\'t be saved if you leave now.';
+
+  @override
+  String get donorStay => 'Keep going';
+
+  @override
+  String get donorLeave => 'Leave';
+
+  @override
+  String get editDonorTitle => 'Edit donor profile';
+
+  @override
+  String get editDonorSubtitle =>
+      'Keep your details up to date so we can match you with the right requests.';
+
+  @override
+  String get editDonorBloodGroupChangeTitle => 'Change your blood group?';
+
+  @override
+  String get editDonorBloodGroupChangeBody =>
+      'Your blood group is used to match compatible requests. Make sure the new group is confirmed by a blood test or donor card.';
+
+  @override
+  String get editDonorBloodGroupChangeConfirm => 'Change blood group';
+
+  @override
+  String get editDonorLocationTitle => 'Approximate location';
+
+  @override
+  String get editDonorLocationSet => 'Location set';
+
+  @override
+  String get editDonorLocationNotSet =>
+      'No location saved yet. Update your location before saving.';
+
+  @override
+  String get editDonorUpdateLocation => 'Update my location';
+
+  @override
+  String get editDonorSave => 'Save changes';
+
+  @override
+  String get editDonorNoProfile => 'Donor profile not found.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navRequests => 'Requests';
+
+  @override
+  String get navHistory => 'History';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get homeGreetingGeneric => 'Namaste';
+
+  @override
+  String homeGreetingName(String name) {
+    return 'Namaste, $name';
+  }
+
+  @override
+  String get homeSubtitleFindDonors => 'Find donors near you';
+
+  @override
+  String homeDonorSubtitle(String district, String bloodGroup) {
+    return '$district • $bloodGroup';
+  }
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
+  String get homeLanguageToggleTooltip => 'Change language';
+
+  @override
+  String get languageShortNepali => 'नेपाली';
+
+  @override
+  String get languageShortEnglish => 'EN';
+
+  @override
+  String get homeRequestBloodTitle => 'Request Blood';
+
+  @override
+  String get homeRequestBloodSubtitle => 'Takes under 1 minute';
+
+  @override
+  String get homeNearbyTitle => 'Nearby urgent requests';
+
+  @override
+  String get homeViewAll => 'View all';
+
+  @override
+  String get homeAvailabilityPausedTitle => 'Unavailable right now';
+
+  @override
+  String get homeAvailabilityToggleLabel => 'Toggle availability';
+
+  @override
+  String get homeCouldNotLoadProfile => 'Couldn\'t load your donor profile';
+
+  @override
+  String get homeCouldNotLoadEligibility => 'Couldn\'t check eligibility';
+
+  @override
+  String get homeCouldNotLoadYourRequests => 'Couldn\'t load your requests';
+
+  @override
+  String get homeEligibilityCanDonateNow => 'You\'re eligible to donate now';
+
+  @override
+  String homeEligibilityInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Eligible to donate in $days days',
+      one: 'Eligible to donate in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeBecomeDonorTitle => 'Become a donor';
+
+  @override
+  String get homeBecomeDonorBody =>
+      'Register to help people nearby find compatible blood.';
+
+  @override
+  String get homeMyRequestsTitle => 'Your open requests';
+
+  @override
+  String homeMyRequestsUnits(int units) {
+    String _temp0 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: '$units units',
+      one: '1 unit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineTitle => 'You\'re offline';
+
+  @override
+  String get offlineBody => 'Check your connection and try again.';
+
+  @override
+  String get retryConnection => 'Retry connection';
+
+  @override
+  String neededByDateTime(String dateTime) {
+    return 'Needed by $dateTime';
+  }
+
+  @override
+  String get nearbyRadiusLabel => 'Search radius';
+
+  @override
+  String nearbyRadiusOption(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get nearbyFilterAll => 'All';
+
+  @override
+  String get nearbyFilterUrgent => 'Urgent & critical';
+
+  @override
+  String get nearbyFilterCanDonate => 'Can donate to';
+
+  @override
+  String get nearbyLocationExplanationTitle => 'Find requests near you';
+
+  @override
+  String get nearbyLocationExplanationBody =>
+      'Allow location access to see nearby blood requests. Your approximate location is only used to sort requests by distance and is never shown to others.';
+
+  @override
+  String get nearbyUseMyLocation => 'Use my location';
+
+  @override
+  String get nearbyViewDetails => 'View details';
+
+  @override
+  String get nearbyDetailsTitle => 'Request details';
+
+  @override
+  String get nearbyDetailHospital => 'Hospital';
+
+  @override
+  String get nearbyDetailBloodGroup => 'Blood group needed';
+
+  @override
+  String get nearbyDetailUrgency => 'Urgency';
+
+  @override
+  String get nearbyDetailNeededBy => 'Needed by';
+
+  @override
+  String get nearbyDetailDistance => 'Approx. distance';
+
+  @override
+  String nearbyDistanceValue(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String nearbyDistanceAway(String distance) {
+    return 'Approx. $distance km away';
+  }
+
+  @override
+  String get urgencyNormal => 'Normal';
+
+  @override
+  String get urgencyUrgent => 'Urgent';
+
+  @override
+  String get urgencyCritical => 'Critical';
+
+  @override
+  String get nearbyYouCanHelp => 'You can help';
+
+  @override
+  String get nearbyEmptyTitle => 'All nearby requests are covered';
+
+  @override
+  String get nearbyEmptyBody =>
+      'No open requests near you right now. We\'ll let you know if someone needs your help.';
+
+  @override
+  String get nearbyFilterEmptyTitle => 'No requests match this filter';
+
+  @override
+  String get nearbyFilterEmptyBody =>
+      'Try another filter to see nearby requests.';
+
+  @override
+  String get nearbyClearFilter => 'Show all';
+
+  @override
+  String get nearbyErrorTitle => 'Couldn\'t load nearby requests';
+
+  @override
+  String get nearbyErrorBody => 'Please check your connection and try again.';
+
+  @override
+  String get nearbyOfflineTitle => 'You\'re offline';
+
+  @override
+  String get nearbyOfflineBody =>
+      'Live donor requests need an internet connection. Reconnect to see updates.';
+
+  @override
+  String get nearbyRetryConnection => 'Retry connection';
+
+  @override
+  String get nearbyRequestUnavailable => 'This request is no longer available.';
+
+  @override
+  String get profileTabTitle => 'Profile';
+
+  @override
+  String get profileFallbackName => 'Your account';
+
+  @override
+  String get profileAccountSection => 'Account';
+
+  @override
+  String get profileEmailLabel => 'Email';
+
+  @override
+  String get profilePhoneLabel => 'Phone';
+
+  @override
+  String get profileNotAdded => 'Not added';
+
+  @override
+  String get profileDonorCardTitle => 'My donor profile';
+
+  @override
+  String get profileDonorCardEmptyTitle => 'Become a donor';
+
+  @override
+  String get profileDonorCardSubtitle =>
+      'Register as a donor or manage your availability.';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get requestsPlaceholderBody =>
+      'Blood request details and responses are coming in a future update.';
+
+  @override
+  String get historyPlaceholderBody =>
+      'Your donation and request history will appear here soon.';
+
+  @override
+  String get notificationsPlaceholderBody =>
+      'Request alerts and updates will appear here soon.';
+
+  @override
+  String get newRequestPlaceholderBody =>
+      'Creating a blood request is coming in a future update.';
+
+  @override
+  String get requestNewTitle => 'Request blood';
+
+  @override
+  String get requestNewSubtitle =>
+      'Tell us what is needed. Nearby donors will be alerted.';
+
+  @override
+  String requestStepOf(int step) {
+    return 'Step $step of 2';
+  }
+
+  @override
+  String get requestBloodGroupLabel => 'Blood group needed';
+
+  @override
+  String get requestUnitsLabel => 'Units needed';
+
+  @override
+  String requestUnitsValue(int units) {
+    String _temp0 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: '$units units',
+      one: '1 unit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get requestUnitsDecrease => 'Decrease units';
+
+  @override
+  String get requestUnitsIncrease => 'Increase units';
+
+  @override
+  String get requestHospitalLabel => 'Hospital';
+
+  @override
+  String get requestHospitalHint => 'Search or enter the hospital name';
+
+  @override
+  String get requestRecentHospitals => 'Recent hospitals';
+
+  @override
+  String get requestMapSelect => 'Choose hospital location';
+
+  @override
+  String get requestMapChange => 'Change location';
+
+  @override
+  String get requestMapSelected => 'Hospital location selected';
+
+  @override
+  String get requestNeededByLabel => 'Needed by';
+
+  @override
+  String get requestPresetWithin3Hours => 'Within 3 hours';
+
+  @override
+  String get requestPresetToday => 'Today, 6 PM';
+
+  @override
+  String get requestPresetTomorrow => 'Tomorrow, 9 AM';
+
+  @override
+  String get requestPresetCustom => 'Pick date & time';
+
+  @override
+  String get requestUrgencyLabel => 'Urgency';
+
+  @override
+  String get requestUrgencyNormalHint => 'Within a day or two';
+
+  @override
+  String get requestUrgencyUrgentHint => 'Needed within hours';
+
+  @override
+  String get requestUrgencyCriticalHint => 'Life-threatening, act now';
+
+  @override
+  String get requestNoteLabel => 'Note for donors (optional)';
+
+  @override
+  String get requestNoteHint =>
+      'Ward, entrance, or other helpful details. Don\'t include phone numbers.';
+
+  @override
+  String get requestNotePrivacyWarning =>
+      'Please remove phone numbers or personal details from the note.';
+
+  @override
+  String get requestReviewButton => 'Review request';
+
+  @override
+  String get requestLeaveTitle => 'Discard this request?';
+
+  @override
+  String get requestLeaveBody => 'Your details won\'t be saved.';
+
+  @override
+  String get requestKeepEditing => 'Keep editing';
+
+  @override
+  String get requestDiscard => 'Discard';
+
+  @override
+  String get requestDuplicateTitle => 'You already have an open request';
+
+  @override
+  String get requestDuplicateBody =>
+      'You can still send this request. Donors may see both requests.';
+
+  @override
+  String get requestSendAnyway => 'Send anyway';
+
+  @override
+  String get requestCancel => 'Cancel';
+
+  @override
+  String get requestOffline =>
+      'You\'re offline. Reconnect to send this request.';
+
+  @override
+  String get requestSubmitFailed =>
+      'Couldn\'t send your request. Please try again.';
+
+  @override
+  String get requestReviewTitle => 'Review request';
+
+  @override
+  String get requestReviewSubtitle =>
+      'Check the details before alerting donors.';
+
+  @override
+  String get requestReviewBloodGroup => 'Blood group';
+
+  @override
+  String get requestReviewUnits => 'Units';
+
+  @override
+  String get requestReviewHospital => 'Hospital';
+
+  @override
+  String get requestReviewLocation => 'Location';
+
+  @override
+  String get requestReviewNeededBy => 'Needed by';
+
+  @override
+  String get requestReviewUrgency => 'Urgency';
+
+  @override
+  String get requestReviewNote => 'Note';
+
+  @override
+  String get requestReviewNoNote => 'No note added';
+
+  @override
+  String get requestReviewEdit => 'Edit';
+
+  @override
+  String get requestReviewPhoneTitle => 'Your phone number';
+
+  @override
+  String get requestReviewPhonePrivacy => 'Shared only with donors who accept.';
+
+  @override
+  String get requestReviewChangePhone => 'Change';
+
+  @override
+  String get requestReviewNotice =>
+      'We\'ll alert compatible donors near the hospital. This does not guarantee a donor.';
+
+  @override
+  String get requestSendRequest => 'Send request';
+
+  @override
+  String get requestSending => 'Sending request…';
+
+  @override
+  String get requestSuccessTitle => 'Request sent';
+
+  @override
+  String get requestSuccessBody =>
+      'We\'re alerting compatible donors near the hospital. You can track responses from Home.';
+
+  @override
+  String get requestViewRequest => 'View request';
+
+  @override
+  String get requestBackHome => 'Back to home';
+
+  @override
+  String get requestPlaceholderTitle => 'Request details';
+
+  @override
+  String get requestPlaceholderBody =>
+      'Responses and donor matches for this request are coming in a future update.';
+
+  @override
+  String get requestMapTitle => 'Hospital location';
+
+  @override
+  String get requestMapInstructions =>
+      'Drag the map so the pin sits on the hospital entrance.';
+
+  @override
+  String get requestMapUseCurrent => 'Use my location';
+
+  @override
+  String get requestMapConfirm => 'Use this location';
+
+  @override
+  String get requestMapLocating => 'Finding your location…';
+
+  @override
+  String get requestMapPermissionTitle => 'Location permission needed';
+
+  @override
+  String get requestMapPermissionBody =>
+      'Allow location access to center the map on you. You can also drag the map and place the pin manually.';
+
+  @override
+  String get requestMapServicesTitle => 'Turn on location services';
+
+  @override
+  String get requestMapServicesBody =>
+      'Location is off. You can still choose the hospital by dragging the map.';
+
+  @override
+  String get requestMapUnavailable =>
+      'Couldn\'t get your location. Drag the map to choose the hospital.';
+
+  @override
+  String get requestMapOpenSettings => 'Open settings';
+
+  @override
+  String get requestMapTryAgain => 'Try again';
+
+  @override
+  String get requestMapBack => 'Back';
+
+  @override
+  String get requestPhoneMissing =>
+      'Add a phone number so donors can reach you.';
+
+  @override
+  String get requestAddPhone => 'Add phone number';
+
+  @override
+  String get completeProfileEditTitle => 'Edit phone number';
+
+  @override
+  String get completeProfileSavePhone => 'Save phone number';
+
+  @override
+  String get errorInvalidUnits => 'Choose between 1 and 10 units.';
+
+  @override
+  String get errorHospitalRequired => 'Enter the hospital name.';
+
+  @override
+  String get errorInvalidHospitalName =>
+      'Hospital name must be 2–100 characters.';
+
+  @override
+  String get errorNeededByRequired => 'Choose when the blood is needed.';
+
+  @override
+  String get errorNeededByTooSoon =>
+      'Choose a time at least 15 minutes from now.';
+
+  @override
+  String get errorNeededByTooFar => 'Choose a time within the next 7 days.';
+
+  @override
+  String get errorNoteTooLong => 'Keep the note under 200 characters.';
+
+  @override
+  String get errorHospitalLocationRequired =>
+      'Choose the hospital location on the map.';
+}

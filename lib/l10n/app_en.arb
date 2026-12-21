@@ -1,0 +1,450 @@
+{
+  "@@locale": "en",
+  "appName": "Blood Donor Finder",
+  "@appName": {
+    "description": "Application display title"
+  },
+  "language": "Language",
+  "english": "English",
+  "nepali": "नेपाली",
+  "theme": "Theme",
+  "light": "Light",
+  "dark": "Dark",
+  "system": "System",
+  "loading": "Loading…",
+  "back": "Back",
+  "themeToggle": "Toggle theme",
+  "splashTitle": "Blood Donor Finder",
+  "splashTagline": "Calm, fast donor matching across Nepal",
+  "splashPrivacyChip": "Privacy-first • Verified community",
+  "splashEmergencyCaption": "Emergency? Request takes under 1 minute",
+  "languageTitle": "Choose your language",
+  "languageTitleSecondary": "आफ्नो भाषा छान्नुहोस्",
+  "languageSubtitle": "You can switch between English and Nepali anytime in Settings.",
+  "languageEnglishSubtitle": "Clear, calm English interface",
+  "languageNepaliSubtitle": "सहज र स्पष्ट नेपाली भाषा",
+  "continueInEnglish": "Continue in English",
+  "continueInNepali": "नेपालीमा अगाडि बढ्नुहोस्",
+  "continueLabel": "Continue",
+  "onboardingTitle1": "Find compatible donors nearby",
+  "onboardingBody1": "Create an urgent blood request in under one minute and notify verified donors near your hospital.",
+  "onboardingTitle2": "Your privacy comes first",
+  "onboardingBody2": "Phone numbers and exact locations are never shown until a donor chooses to accept your request.",
+  "onboardingTitle3": "Safe, calm coordination",
+  "onboardingBody3": "Track donor responses live, follow simple safety tips, and keep a clear record of every donation.",
+  "skip": "Skip",
+  "next": "Next",
+  "getStarted": "Get started",
+  "retry": "Retry",
+  "emailLoginTitle": "Sign in with your email",
+  "emailLoginSubtitle": "Enter your email and we'll send you a 6-digit verification code.",
+  "emailLabel": "Email address",
+  "emailHint": "name@example.com",
+  "emailPrivacyNote": "Your phone number and location stay private until you accept a request.",
+  "sendCode": "Send code",
+  "otpTitle": "Enter verification code",
+  "otpSentTo": "Sent to {email}",
+  "@otpSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "otpInputLabel": "6-digit verification code",
+  "resendInSeconds": "Resend code in {seconds}s",
+  "@resendInSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resendCodePrompt": "Didn't receive the code?",
+  "resend": "Resend",
+  "changeEmail": "Change email",
+  "verifyAndContinue": "Verify & Continue",
+  "completeProfileTitle": "Complete Profile",
+  "fullNameLabel": "Full name",
+  "phoneLabel": "Phone number",
+  "phonePrefix": "+977",
+  "phoneHint": "98XXXXXXXX",
+  "phonePrivacyNote": "Your phone number is shown only to the person you are matched with, after a donor accepts.",
+  "saveAndGoHome": "Save & Go to Home",
+  "logout": "Log out",
+  "homePlaceholderTitle": "Home",
+  "homePlaceholderBody": "Home will be built in F04.",
+  "errorRequestFull": "This blood request already has enough donors.",
+  "errorNotAllowed": "You are not allowed to perform this action.",
+  "errorRateLimited": "Too many attempts. Please wait a moment and try again.",
+  "errorPhoneRequired": "A verified phone number is required to continue.",
+  "errorMustBe18": "You must be at least 18 years old to register as a donor.",
+  "errorAccountSuspended": "Your account has been suspended. Please contact support.",
+  "errorRequestClosed": "This blood request has been closed.",
+  "errorAlreadyResponded": "You have already responded to this request.",
+  "errorInvalidEmail": "Please enter a valid email address.",
+  "errorOtpInvalid": "That code is incorrect. Please check and try again.",
+  "errorOtpExpired": "That code has expired. Please request a new code.",
+  "errorTooManyRequests": "Too many attempts. Please wait a moment and try again.",
+  "errorPhoneInvalid": "Enter a valid 10-digit Nepali mobile number starting with 9.",
+  "errorPhoneTaken": "This phone number is already linked to another account.",
+  "errorNameRequired": "Please enter your full name.",
+  "errorNetwork": "No internet connection. Please check your connection and try again.",
+  "errorUnknown": "Something went wrong. Please try again.",
+  "errorConsentRequired": "Please confirm that you are 18 or older and consent to receive request alerts.",
+  "errorInvalidLocation": "We couldn't use that location. Please try again.",
+  "errorInvalidDate": "Please choose a valid date.",
+  "errorDistrictRequired": "Please choose your district.",
+  "errorNotAuthenticated": "Your session has expired. Please sign in again.",
+  "errorLocationServicesDisabled": "Location services are off. Turn them on and try again.",
+  "errorLocationPermissionDenied": "Location permission is needed to continue.",
+  "errorLocationPermissionDeniedForever": "Location permission is blocked. Allow it in app settings and try again.",
+  "errorLocationUnavailable": "Couldn't get your location. Check your connection and try again.",
+  "errorBloodGroupRequired": "Please choose your blood group.",
+  "errorDobRequired": "Please choose your date of birth.",
+  "errorLocationRequired": "Please allow your approximate location to continue.",
+  "cancel": "Cancel",
+  "close": "Close",
+  "homeTitle": "Home",
+  "donorHomeCardTitle": "Donor profile",
+  "donorHomeCardSubtitle": "Register as a donor or manage your availability.",
+  "donorProfileTitle": "Donor profile",
+  "donorProfileEmptyTitle": "You haven't registered as a donor yet",
+  "donorProfileEmptyBody": "Join our verified community and help people nearby find compatible blood when every minute counts.",
+  "becomeDonor": "Become a donor",
+  "donorVerified": "Verified donor",
+  "donorAge": "Age {age}",
+  "@donorAge": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "donorAgeLabel": "Age",
+  "donorBloodGroupLabel": "Blood group",
+  "donorDistrictLabel": "District",
+  "donorLastDonationLabel": "Last donation",
+  "donorNeverDonated": "Never donated",
+  "donorAvailabilityTitle": "Available to donate",
+  "donorAvailabilityOnSubtitle": "You may receive urgent blood request alerts for your blood group.",
+  "donorAvailabilityOffSubtitle": "When off, you will not receive requests.",
+  "donorAvailabilityUpdating": "Updating availability…",
+  "editProfile": "Edit profile",
+  "donorProfileUpdated": "Profile updated",
+  "donorPrivacyNote": "Only your blood group and approximate area are shared with people who need help. Your phone number and exact location stay private until you accept a request.",
+  "donorSectionDetails": "Donor details",
+  "donorRegisterTitle": "Become a donor",
+  "donorStepProgress": "Step {step} of {total}",
+  "@donorStepProgress": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "donorStepBloodGroupTitle": "What is your blood group?",
+  "donorStepBloodGroupSubtitle": "Choose the blood group written on your donor card or blood test report.",
+  "donorBloodGroupUnknown": "Not sure? How to find out",
+  "donorBloodGroupHelpTitle": "How to find your blood group",
+  "donorBloodGroupHelpBody": "Check your blood donor card, a recent blood test report, or ask at any health facility. You can also register after a blood test confirms your group.",
+  "donorStepDobTitle": "When were you born?",
+  "donorStepDobSubtitle": "Donors must be at least 18 years old. Your date of birth is never shown publicly.",
+  "donorDobPickerLabel": "Date of birth",
+  "donorDobPick": "Choose date of birth",
+  "donorStepLocationTitle": "Why we need your approximate location",
+  "donorStepLocationBody": "We match you with nearby blood requests using an approximate area of about 1 km. Your exact GPS location is never shown before you accept a request.",
+  "donorLocationPrivacyPoint1": "We round your coordinates to two decimal places.",
+  "donorLocationPrivacyPoint2": "Your phone number and exact location stay private.",
+  "donorLocationAllow": "Allow approximate location",
+  "donorLocationFinding": "Finding your approximate location…",
+  "donorLocationFoundTitle": "Approximate location saved",
+  "donorLocationFoundBody": "We'll use your district and approximate area to match nearby requests.",
+  "donorLocationUpdate": "Update location",
+  "donorLocationServicesTitle": "Turn on location services",
+  "donorLocationServicesBody": "Location is turned off on this device. Turn it on to continue, or try again.",
+  "donorLocationDeniedTitle": "Location permission needed",
+  "donorLocationDeniedBody": "We only use your approximate location to find nearby blood requests. Please allow location access to continue.",
+  "donorLocationDeniedForeverTitle": "Location permission is blocked",
+  "donorLocationDeniedForeverBody": "Allow location access for Blood Donor Finder in your device settings, then try again.",
+  "donorLocationUnavailableTitle": "Couldn't find your location",
+  "donorLocationUnavailableBody": "Check that location is on and you have a connection, then try again.",
+  "donorTryAgain": "Try again",
+  "donorOpenLocationSettings": "Open location settings",
+  "donorOpenAppSettings": "Open app settings",
+  "donorStepDistrictTitle": "Which district do you live in?",
+  "donorStepDistrictSubtitle": "Choose the district where you can donate. We use it to match you with nearby requests.",
+  "donorDistrictSelect": "Choose district",
+  "donorDistrictSearchHint": "Search district",
+  "donorDistrictNoResults": "No districts found",
+  "donorDistrictSearchClear": "Clear search",
+  "donorStepLastDonationTitle": "When did you last donate blood?",
+  "donorStepLastDonationSubtitle": "This is optional. It helps us show a more accurate availability window.",
+  "donorLastDonationPick": "Choose last donation date",
+  "donorLastDonationNone": "I have never donated blood",
+  "donorStepConsentTitle": "Review and register",
+  "donorStepConsentSubtitle": "Check your details and confirm before joining the donor list.",
+  "donorSummaryLocation": "Approximate location",
+  "donorSummaryLocationSet": "Set (within about 1 km)",
+  "donorSummaryLocationMissing": "Not set",
+  "donorConsentText": "I am 18 years or older and consent to receive urgent blood request alerts when I am available.",
+  "donorPrivacyPolicy": "Privacy Policy",
+  "donorTerms": "Terms of Use",
+  "donorLegalPlaceholderTitle": "Coming soon",
+  "donorLegalPlaceholderBody": "This document will be available in the app soon.",
+  "donorRegisterButton": "Register as a donor",
+  "donorPrevious": "Previous",
+  "donorLeaveTitle": "Leave donor registration?",
+  "donorLeaveBody": "Your progress won't be saved if you leave now.",
+  "donorStay": "Keep going",
+  "donorLeave": "Leave",
+  "editDonorTitle": "Edit donor profile",
+  "editDonorSubtitle": "Keep your details up to date so we can match you with the right requests.",
+  "editDonorBloodGroupChangeTitle": "Change your blood group?",
+  "editDonorBloodGroupChangeBody": "Your blood group is used to match compatible requests. Make sure the new group is confirmed by a blood test or donor card.",
+  "editDonorBloodGroupChangeConfirm": "Change blood group",
+  "editDonorLocationTitle": "Approximate location",
+  "editDonorLocationSet": "Location set",
+  "editDonorLocationNotSet": "No location saved yet. Update your location before saving.",
+  "editDonorUpdateLocation": "Update my location",
+  "editDonorSave": "Save changes",
+  "editDonorNoProfile": "Donor profile not found.",
+  "navHome": "Home",
+  "navRequests": "Requests",
+  "navHistory": "History",
+  "navProfile": "Profile",
+  "homeGreetingGeneric": "Namaste",
+  "homeGreetingName": "Namaste, {name}",
+  "@homeGreetingName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSubtitleFindDonors": "Find donors near you",
+  "homeDonorSubtitle": "{district} • {bloodGroup}",
+  "@homeDonorSubtitle": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      },
+      "bloodGroup": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNotifications": "Notifications",
+  "homeLanguageToggleTooltip": "Change language",
+  "languageShortNepali": "नेपाली",
+  "languageShortEnglish": "EN",
+  "homeRequestBloodTitle": "Request Blood",
+  "homeRequestBloodSubtitle": "Takes under 1 minute",
+  "homeNearbyTitle": "Nearby urgent requests",
+  "homeViewAll": "View all",
+  "homeAvailabilityPausedTitle": "Unavailable right now",
+  "homeAvailabilityToggleLabel": "Toggle availability",
+  "homeCouldNotLoadProfile": "Couldn't load your donor profile",
+  "homeCouldNotLoadEligibility": "Couldn't check eligibility",
+  "homeCouldNotLoadYourRequests": "Couldn't load your requests",
+  "homeEligibilityCanDonateNow": "You're eligible to donate now",
+  "homeEligibilityInDays": "{days, plural, =1{Eligible to donate in 1 day} other{Eligible to donate in {days} days}}",
+  "@homeEligibilityInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeBecomeDonorTitle": "Become a donor",
+  "homeBecomeDonorBody": "Register to help people nearby find compatible blood.",
+  "homeMyRequestsTitle": "Your open requests",
+  "homeMyRequestsUnits": "{units, plural, =1{1 unit} other{{units} units}}",
+  "@homeMyRequestsUnits": {
+    "placeholders": {
+      "units": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineTitle": "You're offline",
+  "offlineBody": "Check your connection and try again.",
+  "retryConnection": "Retry connection",
+  "neededByDateTime": "Needed by {dateTime}",
+  "@neededByDateTime": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyRadiusLabel": "Search radius",
+  "nearbyRadiusOption": "{km} km",
+  "@nearbyRadiusOption": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyFilterAll": "All",
+  "nearbyFilterUrgent": "Urgent & critical",
+  "nearbyFilterCanDonate": "Can donate to",
+  "nearbyLocationExplanationTitle": "Find requests near you",
+  "nearbyLocationExplanationBody": "Allow location access to see nearby blood requests. Your approximate location is only used to sort requests by distance and is never shown to others.",
+  "nearbyUseMyLocation": "Use my location",
+  "nearbyViewDetails": "View details",
+  "nearbyDetailsTitle": "Request details",
+  "nearbyDetailHospital": "Hospital",
+  "nearbyDetailBloodGroup": "Blood group needed",
+  "nearbyDetailUrgency": "Urgency",
+  "nearbyDetailNeededBy": "Needed by",
+  "nearbyDetailDistance": "Approx. distance",
+  "nearbyDistanceValue": "{distance} km",
+  "@nearbyDistanceValue": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyDistanceAway": "Approx. {distance} km away",
+  "@nearbyDistanceAway": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "urgencyNormal": "Normal",
+  "urgencyUrgent": "Urgent",
+  "urgencyCritical": "Critical",
+  "nearbyYouCanHelp": "You can help",
+  "nearbyEmptyTitle": "All nearby requests are covered",
+  "nearbyEmptyBody": "No open requests near you right now. We'll let you know if someone needs your help.",
+  "nearbyFilterEmptyTitle": "No requests match this filter",
+  "nearbyFilterEmptyBody": "Try another filter to see nearby requests.",
+  "nearbyClearFilter": "Show all",
+  "nearbyErrorTitle": "Couldn't load nearby requests",
+  "nearbyErrorBody": "Please check your connection and try again.",
+  "nearbyOfflineTitle": "You're offline",
+  "nearbyOfflineBody": "Live donor requests need an internet connection. Reconnect to see updates.",
+  "nearbyRetryConnection": "Retry connection",
+  "nearbyRequestUnavailable": "This request is no longer available.",
+  "profileTabTitle": "Profile",
+  "profileFallbackName": "Your account",
+  "profileAccountSection": "Account",
+  "profileEmailLabel": "Email",
+  "profilePhoneLabel": "Phone",
+  "profileNotAdded": "Not added",
+  "profileDonorCardTitle": "My donor profile",
+  "profileDonorCardEmptyTitle": "Become a donor",
+  "profileDonorCardSubtitle": "Register as a donor or manage your availability.",
+  "comingSoon": "Coming soon",
+  "requestsPlaceholderBody": "Blood request details and responses are coming in a future update.",
+  "historyPlaceholderBody": "Your donation and request history will appear here soon.",
+  "notificationsPlaceholderBody": "Request alerts and updates will appear here soon.",
+  "newRequestPlaceholderBody": "Creating a blood request is coming in a future update.",
+  "requestNewTitle": "Request blood",
+  "requestNewSubtitle": "Tell us what is needed. Nearby donors will be alerted.",
+  "requestStepOf": "Step {step} of 2",
+  "@requestStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "requestBloodGroupLabel": "Blood group needed",
+  "requestUnitsLabel": "Units needed",
+  "requestUnitsValue": "{units, plural, =1{1 unit} other{{units} units}}",
+  "@requestUnitsValue": {
+    "placeholders": {
+      "units": {
+        "type": "int"
+      }
+    }
+  },
+  "requestUnitsDecrease": "Decrease units",
+  "requestUnitsIncrease": "Increase units",
+  "requestHospitalLabel": "Hospital",
+  "requestHospitalHint": "Search or enter the hospital name",
+  "requestRecentHospitals": "Recent hospitals",
+  "requestMapSelect": "Choose hospital location",
+  "requestMapChange": "Change location",
+  "requestMapSelected": "Hospital location selected",
+  "requestNeededByLabel": "Needed by",
+  "requestPresetWithin3Hours": "Within 3 hours",
+  "requestPresetToday": "Today, 6 PM",
+  "requestPresetTomorrow": "Tomorrow, 9 AM",
+  "requestPresetCustom": "Pick date & time",
+  "requestUrgencyLabel": "Urgency",
+  "requestUrgencyNormalHint": "Within a day or two",
+  "requestUrgencyUrgentHint": "Needed within hours",
+  "requestUrgencyCriticalHint": "Life-threatening, act now",
+  "requestNoteLabel": "Note for donors (optional)",
+  "requestNoteHint": "Ward, entrance, or other helpful details. Don't include phone numbers.",
+  "requestNotePrivacyWarning": "Please remove phone numbers or personal details from the note.",
+  "requestReviewButton": "Review request",
+  "requestLeaveTitle": "Discard this request?",
+  "requestLeaveBody": "Your details won't be saved.",
+  "requestKeepEditing": "Keep editing",
+  "requestDiscard": "Discard",
+  "requestDuplicateTitle": "You already have an open request",
+  "requestDuplicateBody": "You can still send this request. Donors may see both requests.",
+  "requestSendAnyway": "Send anyway",
+  "requestCancel": "Cancel",
+  "requestOffline": "You're offline. Reconnect to send this request.",
+  "requestSubmitFailed": "Couldn't send your request. Please try again.",
+  "requestReviewTitle": "Review request",
+  "requestReviewSubtitle": "Check the details before alerting donors.",
+  "requestReviewBloodGroup": "Blood group",
+  "requestReviewUnits": "Units",
+  "requestReviewHospital": "Hospital",
+  "requestReviewLocation": "Location",
+  "requestReviewNeededBy": "Needed by",
+  "requestReviewUrgency": "Urgency",
+  "requestReviewNote": "Note",
+  "requestReviewNoNote": "No note added",
+  "requestReviewEdit": "Edit",
+  "requestReviewPhoneTitle": "Your phone number",
+  "requestReviewPhonePrivacy": "Shared only with donors who accept.",
+  "requestReviewChangePhone": "Change",
+  "requestReviewNotice": "We'll alert compatible donors near the hospital. This does not guarantee a donor.",
+  "requestSendRequest": "Send request",
+  "requestSending": "Sending request…",
+  "requestSuccessTitle": "Request sent",
+  "requestSuccessBody": "We're alerting compatible donors near the hospital. You can track responses from Home.",
+  "requestViewRequest": "View request",
+  "requestBackHome": "Back to home",
+  "requestPlaceholderTitle": "Request details",
+  "requestPlaceholderBody": "Responses and donor matches for this request are coming in a future update.",
+  "requestMapTitle": "Hospital location",
+  "requestMapInstructions": "Drag the map so the pin sits on the hospital entrance.",
+  "requestMapUseCurrent": "Use my location",
+  "requestMapConfirm": "Use this location",
+  "requestMapLocating": "Finding your location…",
+  "requestMapPermissionTitle": "Location permission needed",
+  "requestMapPermissionBody": "Allow location access to center the map on you. You can also drag the map and place the pin manually.",
+  "requestMapServicesTitle": "Turn on location services",
+  "requestMapServicesBody": "Location is off. You can still choose the hospital by dragging the map.",
+  "requestMapUnavailable": "Couldn't get your location. Drag the map to choose the hospital.",
+  "requestMapOpenSettings": "Open settings",
+  "requestMapTryAgain": "Try again",
+  "requestMapBack": "Back",
+  "requestPhoneMissing": "Add a phone number so donors can reach you.",
+  "requestAddPhone": "Add phone number",
+  "completeProfileEditTitle": "Edit phone number",
+  "completeProfileSavePhone": "Save phone number",
+  "errorInvalidUnits": "Choose between 1 and 10 units.",
+  "errorHospitalRequired": "Enter the hospital name.",
+  "errorInvalidHospitalName": "Hospital name must be 2–100 characters.",
+  "errorNeededByRequired": "Choose when the blood is needed.",
+  "errorNeededByTooSoon": "Choose a time at least 15 minutes from now.",
+  "errorNeededByTooFar": "Choose a time within the next 7 days.",
+  "errorNoteTooLong": "Keep the note under 200 characters.",
+  "errorHospitalLocationRequired": "Choose the hospital location on the map."
+}
