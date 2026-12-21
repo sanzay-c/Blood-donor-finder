@@ -40,9 +40,26 @@ flutter gen-l10n
 flutter analyze
 flutter test
 ```
-
 ### Build (Examples)
 ```sh
 flutter build apk --flavor dev -t lib/main_dev.dart
+
+
+## Screenshots
+
+App walkthrough from onboarding to home screen:
+
+<div align="center">
+
+| Onboarding | Language Selection | Blood Donor Profile |
+|:---:|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/f71d9d26-b36d-4b79-bb61-7f714d5d894f" width="180"/> | <img src="https://github.com/user-attachments/assets/feedda4c-f74e-4df2-8cc5-5f0eb6c61873" width="180"/> | <img src="https://github.com/user-attachments/assets/c7c4f737-1fbf-4950-9620-894f2d3feadf" width="180"/> |
+
+| Donor Profile | Home Screen | Blood Donor Details |
+|:---:|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/d1f75ac1-433d-4d70-9eb2-e85df7b69ef5" width="180"/> | <img src="https://github.com/user-attachments/assets/fa9b3c34-c288-440a-b4cc-8307583d795e" width="180"/> | <img src="https://github.com/user-attachments/assets/8e1c1297-59f9-4fe0-9597-32522f6fdf44" width="180"/> |
+
+</div>
+
 flutter build apk --flavor prod -t lib/main_prod.dart
 ```
