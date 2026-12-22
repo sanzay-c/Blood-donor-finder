@@ -217,6 +217,10 @@ class AppLocalizationsNe extends AppLocalizations {
   String get errorRequestClosed => 'यो रगत अनुरोध बन्द भइसकेको छ।';
 
   @override
+  String get errorInvalidStatus =>
+      'यो अनुरोधलाई त्यो स्थितिमा बन्द गर्न सकिँदैन।';
+
+  @override
   String get errorAlreadyResponded =>
       'तपाईंले यो अनुरोधमा पहिले नै प्रतिक्रिया दिइसक्नुभएको छ।';
 
@@ -1160,4 +1164,681 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get errorHospitalLocationRequired =>
       'नक्सामा अस्पतालको स्थान छान्नुहोस्।';
+
+  @override
+  String get searchingTitle => 'रक्तदाता खोज्दै';
+
+  @override
+  String get searchingLoading => 'अस्पताल नजिक रक्तदाता जाँच्दै…';
+
+  @override
+  String get searchingRadarLabel => 'मिल्ने रक्तदाता खोज्दै';
+
+  @override
+  String get searchingHeroSearching => 'रक्तदाता खोज्दै';
+
+  @override
+  String get searchingHeroResponding => 'रक्तदाताले प्रतिक्रिया दिँदैछन्';
+
+  @override
+  String get searchingHeroEnoughAccepted => 'पर्याप्त रक्तदाताले स्वीकार गरे';
+
+  @override
+  String get searchingHeroFulfilled => 'अनुरोध पूरा भयो';
+
+  @override
+  String get searchingHeroCancelled => 'अनुरोध रद्द गरियो';
+
+  @override
+  String get searchingHeroExpired => 'अनुरोधको समय सकियो';
+
+  @override
+  String searchingHeroSubtitle(
+    Object bloodGroup,
+    Object hospital,
+    Object radius,
+  ) {
+    return '$hospital वरपर $radius किमीभित्रका मिल्ने $bloodGroup रक्तदातालाई जानकारी दिँदैछौं।';
+  }
+
+  @override
+  String get searchingHeroSubtitleEnough =>
+      'यो अनुरोधका लागि पर्याप्त रक्तदाताले स्वीकार गरेका छन्।';
+
+  @override
+  String get searchingFulfilledBody =>
+      'पर्याप्त रक्तदाताले स्वीकार गरेका छन्। रक्तदान मिलाउन तिनीहरूलाई हेर्नुहोस्।';
+
+  @override
+  String get searchingCancelledBody =>
+      'रक्तदाताले अब यो अनुरोध देख्न वा प्रतिक्रिया दिन सक्दैनन्।';
+
+  @override
+  String get searchingExpiredBody =>
+      'यो अनुरोध अब सक्रिय छैन। रगत अझै आवश्यक भए नयाँ अनुरोध बनाउनुहोस्।';
+
+  @override
+  String get searchingLoadFailedTitle => 'यो अनुरोध लोड गर्न सकिएन';
+
+  @override
+  String get searchingNotFoundTitle => 'अनुरोध भेटिएन';
+
+  @override
+  String get searchingNotFoundBody =>
+      'यो अनुरोध हटाइएको हुन सक्छ, वा तपाईंसँग यसको पहुँच छैन।';
+
+  @override
+  String searchingOfflineBanner(Object time) {
+    return 'अफलाइन — अन्तिम अद्यावधिक $time देखाइँदै';
+  }
+
+  @override
+  String get searchingRefreshFailed =>
+      'रिफ्रेस गर्न सकिएन। नवीनतम डेटा देखाइँदै';
+
+  @override
+  String get searchingLiveCounts => 'प्रत्यक्ष प्रतिक्रिया';
+
+  @override
+  String get searchingStatNotified => 'जानकारी दिइएका';
+
+  @override
+  String get searchingStatAccepted => 'स्वीकार गरेका';
+
+  @override
+  String get searchingStatDeclined => 'अस्वीकार गरेका';
+
+  @override
+  String searchingAcceptedProgress(Object accepted, Object units) {
+    return '$units युनिटमध्ये $accepted स्वीकार भयो';
+  }
+
+  @override
+  String get searchingAreaTitle => 'खोज क्षेत्र';
+
+  @override
+  String searchingRadiusValue(Object radius) {
+    return '$radius किमीभित्र';
+  }
+
+  @override
+  String searchingRadiusHint(Object maxRadius) {
+    return 'आवश्यक परे खोज $maxRadius किमीसम्म फैलाउनेछौं।';
+  }
+
+  @override
+  String searchingNextBatchIn(num minutes) {
+    return 'अर्को ब्याच $minutes मिनेटमा';
+  }
+
+  @override
+  String get searchingNextBatchSoon => 'अर्को ब्याच चाँडै सुरु हुँदैछ';
+
+  @override
+  String searchingExpiresIn(Object duration) {
+    return '$duration मा समाप्त';
+  }
+
+  @override
+  String get searchingExpiresSoon => 'चाँडै समाप्त हुँदैछ';
+
+  @override
+  String searchingDurationHoursMinutes(num hours, num minutes) {
+    return '$hours घण्टा $minutes मिनेट';
+  }
+
+  @override
+  String searchingDurationMinutes(num minutes) {
+    return '$minutes मिनेट';
+  }
+
+  @override
+  String get searchingAcceptedTitle => 'रक्तदाताले स्वीकार गरे';
+
+  @override
+  String get searchingAcceptedTitleEnough => 'पर्याप्त रक्तदाताले स्वीकार गरे';
+
+  @override
+  String get searchingAcceptedBody =>
+      'तिनीहरू रक्तदान गर्न तयार छन्। स्वीकार गरेका रक्तदाता हेर्न अनुरोध खोल्नुहोस्।';
+
+  @override
+  String get searchingViewDonors => 'रक्तदाता हेर्नुहोस्';
+
+  @override
+  String get searchingNoDonorsTitle => 'नजिकै अहिलेसम्म कुनै रक्तदाता भेटिएन';
+
+  @override
+  String get searchingNoDonorsBody =>
+      'रक्तदाता दर्ता हुँदै जाँदा हामी जाँचिरहनेछौं र क्षेत्र फैलाउनेछौं। तपाईंले यो पनि गर्न सक्नुहुन्छ:';
+
+  @override
+  String get searchingTipShare =>
+      'आफ्नो अनुरोधलाई विश्वासिला मानिसहरूसँग साझा गर्नुहोस्।';
+
+  @override
+  String get searchingTipReachable =>
+      'फोन नजिकै राख्नुहोस् ताकि छिटो प्रतिक्रिया दिन सक्नुहुन्छ।';
+
+  @override
+  String get searchingTipExpand =>
+      'चाँडै फेरि हेर्नुहोस् — खोज क्षेत्र स्वतः फैलिन्छ।';
+
+  @override
+  String get searchingShare => 'अनुरोध साझा गर्नुहोस्';
+
+  @override
+  String get searchingShareSubject => 'रक्त अनुरोध';
+
+  @override
+  String get searchingShareFailed =>
+      'साझा गर्न खोल्न सकिएन। कृपया पुन: प्रयास गर्नुहोस्।';
+
+  @override
+  String get searchingCancelRequest => 'अनुरोध रद्द गर्नुहोस्';
+
+  @override
+  String get searchingCancelTitle => 'यो अनुरोध रद्द गर्नुहुन्छ?';
+
+  @override
+  String get searchingCancelBody =>
+      'रक्तदाताले अब अपडेट पाउने छैनन् र प्रतिक्रिया दिन सक्दैनन्।';
+
+  @override
+  String get searchingKeepRequest => 'अनुरोध राख्नुहोस्';
+
+  @override
+  String get searchingCancelling => 'रद्द गर्दै…';
+
+  @override
+  String get searchingCreateSimilar => 'मिल्दो अनुरोध बनाउनुहोस्';
+
+  @override
+  String get searchingDetailsTitle => 'अनुरोध विवरण';
+
+  @override
+  String get errorRequestNotFound => 'यो अनुरोध भेटिएन।';
+
+  @override
+  String get myRequestsTitle => 'मेरा अनुरोधहरू';
+
+  @override
+  String get myRequestsFilterAll => 'सबै';
+
+  @override
+  String get myRequestsFilterOpen => 'खुला';
+
+  @override
+  String get myRequestsFilterCompleted => 'सम्पन्न';
+
+  @override
+  String get myRequestsFilterClosed => 'बन्द';
+
+  @override
+  String get myRequestsStatusOpen => 'खुला';
+
+  @override
+  String get myRequestsStatusCompleted => 'सम्पन्न';
+
+  @override
+  String get myRequestsStatusCancelled => 'रद्द';
+
+  @override
+  String get myRequestsStatusExpired => 'म्याद सकिएको';
+
+  @override
+  String myRequestsAcceptedOfNeeded(int accepted, int needed) {
+    return '$needed मध्ये $accepted ले स्वीकारे';
+  }
+
+  @override
+  String myRequestsCreatedOn(String date) {
+    return '$date मा बनाइएको';
+  }
+
+  @override
+  String get myRequestsEmptyTitle => 'अहिलेसम्म कुनै रक्त अनुरोध छैन';
+
+  @override
+  String get myRequestsEmptyBody =>
+      'तपाईंले पठाएका अनुरोधहरू यहाँ देखिनेछन् ताकि रक्तदाताको प्रतिक्रिया ट्र्याक गर्न सकियोस्।';
+
+  @override
+  String get myRequestsEmptyFilteredTitle => 'यस फिल्टरमा कुनै अनुरोध छैन';
+
+  @override
+  String get myRequestsEmptyFilteredBody =>
+      'फिल्टर परिवर्तन गर्नुहोस् वा नयाँ रक्त अनुरोध बनाउनुहोस्।';
+
+  @override
+  String get myRequestsLoadFailedTitle => 'तपाईंका अनुरोधहरू लोड गर्न सकिएन';
+
+  @override
+  String get myRequestsOfflineBanner =>
+      'तपाईं अफलाइन हुनुहुन्छ। लोड गरिएका अनुरोधहरू देखाइँदैछ।';
+
+  @override
+  String get myRequestsLoadMoreFailed => 'थप अनुरोधहरू लोड गर्न सकिएन।';
+
+  @override
+  String get myRequestsRefreshFailed => 'अनुरोधहरू रिफ्रेस गर्न सकिएन।';
+
+  @override
+  String get requestDetailTitle => 'अनुरोध विवरण';
+
+  @override
+  String get requestDetailNoteLabel => 'टिप्पणी';
+
+  @override
+  String get requestDetailMapTitle => 'अस्पतालको स्थान';
+
+  @override
+  String get requestDetailGetDirections => 'दिशा हेर्नुहोस्';
+
+  @override
+  String get requestDetailDirectionsFailed => 'यस डिभाइसमा नक्सा खोल्न सकिएन।';
+
+  @override
+  String get requestDetailTimelineTitle => 'स्थिति विवरण';
+
+  @override
+  String get requestDetailTimelineCreated => 'अनुरोध सिर्जना गरियो';
+
+  @override
+  String requestDetailTimelineNotified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रक्तदातालाई जानकारी दिइयो',
+      one: '१ रक्तदातालाई जानकारी दिइयो',
+      zero: 'नजिकका रक्तदातालाई जानकारी पठाउने प्रतीक्षामा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestDetailTimelineAccepted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'पहिलो रक्तदाताले स्वीकार गरे ($count)',
+      one: 'पहिलो रक्तदाताले स्वीकार गरे (१)',
+      zero: 'रक्तदाताले स्वीकार गर्ने प्रतीक्षामा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestDetailTimelineDonated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रक्तदान पुष्टि भयो',
+      one: '१ रक्तदान पुष्टि भयो',
+      zero: 'अस्पतालमा रक्तदान',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get requestDetailTimelineCompleted => 'सम्पन्न भयो';
+
+  @override
+  String get requestDetailTimelineCancelled => 'रद्द गरियो';
+
+  @override
+  String get requestDetailTimelineExpired => 'म्याद सकियो';
+
+  @override
+  String get requestDetailLiveTitle => 'प्रत्यक्ष खोजी';
+
+  @override
+  String get requestDetailOpenLiveSearch => 'प्रत्यक्ष खोजी खोल्नुहोस्';
+
+  @override
+  String get requestDetailDonorsTitle => 'रक्तदाताहरू';
+
+  @override
+  String requestDetailDonorNumber(int number) {
+    return 'रक्तदाता $number';
+  }
+
+  @override
+  String get requestDetailDonorStatusAccepted => 'स्वीकार गरेको';
+
+  @override
+  String get requestDetailDonorStatusDonated => 'रक्तदान गरेको';
+
+  @override
+  String get requestDetailDonorEmptyTitle =>
+      'अहिलेसम्म कुनै रक्तदाताले स्वीकार गरेका छैनन्';
+
+  @override
+  String get requestDetailDonorEmptyBody =>
+      'मिल्ने रक्तदाताले स्वीकार गरेपछि तिनीहरू यहाँ गोप्य रूपमा देखिनेछन्।';
+
+  @override
+  String get requestDetailContactButton => 'सम्पर्क';
+
+  @override
+  String get requestDetailContactSoon => 'अर्को अपडेटमा उपलब्ध हुनेछ';
+
+  @override
+  String get requestDetailAgoJustNow => 'भर्खरै स्वीकार गरियो';
+
+  @override
+  String requestDetailAgoMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes मिनेट अघि स्वीकार गरियो',
+      one: '१ मिनेट अघि स्वीकार गरियो',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestDetailAgoHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours घण्टा अघि स्वीकार गरियो',
+      one: '१ घण्टा अघि स्वीकार गरियो',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestDetailAgoDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन अघि स्वीकार गरियो',
+      one: '१ दिन अघि स्वीकार गरियो',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get requestDetailMarkCompleted => 'सम्पन्न भएको चिन्ह लगाउनुहोस्';
+
+  @override
+  String get requestDetailCompleteTitle =>
+      'अनुरोध सम्पन्न भयो भनी चिन्ह लगाउनुहुन्छ?';
+
+  @override
+  String get requestDetailCompleteBody =>
+      'तपाईंले आवश्यक रगत पाइसक्नुभयो भनी पुष्टि गर्नुहोस्। जानकारी दिइएका रक्तदाताहरूलाई यो अनुरोध बन्द भएको सूचित गरिनेछ।';
+
+  @override
+  String get requestDetailConfirmComplete => 'हो, सम्पन्न भयो';
+
+  @override
+  String get requestDetailCancelBody =>
+      'जानकारी दिइएका र स्वीकार गरेका रक्तदाताहरूलाई अब रगत आवश्यक नभएको सूचित गरिनेछ।';
+
+  @override
+  String get requestDetailCompleting => 'सम्पन्न गर्दै…';
+
+  @override
+  String get requestDetailBackButton => 'पछाडि जानुहोस्';
+
+  @override
+  String get requestDetailOfflineBanner =>
+      'तपाईं अफलाइन हुनुहुन्छ। अन्तिम लोड गरिएको विवरण देखाइँदैछ।';
+
+  @override
+  String get requestDetailRefreshFailed => 'विवरण रिफ्रेस गर्न सकिएन।';
+
+  @override
+  String get errorMatchNotFound => 'यो अनुरोध अब उपलब्ध छैन।';
+
+  @override
+  String get requestsTabMyRequests => 'मेरा अनुरोधहरू';
+
+  @override
+  String get requestsTabForMe => 'मेरा लागि';
+
+  @override
+  String get incomingFilterPending => 'प्रतीक्षामा';
+
+  @override
+  String get incomingFilterAccepted => 'स्वीकार गरिएका';
+
+  @override
+  String get incomingFilterPast => 'पुराना';
+
+  @override
+  String get incomingFilterAll => 'सबै';
+
+  @override
+  String get incomingListTitle => 'मेरा लागि अनुरोधहरू';
+
+  @override
+  String incomingPendingBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count अनुरोध प्रतीक्षामा',
+      one: '१ अनुरोध प्रतीक्षामा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get incomingListEmptyTitle => 'अहिलेसम्म कुनै अनुरोध छैन';
+
+  @override
+  String get incomingListEmptyBody =>
+      'नजिकै कसैलाई मिल्ने रक्त समूह चाहिएको अनुरोध यहाँ देखिनेछ।';
+
+  @override
+  String get incomingListFilteredEmptyTitle => 'यो फिल्टरमा कुनै अनुरोध छैन';
+
+  @override
+  String get incomingListFilteredEmptyBody =>
+      'थप अनुरोध हेर्न अर्को फिल्टर छान्नुहोस्।';
+
+  @override
+  String get incomingListLoadFailed => 'आएका अनुरोधहरू लोड गर्न सकिएन।';
+
+  @override
+  String get incomingListOffline =>
+      'तपाईं अफलाइन हुनुहुन्छ। इन्टरनेट जडान गरेर पुन: प्रयास गर्नुहोस्।';
+
+  @override
+  String get incomingListRefreshFailed => 'आएका अनुरोधहरू रिफ्रेस गर्न सकिएन।';
+
+  @override
+  String get incomingListLoadMoreFailed => 'थप अनुरोधहरू लोड गर्न सकिएन।';
+
+  @override
+  String incomingDistanceApprox(String distance) {
+    return 'करिब $distance कि.मि. टाढा';
+  }
+
+  @override
+  String incomingTimeLeftMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes मिनेट बाँकी',
+      one: '१ मिनेट बाँकी',
+      zero: 'एक मिनेटभन्दा कम बाँकी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String incomingTimeLeftHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours घण्टा बाँकी',
+      one: '१ घण्टा बाँकी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String incomingTimeLeftDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन बाँकी',
+      one: '१ दिन बाँकी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String incomingUnits(int units) {
+    String _temp0 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: '$units युनिट आवश्यक',
+      one: '१ युनिट आवश्यक',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get incomingStatusPending => 'प्रतीक्षामा';
+
+  @override
+  String get incomingStatusAccepted => 'स्वीकार गरिएको';
+
+  @override
+  String get incomingStatusDeclined => 'अस्वीकार गरिएको';
+
+  @override
+  String get incomingStatusDonated => 'रक्तदान गरिएको';
+
+  @override
+  String get incomingExpired => 'म्याद सकियो';
+
+  @override
+  String get incomingDetailTitle => 'नजिकै कसैलाई रगत चाहिएको छ';
+
+  @override
+  String get incomingDetailNotFoundTitle => 'अनुरोध भेटिएन';
+
+  @override
+  String get incomingDetailNotFoundBody =>
+      'यो अनुरोध अब तपाईंका लागि उपलब्ध छैन।';
+
+  @override
+  String get incomingDetailLoadFailed => 'यो अनुरोध लोड गर्न सकिएन।';
+
+  @override
+  String get incomingDetailOffline =>
+      'तपाईं अफलाइन हुनुहुन्छ। यो अनुरोध हेर्न इन्टरनेट जडान गर्नुहोस्।';
+
+  @override
+  String get incomingClosedBanner => 'यो अनुरोध बन्द भइसकेको छ।';
+
+  @override
+  String get incomingAcceptButton => 'स्वीकार गर्नुहोस्';
+
+  @override
+  String get incomingDeclineButton => 'अस्वीकार गर्नुहोस्';
+
+  @override
+  String get incomingAcceptConfirmTitle => 'यो अनुरोध स्वीकार गर्नुहुन्छ?';
+
+  @override
+  String get incomingAcceptConfirmBody =>
+      'तपाईंले स्वीकार गरेपछि तपाईंको नाम र फोन नम्बर रगत माग्ने व्यक्तिलाई देखाइनेछ।';
+
+  @override
+  String get incomingDeclineConfirmTitle => 'यो अनुरोध अस्वीकार गर्नुहुन्छ?';
+
+  @override
+  String get incomingDeclineConfirmBody =>
+      'अस्वीकार गरेपछि तपाईंले यस अनुरोधमा प्रतिक्रिया दिन सक्नुहुने छैन।';
+
+  @override
+  String get incomingNotNow => 'अहिले होइन';
+
+  @override
+  String get incomingAcceptSuccess =>
+      'तपाईंले अनुरोध स्वीकार गर्नुभयो। अब सम्पर्क विवरण उपलब्ध छन्।';
+
+  @override
+  String get incomingDeclineSuccess => 'तपाईंले अनुरोध अस्वीकार गर्नुभयो।';
+
+  @override
+  String get incomingRequestFull =>
+      'पर्याप्त रक्तदाताले स्वीकार गरिसक्नुभएको छ। धन्यवाद!';
+
+  @override
+  String get incomingRequestClosed => 'यो अनुरोध बन्द भइसकेको छ।';
+
+  @override
+  String get incomingContactCardTitle => 'अनुरोधकर्ताको सम्पर्क';
+
+  @override
+  String get incomingContactUnavailable => 'सम्पर्क अब उपलब्ध छैन।';
+
+  @override
+  String get incomingContactLoading => 'सम्पर्क विवरण लोड हुँदैछ…';
+
+  @override
+  String get incomingSafetyText =>
+      'रक्तदान स्वेच्छिक हो। कहिल्यै पैसा नदिनुहोस् वा नमाग्नुहोस्। अस्पतालमै भेट्नुहोस् र अस्पतालका कर्मचारीसँग पुष्टि गर्नुहोस्।';
+
+  @override
+  String get incomingReport => 'रिपोर्ट गर्नुहोस्';
+
+  @override
+  String get incomingReportComingSoon =>
+      'रिपोर्ट गर्ने सुविधा आगामी अपडेटमा उपलब्ध हुनेछ।';
+
+  @override
+  String get incomingWithdrawButton => 'अब रक्तदान गर्न सक्दिनँ';
+
+  @override
+  String get incomingWithdrawTitle => 'स्वीकार गरेको फिर्ता लिनुहुन्छ?';
+
+  @override
+  String get incomingWithdrawBody =>
+      'अब रक्तदान गर्न नसक्ने जानकारी अनुरोधकर्तालाई दिइनेछ।';
+
+  @override
+  String get incomingWithdrawSuccess => 'तपाईंको स्वीकृति फिर्ता लिइयो।';
+
+  @override
+  String get contactCall => 'फोन गर्नुहोस्';
+
+  @override
+  String get contactSms => 'एसएमएस';
+
+  @override
+  String get contactCopyNumber => 'नम्बर प्रतिलिपि गर्नुहोस्';
+
+  @override
+  String get contactNumberCopied => 'नम्बर प्रतिलिपि गरियो।';
+
+  @override
+  String get contactActionUnavailable =>
+      'तपाईंको डिभाइसमा यो सुविधा उपलब्ध छैन। नम्बर प्रतिलिपि गर्न सक्नुहुन्छ।';
+
+  @override
+  String get contactDirections => 'अस्पताल जाने दिशा';
+
+  @override
+  String get contactDirectionsFailed => 'दिशा खोल्न सकिएन।';
+
+  @override
+  String get requesterContactSheetTitle => 'रक्तदाताको सम्पर्क';
+
+  @override
+  String get requesterContactSafetyText =>
+      'कृपया रक्तदाता र अस्पतालसँग पुष्टि गर्नुहोस्।';
+
+  @override
+  String get requesterContactUnavailable => 'सम्पर्क अब उपलब्ध छैन।';
+
+  @override
+  String get requesterContactLoading => 'सम्पर्क विवरण लोड हुँदैछ…';
 }

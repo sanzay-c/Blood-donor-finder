@@ -10,6 +10,7 @@ import 'package:blood_donor_finder/features/home/data/repositories/home_reposito
 import 'package:blood_donor_finder/features/home/domain/entities/my_open_request.dart';
 import 'package:blood_donor_finder/features/home/domain/entities/nearby_request.dart';
 import 'package:blood_donor_finder/features/profile/domain/entities/blood_group.dart';
+import 'package:blood_donor_finder/features/request/data/dev/dev_dummy_request_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
@@ -352,7 +353,10 @@ void main() {
 
   group('DevDummyHomeRepository', () {
     test('filters dummy nearby requests by radius', () async {
-      final repository = DevDummyHomeRepository(DevDummyBackend());
+      final repository = DevDummyHomeRepository(
+        DevDummyBackend(),
+        DevDummyRequestStore(),
+      );
 
       final wide = await repository.getNearbyRequests(
         latitude: 27.72,
@@ -375,7 +379,10 @@ void main() {
     test('returns fallback config, empty own requests, and profile name',
         () async {
       final backend = DevDummyBackend();
-      final repository = DevDummyHomeRepository(backend);
+      final repository = DevDummyHomeRepository(
+        backend,
+        DevDummyRequestStore(),
+      );
 
       expect(
         await repository.getDonationGapDays(),

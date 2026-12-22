@@ -8,12 +8,16 @@ import 'package:blood_donor_finder/features/auth/presentation/pages/complete_pro
 import 'package:blood_donor_finder/features/auth/presentation/pages/email_login_page.dart';
 import 'package:blood_donor_finder/features/auth/presentation/pages/otp_verification_page.dart';
 import 'package:blood_donor_finder/features/home/presentation/pages/home_page.dart';
+import 'package:blood_donor_finder/features/incoming/presentation/pages/incoming_detail_page.dart';
+import 'package:blood_donor_finder/features/matching/presentation/pages/searching_donors_page.dart';
 import 'package:blood_donor_finder/features/profile/presentation/pages/donor_profile_page.dart';
 import 'package:blood_donor_finder/features/profile/presentation/pages/donor_registration_page.dart';
 import 'package:blood_donor_finder/features/profile/presentation/pages/edit_donor_profile_page.dart';
 import 'package:blood_donor_finder/features/profile/presentation/pages/profile_tab_page.dart';
+import 'package:blood_donor_finder/features/request/domain/entities/new_request_draft.dart';
 import 'package:blood_donor_finder/features/request/presentation/pages/create_request_page.dart';
-import 'package:blood_donor_finder/features/request/presentation/pages/request_details_placeholder_page.dart';
+import 'package:blood_donor_finder/features/request/presentation/pages/my_requests_page.dart';
+import 'package:blood_donor_finder/features/request/presentation/pages/request_detail_page.dart';
 import 'package:blood_donor_finder/features/splash/presentation/pages/language_choice_page.dart';
 import 'package:blood_donor_finder/features/splash/presentation/pages/onboarding_page.dart';
 import 'package:blood_donor_finder/features/splash/presentation/pages/splash_page.dart';
@@ -92,11 +96,7 @@ GoRouter createAppRouter({
               GoRoute(
                 name: AppRoutes.requestsName,
                 path: AppRoutes.requestsPath,
-                builder: (context, state) => ComingSoonPage(
-                  title: context.l10n.navRequests,
-                  body: context.l10n.requestsPlaceholderBody,
-                  icon: Icons.bloodtype_outlined,
-                ),
+                builder: (context, state) => const MyRequestsPage(),
               ),
             ],
           ),
@@ -137,14 +137,30 @@ GoRouter createAppRouter({
       GoRoute(
         name: AppRoutes.newRequestName,
         path: AppRoutes.newRequestPath,
-        builder: (context, state) => const CreateRequestPage(),
+        builder: (context, state) {
+          final extra = state.extra;
+          return CreateRequestPage(
+            initialDraft: extra is NewRequestDraft ? extra : null,
+          );
+        },
+      ),
+      GoRoute(
+        name: AppRoutes.requestSearchingName,
+        path: AppRoutes.requestSearchingPath,
+        builder: (context, state) =>
+            SearchingDonorsPage(requestId: state.pathParameters['id'] ?? ''),
       ),
       GoRoute(
         name: AppRoutes.requestDetailsName,
         path: AppRoutes.requestDetailsPath,
-        builder: (context, state) => RequestDetailsPlaceholderPage(
-          requestId: state.pathParameters['id'] ?? '',
-        ),
+        builder: (context, state) =>
+            RequestDetailPage(requestId: state.pathParameters['id'] ?? ''),
+      ),
+      GoRoute(
+        name: AppRoutes.incomingDetailName,
+        path: AppRoutes.incomingDetailPath,
+        builder: (context, state) =>
+            IncomingDetailPage(matchId: state.pathParameters['matchId'] ?? ''),
       ),
       GoRoute(
         name: AppRoutes.donorRegisterName,

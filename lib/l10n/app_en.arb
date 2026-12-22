@@ -81,6 +81,7 @@
   "errorMustBe18": "You must be at least 18 years old to register as a donor.",
   "errorAccountSuspended": "Your account has been suspended. Please contact support.",
   "errorRequestClosed": "This blood request has been closed.",
+  "errorInvalidStatus": "This request cannot be closed with that status.",
   "errorAlreadyResponded": "You have already responded to this request.",
   "errorInvalidEmail": "Please enter a valid email address.",
   "errorOtpInvalid": "That code is incorrect. Please check and try again.",
@@ -446,5 +447,254 @@
   "errorNeededByTooSoon": "Choose a time at least 15 minutes from now.",
   "errorNeededByTooFar": "Choose a time within the next 7 days.",
   "errorNoteTooLong": "Keep the note under 200 characters.",
-  "errorHospitalLocationRequired": "Choose the hospital location on the map."
+  "errorHospitalLocationRequired": "Choose the hospital location on the map.",
+  "searchingTitle": "Searching donors",
+  "searchingLoading": "Checking for donors near the hospital…",
+  "searchingRadarLabel": "Searching for compatible donors",
+  "searchingHeroSearching": "Searching for donors",
+  "searchingHeroResponding": "Donors are responding",
+  "searchingHeroEnoughAccepted": "Enough donors accepted",
+  "searchingHeroFulfilled": "Request fulfilled",
+  "searchingHeroCancelled": "Request cancelled",
+  "searchingHeroExpired": "Request expired",
+  "searchingHeroSubtitle": "We're alerting compatible {bloodGroup} donors within {radius} km of {hospital}.",
+  "searchingHeroSubtitleEnough": "You have enough accepted donors for this request.",
+  "searchingFulfilledBody": "Enough donors accepted. View them to coordinate the donation.",
+  "searchingCancelledBody": "Donors can no longer see or respond to this request.",
+  "searchingExpiredBody": "This request is no longer active. Create a new one if blood is still needed.",
+  "searchingLoadFailedTitle": "Couldn't load this request",
+  "searchingNotFoundTitle": "Request not found",
+  "searchingNotFoundBody": "This request may have been removed, or you don't have access to it.",
+  "searchingOfflineBanner": "Offline — showing last updated {time}",
+  "searchingRefreshFailed": "Couldn't refresh. Showing the latest data.",
+  "searchingLiveCounts": "Live responses",
+  "searchingStatNotified": "Notified",
+  "searchingStatAccepted": "Accepted",
+  "searchingStatDeclined": "Declined",
+  "searchingAcceptedProgress": "{accepted} of {units} units accepted",
+  "searchingAreaTitle": "Search area",
+  "searchingRadiusValue": "Within {radius} km",
+  "searchingRadiusHint": "We'll widen the search up to {maxRadius} km if needed.",
+  "searchingNextBatchIn": "{minutes, plural, =1{Next batch in 1 minute} other{Next batch in {minutes} minutes}}",
+  "searchingNextBatchSoon": "Next batch starting soon",
+  "searchingExpiresIn": "Expires in {duration}",
+  "searchingExpiresSoon": "Expires soon",
+  "searchingDurationHoursMinutes": "{hours, plural, =1{1 hour} other{{hours} hours}} {minutes, plural, =1{1 minute} other{{minutes} minutes}}",
+  "searchingDurationMinutes": "{minutes, plural, =1{1 minute} other{{minutes} minutes}}",
+  "searchingAcceptedTitle": "Donors accepted",
+  "searchingAcceptedTitleEnough": "Enough donors accepted",
+  "searchingAcceptedBody": "They're ready to donate. Open the request to view accepted donors.",
+  "searchingViewDonors": "View donors",
+  "searchingNoDonorsTitle": "No donors found nearby yet",
+  "searchingNoDonorsBody": "We'll keep checking as donors register and widen the area. You can also:",
+  "searchingTipShare": "Share your request with people you trust.",
+  "searchingTipReachable": "Keep your phone nearby so you can respond quickly.",
+  "searchingTipExpand": "Check back soon — the search area widens automatically.",
+  "searchingShare": "Share request",
+  "searchingShareSubject": "Blood request",
+  "searchingShareFailed": "Couldn't open sharing. Please try again.",
+  "searchingCancelRequest": "Cancel request",
+  "searchingCancelTitle": "Cancel this request?",
+  "searchingCancelBody": "Donors will stop receiving updates and won't be able to respond.",
+  "searchingKeepRequest": "Keep request",
+  "searchingCancelling": "Cancelling…",
+  "searchingCreateSimilar": "Create similar request",
+  "searchingDetailsTitle": "Request details",
+  "errorRequestNotFound": "This request could not be found.",
+  "myRequestsTitle": "My requests",
+  "myRequestsFilterAll": "All",
+  "myRequestsFilterOpen": "Open",
+  "myRequestsFilterCompleted": "Completed",
+  "myRequestsFilterClosed": "Closed",
+  "myRequestsStatusOpen": "Open",
+  "myRequestsStatusCompleted": "Completed",
+  "myRequestsStatusCancelled": "Cancelled",
+  "myRequestsStatusExpired": "Expired",
+  "myRequestsAcceptedOfNeeded": "{accepted} accepted of {needed} needed",
+  "@myRequestsAcceptedOfNeeded": {
+    "placeholders": {
+      "accepted": { "type": "int" },
+      "needed": { "type": "int" }
+    }
+  },
+  "myRequestsCreatedOn": "Created {date}",
+  "@myRequestsCreatedOn": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "myRequestsEmptyTitle": "No blood requests yet",
+  "myRequestsEmptyBody": "Requests you send will appear here so you can track donor responses.",
+  "myRequestsEmptyFilteredTitle": "No requests in this filter",
+  "myRequestsEmptyFilteredBody": "Try switching filters or create a new blood request.",
+  "myRequestsLoadFailedTitle": "Couldn't load your requests",
+  "myRequestsOfflineBanner": "You're offline. Showing loaded requests.",
+  "myRequestsLoadMoreFailed": "Couldn't load more requests.",
+  "myRequestsRefreshFailed": "Couldn't refresh requests.",
+  "requestDetailTitle": "Request details",
+  "requestDetailNoteLabel": "Note",
+  "requestDetailMapTitle": "Hospital location",
+  "requestDetailGetDirections": "Get directions",
+  "requestDetailDirectionsFailed": "Couldn't open maps on this device.",
+  "requestDetailTimelineTitle": "Status timeline",
+  "requestDetailTimelineCreated": "Request created",
+  "requestDetailTimelineNotified": "{count, plural, =0{Waiting to notify nearby donors} =1{1 donor notified} other{{count} donors notified}}",
+  "@requestDetailTimelineNotified": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "requestDetailTimelineAccepted": "{count, plural, =0{Waiting for a donor to accept} =1{First donor accepted (1)} other{First donor accepted ({count})}}",
+  "@requestDetailTimelineAccepted": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "requestDetailTimelineDonated": "{count, plural, =0{Donation at hospital} =1{1 donation confirmed} other{{count} donations confirmed}}",
+  "@requestDetailTimelineDonated": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "requestDetailTimelineCompleted": "Completed",
+  "requestDetailTimelineCancelled": "Cancelled",
+  "requestDetailTimelineExpired": "Expired",
+  "requestDetailLiveTitle": "Live search",
+  "requestDetailOpenLiveSearch": "Open live search",
+  "requestDetailDonorsTitle": "Donors",
+  "requestDetailDonorNumber": "Donor {number}",
+  "@requestDetailDonorNumber": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "requestDetailDonorStatusAccepted": "Accepted",
+  "requestDetailDonorStatusDonated": "Donated",
+  "requestDetailDonorEmptyTitle": "No donors have accepted yet",
+  "requestDetailDonorEmptyBody": "When a compatible donor accepts, they'll appear here anonymously.",
+  "requestDetailContactButton": "Contact",
+  "requestDetailContactSoon": "Available in the next update",
+  "requestDetailAgoJustNow": "Accepted just now",
+  "requestDetailAgoMinutes": "{minutes, plural, =1{Accepted 1 min ago} other{Accepted {minutes} mins ago}}",
+  "@requestDetailAgoMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "requestDetailAgoHours": "{hours, plural, =1{Accepted 1 hr ago} other{Accepted {hours} hrs ago}}",
+  "@requestDetailAgoHours": {
+    "placeholders": {
+      "hours": { "type": "int" }
+    }
+  },
+  "requestDetailAgoDays": "{days, plural, =1{Accepted 1 day ago} other{Accepted {days} days ago}}",
+  "@requestDetailAgoDays": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "requestDetailMarkCompleted": "Mark as completed",
+  "requestDetailCompleteTitle": "Mark request as completed?",
+  "requestDetailCompleteBody": "Confirm that you received the blood you needed. Notified donors will be informed that this request is now closed.",
+  "requestDetailConfirmComplete": "Yes, completed",
+  "requestDetailCancelBody": "Notified and accepted donors will be informed that blood is no longer needed.",
+  "requestDetailCompleting": "Completing…",
+  "requestDetailBackButton": "Go back",
+  "requestDetailOfflineBanner": "You're offline. Showing last loaded details.",
+  "requestDetailRefreshFailed": "Couldn't refresh details.",
+  "errorMatchNotFound": "This request is no longer available.",
+  "requestsTabMyRequests": "My requests",
+  "requestsTabForMe": "For me",
+  "incomingFilterPending": "Pending",
+  "incomingFilterAccepted": "Accepted",
+  "incomingFilterPast": "Past",
+  "incomingFilterAll": "All",
+  "incomingListTitle": "Requests for me",
+  "incomingPendingBadge": "{count, plural, =1{1 pending request} other{{count} pending requests}}",
+  "@incomingPendingBadge": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "incomingListEmptyTitle": "No requests yet",
+  "incomingListEmptyBody": "When someone nearby needs a compatible blood group, their request will appear here.",
+  "incomingListFilteredEmptyTitle": "No requests in this filter",
+  "incomingListFilteredEmptyBody": "Try another filter to see more requests.",
+  "incomingListLoadFailed": "Couldn't load incoming requests.",
+  "incomingListOffline": "You're offline. Check your connection and try again.",
+  "incomingListRefreshFailed": "Couldn't refresh incoming requests.",
+  "incomingListLoadMoreFailed": "Couldn't load more requests.",
+  "incomingDistanceApprox": "About {distance} km away",
+  "@incomingDistanceApprox": {
+    "placeholders": {
+      "distance": { "type": "String" }
+    }
+  },
+  "incomingTimeLeftMinutes": "{minutes, plural, =0{Less than a minute left} =1{1 minute left} other{{minutes} minutes left}}",
+  "@incomingTimeLeftMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "incomingTimeLeftHours": "{hours, plural, =1{1 hour left} other{{hours} hours left}}",
+  "@incomingTimeLeftHours": {
+    "placeholders": {
+      "hours": { "type": "int" }
+    }
+  },
+  "incomingTimeLeftDays": "{days, plural, =1{1 day left} other{{days} days left}}",
+  "@incomingTimeLeftDays": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "incomingUnits": "{units, plural, =1{1 unit needed} other{{units} units needed}}",
+  "@incomingUnits": {
+    "placeholders": {
+      "units": { "type": "int" }
+    }
+  },
+  "incomingStatusPending": "Pending",
+  "incomingStatusAccepted": "Accepted",
+  "incomingStatusDeclined": "Declined",
+  "incomingStatusDonated": "Donated",
+  "incomingExpired": "Expired",
+  "incomingDetailTitle": "Someone nearby needs blood",
+  "incomingDetailNotFoundTitle": "Request not found",
+  "incomingDetailNotFoundBody": "This request is no longer available to you.",
+  "incomingDetailLoadFailed": "Couldn't load this request.",
+  "incomingDetailOffline": "You're offline. Reconnect to load this request.",
+  "incomingClosedBanner": "This request is closed.",
+  "incomingAcceptButton": "Accept",
+  "incomingDeclineButton": "Decline",
+  "incomingAcceptConfirmTitle": "Accept this request?",
+  "incomingAcceptConfirmBody": "If you accept, your name and phone number will be shown to the person who asked for blood.",
+  "incomingDeclineConfirmTitle": "Decline this request?",
+  "incomingDeclineConfirmBody": "You can no longer respond to this request after declining.",
+  "incomingNotNow": "Not now",
+  "incomingAcceptSuccess": "You accepted the request. Contact details are now available.",
+  "incomingDeclineSuccess": "You declined the request.",
+  "incomingRequestFull": "Enough donors have already accepted. Thank you!",
+  "incomingRequestClosed": "This request is closed.",
+  "incomingContactCardTitle": "Requester contact",
+  "incomingContactUnavailable": "Contact is no longer available.",
+  "incomingContactLoading": "Loading contact details…",
+  "incomingSafetyText": "Blood donation is voluntary. Never pay or ask for money. Meet at the hospital and confirm with the hospital staff.",
+  "incomingReport": "Report",
+  "incomingReportComingSoon": "Reporting will be available in a future update.",
+  "incomingWithdrawButton": "I can't donate anymore",
+  "incomingWithdrawTitle": "Withdraw your acceptance?",
+  "incomingWithdrawBody": "The requester will be notified that you can no longer donate.",
+  "incomingWithdrawSuccess": "Your acceptance was withdrawn.",
+  "contactCall": "Call",
+  "contactSms": "SMS",
+  "contactCopyNumber": "Copy number",
+  "contactNumberCopied": "Number copied.",
+  "contactActionUnavailable": "This action isn't available on your device. You can still copy the number.",
+  "contactDirections": "Directions to hospital",
+  "contactDirectionsFailed": "Couldn't open directions.",
+  "requesterContactSheetTitle": "Donor contact",
+  "requesterContactSafetyText": "Please confirm with the donor and the hospital.",
+  "requesterContactUnavailable": "Contact is no longer available.",
+  "requesterContactLoading": "Loading contact details…"
 }

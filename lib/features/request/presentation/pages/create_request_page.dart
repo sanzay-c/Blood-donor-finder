@@ -4,6 +4,7 @@ import 'package:blood_donor_finder/app/di/injection.dart';
 import 'package:blood_donor_finder/app/router/app_routes.dart';
 import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
 import 'package:blood_donor_finder/features/profile/domain/entities/geo_point.dart';
+import 'package:blood_donor_finder/features/request/domain/entities/new_request_draft.dart';
 import 'package:blood_donor_finder/features/request/presentation/bloc/create_request_cubit.dart';
 import 'package:blood_donor_finder/features/request/presentation/pages/map_location_picker_page.dart';
 import 'package:blood_donor_finder/features/request/presentation/widgets/request_flow_header.dart';
@@ -15,7 +16,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class CreateRequestPage extends StatefulWidget {
-  const CreateRequestPage({super.key});
+  const CreateRequestPage({this.initialDraft, super.key});
+
+  final NewRequestDraft? initialDraft;
 
   @override
   State<CreateRequestPage> createState() => _CreateRequestPageState();
@@ -29,6 +32,10 @@ class _CreateRequestPageState extends State<CreateRequestPage> {
   void initState() {
     super.initState();
     _cubit = getIt<CreateRequestCubit>();
+    final initialDraft = widget.initialDraft;
+    if (initialDraft != null) {
+      _cubit.prefill(initialDraft);
+    }
     unawaited(_cubit.loadRecentHospitals());
   }
 
@@ -211,7 +218,7 @@ class _CreateRequestPageState extends State<CreateRequestPage> {
                             final id = state.createdRequestId;
                             if (id != null) {
                               context.push<void>(
-                                AppRoutes.requestDetailsLocation(id),
+                                AppRoutes.requestSearchingLocation(id),
                               );
                             }
                           },

@@ -29,6 +29,17 @@ abstract final class AppRoutes {
 
   static String requestDetailsLocation(String id) => '/requests/$id';
 
+  static const String incomingDetailName = 'incomingDetail';
+  static const String incomingDetailPath = '/incoming/:matchId';
+
+  static String incomingDetailLocation(String matchId) => '/incoming/$matchId';
+
+  static const String requestSearchingName = 'requestSearching';
+  static const String requestSearchingPath = '/requests/:id/searching';
+
+  static String requestSearchingLocation(String id) =>
+      '/requests/$id/searching';
+
   static const String historyName = 'history';
   static const String historyPath = '/history';
 

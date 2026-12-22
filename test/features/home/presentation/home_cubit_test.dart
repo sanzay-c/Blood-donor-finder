@@ -1,4 +1,5 @@
 import 'package:blood_donor_finder/core/error/failures.dart';
+import 'package:blood_donor_finder/core/events/request_refresh_signal.dart';
 import 'package:blood_donor_finder/core/usecase/usecase.dart';
 import 'package:blood_donor_finder/features/home/domain/entities/eligibility.dart';
 import 'package:blood_donor_finder/features/home/domain/entities/my_open_request.dart';
@@ -26,6 +27,7 @@ void main() {
   late MockGetMyOpenRequests getMyOpenRequests;
   late MockGetDonationGapDays getDonationGapDays;
   late MockCalculateEligibility calculateEligibility;
+  late RequestRefreshSignal refreshSignal;
 
   final profile = DonorProfile(
     bloodGroup: BloodGroup.oPositive,
@@ -57,6 +59,8 @@ void main() {
     getMyOpenRequests = MockGetMyOpenRequests();
     getDonationGapDays = MockGetDonationGapDays();
     calculateEligibility = MockCalculateEligibility();
+    refreshSignal = RequestRefreshSignal();
+    addTearDown(refreshSignal.dispose);
 
     when(
       () => getMyDisplayName(any()),
@@ -77,6 +81,7 @@ void main() {
     getMyOpenRequests,
     getDonationGapDays,
     calculateEligibility,
+    refreshSignal,
   );
 
   Future<void> settle() => Future<void>.delayed(Duration.zero);
@@ -331,5 +336,19 @@ void main() {
       ),
     ).called(1);
     expect(cubit.state.eligibility, eligible);
+  });
+
+  test('reloads own requests when RequestRefreshSignal notifies', () async {
+    final cubit = buildCubit();
+    addTearDown(cubit.close);
+
+    await cubit.load();
+    await settle();
+    clearInteractions(getMyOpenRequests);
+
+    refreshSignal.notify();
+    await settle();
+
+    verify(() => getMyOpenRequests(any())).called(1);
   });
 }

@@ -482,6 +482,12 @@ abstract class AppLocalizations {
   /// **'This blood request has been closed.'**
   String get errorRequestClosed;
 
+  /// No description provided for @errorInvalidStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'This request cannot be closed with that status.'**
+  String get errorInvalidStatus;
+
   /// No description provided for @errorAlreadyResponded.
   ///
   /// In en, this message translates to:
@@ -2137,6 +2143,1048 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the hospital location on the map.'**
   String get errorHospitalLocationRequired;
+
+  /// No description provided for @searchingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching donors'**
+  String get searchingTitle;
+
+  /// No description provided for @searchingLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for donors near the hospital…'**
+  String get searchingLoading;
+
+  /// No description provided for @searchingRadarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for compatible donors'**
+  String get searchingRadarLabel;
+
+  /// No description provided for @searchingHeroSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for donors'**
+  String get searchingHeroSearching;
+
+  /// No description provided for @searchingHeroResponding.
+  ///
+  /// In en, this message translates to:
+  /// **'Donors are responding'**
+  String get searchingHeroResponding;
+
+  /// No description provided for @searchingHeroEnoughAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough donors accepted'**
+  String get searchingHeroEnoughAccepted;
+
+  /// No description provided for @searchingHeroFulfilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Request fulfilled'**
+  String get searchingHeroFulfilled;
+
+  /// No description provided for @searchingHeroCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Request cancelled'**
+  String get searchingHeroCancelled;
+
+  /// No description provided for @searchingHeroExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Request expired'**
+  String get searchingHeroExpired;
+
+  /// No description provided for @searchingHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re alerting compatible {bloodGroup} donors within {radius} km of {hospital}.'**
+  String searchingHeroSubtitle(
+    Object bloodGroup,
+    Object hospital,
+    Object radius,
+  );
+
+  /// No description provided for @searchingHeroSubtitleEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'You have enough accepted donors for this request.'**
+  String get searchingHeroSubtitleEnough;
+
+  /// No description provided for @searchingFulfilledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough donors accepted. View them to coordinate the donation.'**
+  String get searchingFulfilledBody;
+
+  /// No description provided for @searchingCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Donors can no longer see or respond to this request.'**
+  String get searchingCancelledBody;
+
+  /// No description provided for @searchingExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is no longer active. Create a new one if blood is still needed.'**
+  String get searchingExpiredBody;
+
+  /// No description provided for @searchingLoadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this request'**
+  String get searchingLoadFailedTitle;
+
+  /// No description provided for @searchingNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request not found'**
+  String get searchingNotFoundTitle;
+
+  /// No description provided for @searchingNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This request may have been removed, or you don\'t have access to it.'**
+  String get searchingNotFoundBody;
+
+  /// No description provided for @searchingOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — showing last updated {time}'**
+  String searchingOfflineBanner(Object time);
+
+  /// No description provided for @searchingRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh. Showing the latest data.'**
+  String get searchingRefreshFailed;
+
+  /// No description provided for @searchingLiveCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Live responses'**
+  String get searchingLiveCounts;
+
+  /// No description provided for @searchingStatNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'Notified'**
+  String get searchingStatNotified;
+
+  /// No description provided for @searchingStatAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get searchingStatAccepted;
+
+  /// No description provided for @searchingStatDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get searchingStatDeclined;
+
+  /// No description provided for @searchingAcceptedProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{accepted} of {units} units accepted'**
+  String searchingAcceptedProgress(Object accepted, Object units);
+
+  /// No description provided for @searchingAreaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search area'**
+  String get searchingAreaTitle;
+
+  /// No description provided for @searchingRadiusValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Within {radius} km'**
+  String searchingRadiusValue(Object radius);
+
+  /// No description provided for @searchingRadiusHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll widen the search up to {maxRadius} km if needed.'**
+  String searchingRadiusHint(Object maxRadius);
+
+  /// No description provided for @searchingNextBatchIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{Next batch in 1 minute} other{Next batch in {minutes} minutes}}'**
+  String searchingNextBatchIn(num minutes);
+
+  /// No description provided for @searchingNextBatchSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Next batch starting soon'**
+  String get searchingNextBatchSoon;
+
+  /// No description provided for @searchingExpiresIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {duration}'**
+  String searchingExpiresIn(Object duration);
+
+  /// No description provided for @searchingExpiresSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires soon'**
+  String get searchingExpiresSoon;
+
+  /// No description provided for @searchingDurationHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hour} other{{hours} hours}} {minutes, plural, =1{1 minute} other{{minutes} minutes}}'**
+  String searchingDurationHoursMinutes(num hours, num minutes);
+
+  /// No description provided for @searchingDurationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{1 minute} other{{minutes} minutes}}'**
+  String searchingDurationMinutes(num minutes);
+
+  /// No description provided for @searchingAcceptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donors accepted'**
+  String get searchingAcceptedTitle;
+
+  /// No description provided for @searchingAcceptedTitleEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough donors accepted'**
+  String get searchingAcceptedTitleEnough;
+
+  /// No description provided for @searchingAcceptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'re ready to donate. Open the request to view accepted donors.'**
+  String get searchingAcceptedBody;
+
+  /// No description provided for @searchingViewDonors.
+  ///
+  /// In en, this message translates to:
+  /// **'View donors'**
+  String get searchingViewDonors;
+
+  /// No description provided for @searchingNoDonorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No donors found nearby yet'**
+  String get searchingNoDonorsTitle;
+
+  /// No description provided for @searchingNoDonorsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll keep checking as donors register and widen the area. You can also:'**
+  String get searchingNoDonorsBody;
+
+  /// No description provided for @searchingTipShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your request with people you trust.'**
+  String get searchingTipShare;
+
+  /// No description provided for @searchingTipReachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your phone nearby so you can respond quickly.'**
+  String get searchingTipReachable;
+
+  /// No description provided for @searchingTipExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Check back soon — the search area widens automatically.'**
+  String get searchingTipExpand;
+
+  /// No description provided for @searchingShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share request'**
+  String get searchingShare;
+
+  /// No description provided for @searchingShareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood request'**
+  String get searchingShareSubject;
+
+  /// No description provided for @searchingShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open sharing. Please try again.'**
+  String get searchingShareFailed;
+
+  /// No description provided for @searchingCancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get searchingCancelRequest;
+
+  /// No description provided for @searchingCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this request?'**
+  String get searchingCancelTitle;
+
+  /// No description provided for @searchingCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Donors will stop receiving updates and won\'t be able to respond.'**
+  String get searchingCancelBody;
+
+  /// No description provided for @searchingKeepRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep request'**
+  String get searchingKeepRequest;
+
+  /// No description provided for @searchingCancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling…'**
+  String get searchingCancelling;
+
+  /// No description provided for @searchingCreateSimilar.
+  ///
+  /// In en, this message translates to:
+  /// **'Create similar request'**
+  String get searchingCreateSimilar;
+
+  /// No description provided for @searchingDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request details'**
+  String get searchingDetailsTitle;
+
+  /// No description provided for @errorRequestNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This request could not be found.'**
+  String get errorRequestNotFound;
+
+  /// No description provided for @myRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get myRequestsTitle;
+
+  /// No description provided for @myRequestsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get myRequestsFilterAll;
+
+  /// No description provided for @myRequestsFilterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get myRequestsFilterOpen;
+
+  /// No description provided for @myRequestsFilterCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get myRequestsFilterCompleted;
+
+  /// No description provided for @myRequestsFilterClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get myRequestsFilterClosed;
+
+  /// No description provided for @myRequestsStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get myRequestsStatusOpen;
+
+  /// No description provided for @myRequestsStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get myRequestsStatusCompleted;
+
+  /// No description provided for @myRequestsStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get myRequestsStatusCancelled;
+
+  /// No description provided for @myRequestsStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get myRequestsStatusExpired;
+
+  /// No description provided for @myRequestsAcceptedOfNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'{accepted} accepted of {needed} needed'**
+  String myRequestsAcceptedOfNeeded(int accepted, int needed);
+
+  /// No description provided for @myRequestsCreatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date}'**
+  String myRequestsCreatedOn(String date);
+
+  /// No description provided for @myRequestsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No blood requests yet'**
+  String get myRequestsEmptyTitle;
+
+  /// No description provided for @myRequestsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests you send will appear here so you can track donor responses.'**
+  String get myRequestsEmptyBody;
+
+  /// No description provided for @myRequestsEmptyFilteredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests in this filter'**
+  String get myRequestsEmptyFilteredTitle;
+
+  /// No description provided for @myRequestsEmptyFilteredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try switching filters or create a new blood request.'**
+  String get myRequestsEmptyFilteredBody;
+
+  /// No description provided for @myRequestsLoadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your requests'**
+  String get myRequestsLoadFailedTitle;
+
+  /// No description provided for @myRequestsOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Showing loaded requests.'**
+  String get myRequestsOfflineBanner;
+
+  /// No description provided for @myRequestsLoadMoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more requests.'**
+  String get myRequestsLoadMoreFailed;
+
+  /// No description provided for @myRequestsRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh requests.'**
+  String get myRequestsRefreshFailed;
+
+  /// No description provided for @requestDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request details'**
+  String get requestDetailTitle;
+
+  /// No description provided for @requestDetailNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get requestDetailNoteLabel;
+
+  /// No description provided for @requestDetailMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital location'**
+  String get requestDetailMapTitle;
+
+  /// No description provided for @requestDetailGetDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Get directions'**
+  String get requestDetailGetDirections;
+
+  /// No description provided for @requestDetailDirectionsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open maps on this device.'**
+  String get requestDetailDirectionsFailed;
+
+  /// No description provided for @requestDetailTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Status timeline'**
+  String get requestDetailTimelineTitle;
+
+  /// No description provided for @requestDetailTimelineCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Request created'**
+  String get requestDetailTimelineCreated;
+
+  /// No description provided for @requestDetailTimelineNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Waiting to notify nearby donors} =1{1 donor notified} other{{count} donors notified}}'**
+  String requestDetailTimelineNotified(int count);
+
+  /// No description provided for @requestDetailTimelineAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Waiting for a donor to accept} =1{First donor accepted (1)} other{First donor accepted ({count})}}'**
+  String requestDetailTimelineAccepted(int count);
+
+  /// No description provided for @requestDetailTimelineDonated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Donation at hospital} =1{1 donation confirmed} other{{count} donations confirmed}}'**
+  String requestDetailTimelineDonated(int count);
+
+  /// No description provided for @requestDetailTimelineCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get requestDetailTimelineCompleted;
+
+  /// No description provided for @requestDetailTimelineCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get requestDetailTimelineCancelled;
+
+  /// No description provided for @requestDetailTimelineExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get requestDetailTimelineExpired;
+
+  /// No description provided for @requestDetailLiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live search'**
+  String get requestDetailLiveTitle;
+
+  /// No description provided for @requestDetailOpenLiveSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Open live search'**
+  String get requestDetailOpenLiveSearch;
+
+  /// No description provided for @requestDetailDonorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donors'**
+  String get requestDetailDonorsTitle;
+
+  /// No description provided for @requestDetailDonorNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor {number}'**
+  String requestDetailDonorNumber(int number);
+
+  /// No description provided for @requestDetailDonorStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get requestDetailDonorStatusAccepted;
+
+  /// No description provided for @requestDetailDonorStatusDonated.
+  ///
+  /// In en, this message translates to:
+  /// **'Donated'**
+  String get requestDetailDonorStatusDonated;
+
+  /// No description provided for @requestDetailDonorEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No donors have accepted yet'**
+  String get requestDetailDonorEmptyTitle;
+
+  /// No description provided for @requestDetailDonorEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When a compatible donor accepts, they\'ll appear here anonymously.'**
+  String get requestDetailDonorEmptyBody;
+
+  /// No description provided for @requestDetailContactButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get requestDetailContactButton;
+
+  /// No description provided for @requestDetailContactSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in the next update'**
+  String get requestDetailContactSoon;
+
+  /// No description provided for @requestDetailAgoJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted just now'**
+  String get requestDetailAgoJustNow;
+
+  /// No description provided for @requestDetailAgoMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{Accepted 1 min ago} other{Accepted {minutes} mins ago}}'**
+  String requestDetailAgoMinutes(int minutes);
+
+  /// No description provided for @requestDetailAgoHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{Accepted 1 hr ago} other{Accepted {hours} hrs ago}}'**
+  String requestDetailAgoHours(int hours);
+
+  /// No description provided for @requestDetailAgoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Accepted 1 day ago} other{Accepted {days} days ago}}'**
+  String requestDetailAgoDays(int days);
+
+  /// No description provided for @requestDetailMarkCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as completed'**
+  String get requestDetailMarkCompleted;
+
+  /// No description provided for @requestDetailCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark request as completed?'**
+  String get requestDetailCompleteTitle;
+
+  /// No description provided for @requestDetailCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm that you received the blood you needed. Notified donors will be informed that this request is now closed.'**
+  String get requestDetailCompleteBody;
+
+  /// No description provided for @requestDetailConfirmComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, completed'**
+  String get requestDetailConfirmComplete;
+
+  /// No description provided for @requestDetailCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notified and accepted donors will be informed that blood is no longer needed.'**
+  String get requestDetailCancelBody;
+
+  /// No description provided for @requestDetailCompleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Completing…'**
+  String get requestDetailCompleting;
+
+  /// No description provided for @requestDetailBackButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get requestDetailBackButton;
+
+  /// No description provided for @requestDetailOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Showing last loaded details.'**
+  String get requestDetailOfflineBanner;
+
+  /// No description provided for @requestDetailRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh details.'**
+  String get requestDetailRefreshFailed;
+
+  /// No description provided for @errorMatchNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is no longer available.'**
+  String get errorMatchNotFound;
+
+  /// No description provided for @requestsTabMyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get requestsTabMyRequests;
+
+  /// No description provided for @requestsTabForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'For me'**
+  String get requestsTabForMe;
+
+  /// No description provided for @incomingFilterPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get incomingFilterPending;
+
+  /// No description provided for @incomingFilterAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get incomingFilterAccepted;
+
+  /// No description provided for @incomingFilterPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get incomingFilterPast;
+
+  /// No description provided for @incomingFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get incomingFilterAll;
+
+  /// No description provided for @incomingListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests for me'**
+  String get incomingListTitle;
+
+  /// No description provided for @incomingPendingBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pending request} other{{count} pending requests}}'**
+  String incomingPendingBadge(int count);
+
+  /// No description provided for @incomingListEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet'**
+  String get incomingListEmptyTitle;
+
+  /// No description provided for @incomingListEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone nearby needs a compatible blood group, their request will appear here.'**
+  String get incomingListEmptyBody;
+
+  /// No description provided for @incomingListFilteredEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests in this filter'**
+  String get incomingListFilteredEmptyTitle;
+
+  /// No description provided for @incomingListFilteredEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another filter to see more requests.'**
+  String get incomingListFilteredEmptyBody;
+
+  /// No description provided for @incomingListLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load incoming requests.'**
+  String get incomingListLoadFailed;
+
+  /// No description provided for @incomingListOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and try again.'**
+  String get incomingListOffline;
+
+  /// No description provided for @incomingListRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh incoming requests.'**
+  String get incomingListRefreshFailed;
+
+  /// No description provided for @incomingListLoadMoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more requests.'**
+  String get incomingListLoadMoreFailed;
+
+  /// No description provided for @incomingDistanceApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'About {distance} km away'**
+  String incomingDistanceApprox(String distance);
+
+  /// No description provided for @incomingTimeLeftMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =0{Less than a minute left} =1{1 minute left} other{{minutes} minutes left}}'**
+  String incomingTimeLeftMinutes(int minutes);
+
+  /// No description provided for @incomingTimeLeftHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hour left} other{{hours} hours left}}'**
+  String incomingTimeLeftHours(int hours);
+
+  /// No description provided for @incomingTimeLeftDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day left} other{{days} days left}}'**
+  String incomingTimeLeftDays(int days);
+
+  /// No description provided for @incomingUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'{units, plural, =1{1 unit needed} other{{units} units needed}}'**
+  String incomingUnits(int units);
+
+  /// No description provided for @incomingStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get incomingStatusPending;
+
+  /// No description provided for @incomingStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get incomingStatusAccepted;
+
+  /// No description provided for @incomingStatusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get incomingStatusDeclined;
+
+  /// No description provided for @incomingStatusDonated.
+  ///
+  /// In en, this message translates to:
+  /// **'Donated'**
+  String get incomingStatusDonated;
+
+  /// No description provided for @incomingExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get incomingExpired;
+
+  /// No description provided for @incomingDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone nearby needs blood'**
+  String get incomingDetailTitle;
+
+  /// No description provided for @incomingDetailNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request not found'**
+  String get incomingDetailNotFoundTitle;
+
+  /// No description provided for @incomingDetailNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is no longer available to you.'**
+  String get incomingDetailNotFoundBody;
+
+  /// No description provided for @incomingDetailLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this request.'**
+  String get incomingDetailLoadFailed;
+
+  /// No description provided for @incomingDetailOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Reconnect to load this request.'**
+  String get incomingDetailOffline;
+
+  /// No description provided for @incomingClosedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is closed.'**
+  String get incomingClosedBanner;
+
+  /// No description provided for @incomingAcceptButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get incomingAcceptButton;
+
+  /// No description provided for @incomingDeclineButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get incomingDeclineButton;
+
+  /// No description provided for @incomingAcceptConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept this request?'**
+  String get incomingAcceptConfirmTitle;
+
+  /// No description provided for @incomingAcceptConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you accept, your name and phone number will be shown to the person who asked for blood.'**
+  String get incomingAcceptConfirmBody;
+
+  /// No description provided for @incomingDeclineConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline this request?'**
+  String get incomingDeclineConfirmTitle;
+
+  /// No description provided for @incomingDeclineConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can no longer respond to this request after declining.'**
+  String get incomingDeclineConfirmBody;
+
+  /// No description provided for @incomingNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get incomingNotNow;
+
+  /// No description provided for @incomingAcceptSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'You accepted the request. Contact details are now available.'**
+  String get incomingAcceptSuccess;
+
+  /// No description provided for @incomingDeclineSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'You declined the request.'**
+  String get incomingDeclineSuccess;
+
+  /// No description provided for @incomingRequestFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough donors have already accepted. Thank you!'**
+  String get incomingRequestFull;
+
+  /// No description provided for @incomingRequestClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is closed.'**
+  String get incomingRequestClosed;
+
+  /// No description provided for @incomingContactCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requester contact'**
+  String get incomingContactCardTitle;
+
+  /// No description provided for @incomingContactUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact is no longer available.'**
+  String get incomingContactUnavailable;
+
+  /// No description provided for @incomingContactLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading contact details…'**
+  String get incomingContactLoading;
+
+  /// No description provided for @incomingSafetyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood donation is voluntary. Never pay or ask for money. Meet at the hospital and confirm with the hospital staff.'**
+  String get incomingSafetyText;
+
+  /// No description provided for @incomingReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get incomingReport;
+
+  /// No description provided for @incomingReportComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporting will be available in a future update.'**
+  String get incomingReportComingSoon;
+
+  /// No description provided for @incomingWithdrawButton.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t donate anymore'**
+  String get incomingWithdrawButton;
+
+  /// No description provided for @incomingWithdrawTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your acceptance?'**
+  String get incomingWithdrawTitle;
+
+  /// No description provided for @incomingWithdrawBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The requester will be notified that you can no longer donate.'**
+  String get incomingWithdrawBody;
+
+  /// No description provided for @incomingWithdrawSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your acceptance was withdrawn.'**
+  String get incomingWithdrawSuccess;
+
+  /// No description provided for @contactCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get contactCall;
+
+  /// No description provided for @contactSms.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS'**
+  String get contactSms;
+
+  /// No description provided for @contactCopyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get contactCopyNumber;
+
+  /// No description provided for @contactNumberCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied.'**
+  String get contactNumberCopied;
+
+  /// No description provided for @contactActionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This action isn\'t available on your device. You can still copy the number.'**
+  String get contactActionUnavailable;
+
+  /// No description provided for @contactDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions to hospital'**
+  String get contactDirections;
+
+  /// No description provided for @contactDirectionsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open directions.'**
+  String get contactDirectionsFailed;
+
+  /// No description provided for @requesterContactSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor contact'**
+  String get requesterContactSheetTitle;
+
+  /// No description provided for @requesterContactSafetyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm with the donor and the hospital.'**
+  String get requesterContactSafetyText;
+
+  /// No description provided for @requesterContactUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact is no longer available.'**
+  String get requesterContactUnavailable;
+
+  /// No description provided for @requesterContactLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading contact details…'**
+  String get requesterContactLoading;
 }
 
 class _AppLocalizationsDelegate

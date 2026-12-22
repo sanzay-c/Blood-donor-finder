@@ -218,6 +218,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorRequestClosed => 'This blood request has been closed.';
 
   @override
+  String get errorInvalidStatus =>
+      'This request cannot be closed with that status.';
+
+  @override
   String get errorAlreadyResponded =>
       'You have already responded to this request.';
 
@@ -1155,4 +1159,704 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorHospitalLocationRequired =>
       'Choose the hospital location on the map.';
+
+  @override
+  String get searchingTitle => 'Searching donors';
+
+  @override
+  String get searchingLoading => 'Checking for donors near the hospital…';
+
+  @override
+  String get searchingRadarLabel => 'Searching for compatible donors';
+
+  @override
+  String get searchingHeroSearching => 'Searching for donors';
+
+  @override
+  String get searchingHeroResponding => 'Donors are responding';
+
+  @override
+  String get searchingHeroEnoughAccepted => 'Enough donors accepted';
+
+  @override
+  String get searchingHeroFulfilled => 'Request fulfilled';
+
+  @override
+  String get searchingHeroCancelled => 'Request cancelled';
+
+  @override
+  String get searchingHeroExpired => 'Request expired';
+
+  @override
+  String searchingHeroSubtitle(
+    Object bloodGroup,
+    Object hospital,
+    Object radius,
+  ) {
+    return 'We\'re alerting compatible $bloodGroup donors within $radius km of $hospital.';
+  }
+
+  @override
+  String get searchingHeroSubtitleEnough =>
+      'You have enough accepted donors for this request.';
+
+  @override
+  String get searchingFulfilledBody =>
+      'Enough donors accepted. View them to coordinate the donation.';
+
+  @override
+  String get searchingCancelledBody =>
+      'Donors can no longer see or respond to this request.';
+
+  @override
+  String get searchingExpiredBody =>
+      'This request is no longer active. Create a new one if blood is still needed.';
+
+  @override
+  String get searchingLoadFailedTitle => 'Couldn\'t load this request';
+
+  @override
+  String get searchingNotFoundTitle => 'Request not found';
+
+  @override
+  String get searchingNotFoundBody =>
+      'This request may have been removed, or you don\'t have access to it.';
+
+  @override
+  String searchingOfflineBanner(Object time) {
+    return 'Offline — showing last updated $time';
+  }
+
+  @override
+  String get searchingRefreshFailed =>
+      'Couldn\'t refresh. Showing the latest data.';
+
+  @override
+  String get searchingLiveCounts => 'Live responses';
+
+  @override
+  String get searchingStatNotified => 'Notified';
+
+  @override
+  String get searchingStatAccepted => 'Accepted';
+
+  @override
+  String get searchingStatDeclined => 'Declined';
+
+  @override
+  String searchingAcceptedProgress(Object accepted, Object units) {
+    return '$accepted of $units units accepted';
+  }
+
+  @override
+  String get searchingAreaTitle => 'Search area';
+
+  @override
+  String searchingRadiusValue(Object radius) {
+    return 'Within $radius km';
+  }
+
+  @override
+  String searchingRadiusHint(Object maxRadius) {
+    return 'We\'ll widen the search up to $maxRadius km if needed.';
+  }
+
+  @override
+  String searchingNextBatchIn(num minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Next batch in $minutes minutes',
+      one: 'Next batch in 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchingNextBatchSoon => 'Next batch starting soon';
+
+  @override
+  String searchingExpiresIn(Object duration) {
+    return 'Expires in $duration';
+  }
+
+  @override
+  String get searchingExpiresSoon => 'Expires soon';
+
+  @override
+  String searchingDurationHoursMinutes(num hours, num minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String searchingDurationMinutes(num minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchingAcceptedTitle => 'Donors accepted';
+
+  @override
+  String get searchingAcceptedTitleEnough => 'Enough donors accepted';
+
+  @override
+  String get searchingAcceptedBody =>
+      'They\'re ready to donate. Open the request to view accepted donors.';
+
+  @override
+  String get searchingViewDonors => 'View donors';
+
+  @override
+  String get searchingNoDonorsTitle => 'No donors found nearby yet';
+
+  @override
+  String get searchingNoDonorsBody =>
+      'We\'ll keep checking as donors register and widen the area. You can also:';
+
+  @override
+  String get searchingTipShare => 'Share your request with people you trust.';
+
+  @override
+  String get searchingTipReachable =>
+      'Keep your phone nearby so you can respond quickly.';
+
+  @override
+  String get searchingTipExpand =>
+      'Check back soon — the search area widens automatically.';
+
+  @override
+  String get searchingShare => 'Share request';
+
+  @override
+  String get searchingShareSubject => 'Blood request';
+
+  @override
+  String get searchingShareFailed =>
+      'Couldn\'t open sharing. Please try again.';
+
+  @override
+  String get searchingCancelRequest => 'Cancel request';
+
+  @override
+  String get searchingCancelTitle => 'Cancel this request?';
+
+  @override
+  String get searchingCancelBody =>
+      'Donors will stop receiving updates and won\'t be able to respond.';
+
+  @override
+  String get searchingKeepRequest => 'Keep request';
+
+  @override
+  String get searchingCancelling => 'Cancelling…';
+
+  @override
+  String get searchingCreateSimilar => 'Create similar request';
+
+  @override
+  String get searchingDetailsTitle => 'Request details';
+
+  @override
+  String get errorRequestNotFound => 'This request could not be found.';
+
+  @override
+  String get myRequestsTitle => 'My requests';
+
+  @override
+  String get myRequestsFilterAll => 'All';
+
+  @override
+  String get myRequestsFilterOpen => 'Open';
+
+  @override
+  String get myRequestsFilterCompleted => 'Completed';
+
+  @override
+  String get myRequestsFilterClosed => 'Closed';
+
+  @override
+  String get myRequestsStatusOpen => 'Open';
+
+  @override
+  String get myRequestsStatusCompleted => 'Completed';
+
+  @override
+  String get myRequestsStatusCancelled => 'Cancelled';
+
+  @override
+  String get myRequestsStatusExpired => 'Expired';
+
+  @override
+  String myRequestsAcceptedOfNeeded(int accepted, int needed) {
+    return '$accepted accepted of $needed needed';
+  }
+
+  @override
+  String myRequestsCreatedOn(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String get myRequestsEmptyTitle => 'No blood requests yet';
+
+  @override
+  String get myRequestsEmptyBody =>
+      'Requests you send will appear here so you can track donor responses.';
+
+  @override
+  String get myRequestsEmptyFilteredTitle => 'No requests in this filter';
+
+  @override
+  String get myRequestsEmptyFilteredBody =>
+      'Try switching filters or create a new blood request.';
+
+  @override
+  String get myRequestsLoadFailedTitle => 'Couldn\'t load your requests';
+
+  @override
+  String get myRequestsOfflineBanner =>
+      'You\'re offline. Showing loaded requests.';
+
+  @override
+  String get myRequestsLoadMoreFailed => 'Couldn\'t load more requests.';
+
+  @override
+  String get myRequestsRefreshFailed => 'Couldn\'t refresh requests.';
+
+  @override
+  String get requestDetailTitle => 'Request details';
+
+  @override
+  String get requestDetailNoteLabel => 'Note';
+
+  @override
+  String get requestDetailMapTitle => 'Hospital location';
+
+  @override
+  String get requestDetailGetDirections => 'Get directions';
+
+  @override
+  String get requestDetailDirectionsFailed =>
+      'Couldn\'t open maps on this device.';
+
+  @override
+  String get requestDetailTimelineTitle => 'Status timeline';
+
+  @override
+  String get requestDetailTimelineCreated => 'Request created';
+
+  @override
+  String requestDetailTimelineNotified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count donors notified',
+      one: '1 donor notified',
+      zero: 'Waiting to notify nearby donors',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestDetailTimelineAccepted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'First donor accepted ($count)',
+      one: 'First donor accepted (1)',
+      zero: 'Waiting for a donor to accept',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestDetailTimelineDonated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count donations confirmed',
+      one: '1 donation confirmed',
+      zero: 'Donation at hospital',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get requestDetailTimelineCompleted => 'Completed';
+
+  @override
+  String get requestDetailTimelineCancelled => 'Cancelled';
+
+  @override
+  String get requestDetailTimelineExpired => 'Expired';
+
+  @override
+  String get requestDetailLiveTitle => 'Live search';
+
+  @override
+  String get requestDetailOpenLiveSearch => 'Open live search';
+
+  @override
+  String get requestDetailDonorsTitle => 'Donors';
+
+  @override
+  String requestDetailDonorNumber(int number) {
+    return 'Donor $number';
+  }
+
+  @override
+  String get requestDetailDonorStatusAccepted => 'Accepted';
+
+  @override
+  String get requestDetailDonorStatusDonated => 'Donated';
+
+  @override
+  String get requestDetailDonorEmptyTitle => 'No donors have accepted yet';
+
+  @override
+  String get requestDetailDonorEmptyBody =>
+      'When a compatible donor accepts, they\'ll appear here anonymously.';
+
+  @override
+  String get requestDetailContactButton => 'Contact';
+
+  @override
+  String get requestDetailContactSoon => 'Available in the next update';
+
+  @override
+  String get requestDetailAgoJustNow => 'Accepted just now';
+
+  @override
+  String requestDetailAgoMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Accepted $minutes mins ago',
+      one: 'Accepted 1 min ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestDetailAgoHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Accepted $hours hrs ago',
+      one: 'Accepted 1 hr ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestDetailAgoDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Accepted $days days ago',
+      one: 'Accepted 1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get requestDetailMarkCompleted => 'Mark as completed';
+
+  @override
+  String get requestDetailCompleteTitle => 'Mark request as completed?';
+
+  @override
+  String get requestDetailCompleteBody =>
+      'Confirm that you received the blood you needed. Notified donors will be informed that this request is now closed.';
+
+  @override
+  String get requestDetailConfirmComplete => 'Yes, completed';
+
+  @override
+  String get requestDetailCancelBody =>
+      'Notified and accepted donors will be informed that blood is no longer needed.';
+
+  @override
+  String get requestDetailCompleting => 'Completing…';
+
+  @override
+  String get requestDetailBackButton => 'Go back';
+
+  @override
+  String get requestDetailOfflineBanner =>
+      'You\'re offline. Showing last loaded details.';
+
+  @override
+  String get requestDetailRefreshFailed => 'Couldn\'t refresh details.';
+
+  @override
+  String get errorMatchNotFound => 'This request is no longer available.';
+
+  @override
+  String get requestsTabMyRequests => 'My requests';
+
+  @override
+  String get requestsTabForMe => 'For me';
+
+  @override
+  String get incomingFilterPending => 'Pending';
+
+  @override
+  String get incomingFilterAccepted => 'Accepted';
+
+  @override
+  String get incomingFilterPast => 'Past';
+
+  @override
+  String get incomingFilterAll => 'All';
+
+  @override
+  String get incomingListTitle => 'Requests for me';
+
+  @override
+  String incomingPendingBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pending requests',
+      one: '1 pending request',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get incomingListEmptyTitle => 'No requests yet';
+
+  @override
+  String get incomingListEmptyBody =>
+      'When someone nearby needs a compatible blood group, their request will appear here.';
+
+  @override
+  String get incomingListFilteredEmptyTitle => 'No requests in this filter';
+
+  @override
+  String get incomingListFilteredEmptyBody =>
+      'Try another filter to see more requests.';
+
+  @override
+  String get incomingListLoadFailed => 'Couldn\'t load incoming requests.';
+
+  @override
+  String get incomingListOffline =>
+      'You\'re offline. Check your connection and try again.';
+
+  @override
+  String get incomingListRefreshFailed =>
+      'Couldn\'t refresh incoming requests.';
+
+  @override
+  String get incomingListLoadMoreFailed => 'Couldn\'t load more requests.';
+
+  @override
+  String incomingDistanceApprox(String distance) {
+    return 'About $distance km away';
+  }
+
+  @override
+  String incomingTimeLeftMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes left',
+      one: '1 minute left',
+      zero: 'Less than a minute left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String incomingTimeLeftHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours left',
+      one: '1 hour left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String incomingTimeLeftDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String incomingUnits(int units) {
+    String _temp0 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: '$units units needed',
+      one: '1 unit needed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get incomingStatusPending => 'Pending';
+
+  @override
+  String get incomingStatusAccepted => 'Accepted';
+
+  @override
+  String get incomingStatusDeclined => 'Declined';
+
+  @override
+  String get incomingStatusDonated => 'Donated';
+
+  @override
+  String get incomingExpired => 'Expired';
+
+  @override
+  String get incomingDetailTitle => 'Someone nearby needs blood';
+
+  @override
+  String get incomingDetailNotFoundTitle => 'Request not found';
+
+  @override
+  String get incomingDetailNotFoundBody =>
+      'This request is no longer available to you.';
+
+  @override
+  String get incomingDetailLoadFailed => 'Couldn\'t load this request.';
+
+  @override
+  String get incomingDetailOffline =>
+      'You\'re offline. Reconnect to load this request.';
+
+  @override
+  String get incomingClosedBanner => 'This request is closed.';
+
+  @override
+  String get incomingAcceptButton => 'Accept';
+
+  @override
+  String get incomingDeclineButton => 'Decline';
+
+  @override
+  String get incomingAcceptConfirmTitle => 'Accept this request?';
+
+  @override
+  String get incomingAcceptConfirmBody =>
+      'If you accept, your name and phone number will be shown to the person who asked for blood.';
+
+  @override
+  String get incomingDeclineConfirmTitle => 'Decline this request?';
+
+  @override
+  String get incomingDeclineConfirmBody =>
+      'You can no longer respond to this request after declining.';
+
+  @override
+  String get incomingNotNow => 'Not now';
+
+  @override
+  String get incomingAcceptSuccess =>
+      'You accepted the request. Contact details are now available.';
+
+  @override
+  String get incomingDeclineSuccess => 'You declined the request.';
+
+  @override
+  String get incomingRequestFull =>
+      'Enough donors have already accepted. Thank you!';
+
+  @override
+  String get incomingRequestClosed => 'This request is closed.';
+
+  @override
+  String get incomingContactCardTitle => 'Requester contact';
+
+  @override
+  String get incomingContactUnavailable => 'Contact is no longer available.';
+
+  @override
+  String get incomingContactLoading => 'Loading contact details…';
+
+  @override
+  String get incomingSafetyText =>
+      'Blood donation is voluntary. Never pay or ask for money. Meet at the hospital and confirm with the hospital staff.';
+
+  @override
+  String get incomingReport => 'Report';
+
+  @override
+  String get incomingReportComingSoon =>
+      'Reporting will be available in a future update.';
+
+  @override
+  String get incomingWithdrawButton => 'I can\'t donate anymore';
+
+  @override
+  String get incomingWithdrawTitle => 'Withdraw your acceptance?';
+
+  @override
+  String get incomingWithdrawBody =>
+      'The requester will be notified that you can no longer donate.';
+
+  @override
+  String get incomingWithdrawSuccess => 'Your acceptance was withdrawn.';
+
+  @override
+  String get contactCall => 'Call';
+
+  @override
+  String get contactSms => 'SMS';
+
+  @override
+  String get contactCopyNumber => 'Copy number';
+
+  @override
+  String get contactNumberCopied => 'Number copied.';
+
+  @override
+  String get contactActionUnavailable =>
+      'This action isn\'t available on your device. You can still copy the number.';
+
+  @override
+  String get contactDirections => 'Directions to hospital';
+
+  @override
+  String get contactDirectionsFailed => 'Couldn\'t open directions.';
+
+  @override
+  String get requesterContactSheetTitle => 'Donor contact';
+
+  @override
+  String get requesterContactSafetyText =>
+      'Please confirm with the donor and the hospital.';
+
+  @override
+  String get requesterContactUnavailable => 'Contact is no longer available.';
+
+  @override
+  String get requesterContactLoading => 'Loading contact details…';
 }

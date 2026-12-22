@@ -26,6 +26,38 @@ void main() {
         en.errorPhoneRequired,
       );
       expect(
+        ErrorCodeMapper.map(BackendErrorCode.invalidUnits, en),
+        en.errorInvalidUnits,
+      );
+      expect(
+        ErrorCodeMapper.map(BackendErrorCode.hospitalRequired, en),
+        en.errorHospitalRequired,
+      );
+      expect(
+        ErrorCodeMapper.map(BackendErrorCode.invalidHospitalName, en),
+        en.errorInvalidHospitalName,
+      );
+      expect(
+        ErrorCodeMapper.map(BackendErrorCode.neededByRequired, en),
+        en.errorNeededByRequired,
+      );
+      expect(
+        ErrorCodeMapper.map(BackendErrorCode.neededByTooSoon, en),
+        en.errorNeededByTooSoon,
+      );
+      expect(
+        ErrorCodeMapper.map(BackendErrorCode.neededByTooFar, en),
+        en.errorNeededByTooFar,
+      );
+      expect(
+        ErrorCodeMapper.map(BackendErrorCode.hospitalLocationRequired, en),
+        en.errorHospitalLocationRequired,
+      );
+      expect(
+        ErrorCodeMapper.map(BackendErrorCode.noteTooLong, en),
+        en.errorNoteTooLong,
+      );
+      expect(
         ErrorCodeMapper.map(BackendErrorCode.mustBe18, en),
         en.errorMustBe18,
       );

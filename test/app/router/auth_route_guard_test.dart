@@ -57,6 +57,8 @@ void main() {
           AppRoutes.profilePath,
           AppRoutes.notificationsPath,
           AppRoutes.newRequestPath,
+          AppRoutes.requestDetailsLocation('req-1'),
+          AppRoutes.incomingDetailLocation('match-1'),
           AppRoutes.donorRegisterPath,
           AppRoutes.donorProfilePath,
           AppRoutes.donorEditPath,
@@ -88,6 +90,8 @@ void main() {
         AppRoutes.profilePath,
         AppRoutes.notificationsPath,
         AppRoutes.newRequestPath,
+        AppRoutes.requestDetailsLocation('req-1'),
+        AppRoutes.incomingDetailLocation('match-1'),
         AppRoutes.donorRegisterPath,
         AppRoutes.donorProfilePath,
         AppRoutes.donorEditPath,
@@ -97,6 +101,28 @@ void main() {
           AppRoutes.loginPath,
         );
       }
+    });
+
+    test('protects nested request detail paths', () {
+      expect(
+        AuthRouteGuard.redirect(path: '/requests/req-1', session: session),
+        AppRoutes.loginPath,
+      );
+      expect(
+        AuthRouteGuard.redirect(path: '/requests', session: session),
+        AppRoutes.loginPath,
+      );
+      expect(
+        AuthRouteGuard.redirect(path: '/requests-export', session: session),
+        isNull,
+      );
+      expect(
+        AuthRouteGuard.redirect(
+          path: AppRoutes.incomingDetailLocation('match-1'),
+          session: session,
+        ),
+        AppRoutes.loginPath,
+      );
     });
 
     test('allows public auth flow routes', () {
@@ -136,6 +162,8 @@ void main() {
         AppRoutes.profilePath,
         AppRoutes.notificationsPath,
         AppRoutes.newRequestPath,
+        AppRoutes.requestDetailsLocation('req-1'),
+        AppRoutes.incomingDetailLocation('match-1'),
         AppRoutes.donorRegisterPath,
         AppRoutes.donorProfilePath,
         AppRoutes.donorEditPath,
@@ -174,12 +202,98 @@ void main() {
         AppRoutes.profilePath,
         AppRoutes.notificationsPath,
         AppRoutes.newRequestPath,
+        AppRoutes.requestDetailsLocation('req-1'),
+        AppRoutes.incomingDetailLocation('match-1'),
         AppRoutes.donorRegisterPath,
         AppRoutes.donorProfilePath,
         AppRoutes.donorEditPath,
       ]) {
         expect(AuthRouteGuard.redirect(path: path, session: session), isNull);
       }
+    });
+
+    test('allows phone edit mode through complete-profile only', () {
+      expect(
+        AuthRouteGuard.redirect(
+          path: AppRoutes.completeProfilePath,
+          session: session,
+          isPhoneEdit: true,
+        ),
+        isNull,
+      );
+      for (final path in [
+        AppRoutes.languagePath,
+        AppRoutes.onboardingPath,
+        AppRoutes.loginPath,
+        AppRoutes.otpPath,
+      ]) {
+        expect(
+          AuthRouteGuard.redirect(
+            path: path,
+            session: session,
+            isPhoneEdit: true,
+          ),
+          AppRoutes.homePath,
+        );
+      }
+      expect(
+        AuthRouteGuard.redirect(
+          path: AppRoutes.completeProfilePath,
+          session: session,
+        ),
+        AppRoutes.homePath,
+      );
+      for (final path in [
+        AppRoutes.homePath,
+        AppRoutes.newRequestPath,
+        AppRoutes.requestDetailsLocation('req-1'),
+      ]) {
+        expect(
+          AuthRouteGuard.redirect(
+            path: path,
+            session: session,
+            isPhoneEdit: true,
+          ),
+          isNull,
+        );
+      }
+    });
+  });
+
+  group('phone edit redirect rules', () {
+    test('does not bypass authentication or profile completion', () {
+      expect(
+        AuthRouteGuard.redirect(
+          path: AppRoutes.completeProfilePath,
+          session: const SessionUnauthenticated(),
+          isPhoneEdit: true,
+        ),
+        AppRoutes.loginPath,
+      );
+      expect(
+        AuthRouteGuard.redirect(
+          path: AppRoutes.completeProfilePath,
+          session: authenticatedIncomplete,
+          isPhoneEdit: true,
+        ),
+        isNull,
+      );
+      expect(
+        AuthRouteGuard.redirect(
+          path: AppRoutes.homePath,
+          session: authenticatedIncomplete,
+          isPhoneEdit: true,
+        ),
+        AppRoutes.completeProfilePath,
+      );
+      expect(
+        AuthRouteGuard.redirect(
+          path: AppRoutes.requestDetailsLocation('req-1'),
+          session: authenticatedIncomplete,
+          isPhoneEdit: true,
+        ),
+        AppRoutes.completeProfilePath,
+      );
     });
   });
 }

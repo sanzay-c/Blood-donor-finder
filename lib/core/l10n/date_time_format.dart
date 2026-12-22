@@ -16,3 +16,11 @@ String formatLocalDateTime(BuildContext context, DateTime dateTime) {
 String formatLocalDate(BuildContext context, DateTime dateTime) {
   return MaterialLocalizations.of(context).formatMediumDate(dateTime.toLocal());
 }
+
+/// Formats a time of day using the active locale's material localizations.
+String formatLocalTime(BuildContext context, DateTime dateTime) {
+  return MaterialLocalizations.of(context).formatTimeOfDay(
+    TimeOfDay.fromDateTime(dateTime.toLocal()),
+    alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+  );
+}

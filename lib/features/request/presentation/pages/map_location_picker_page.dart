@@ -126,10 +126,22 @@ class _MapLocationPickerPageState extends State<MapLocationPickerPage> {
                               userAgentPackageName:
                                   _provider.userAgentPackageName,
                             ),
-                            RichAttributionWidget(
-                              attributions: [
-                                TextSourceAttribution(_provider.attribution),
-                              ],
+                            Align(
+                              alignment: Alignment.bottomRight,
+                              child: ColoredBox(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.surface.withValues(alpha: 0.85),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(3),
+                                  child: Text(
+                                    '© ${_provider.attribution}',
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodySmall,
+                                  ),
+                                ),
+                              ),
                             ),
                           ],
                         ),

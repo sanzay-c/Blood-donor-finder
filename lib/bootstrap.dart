@@ -7,6 +7,8 @@ import 'package:blood_donor_finder/features/auth/domain/repositories/auth_reposi
 import 'package:blood_donor_finder/features/auth/domain/repositories/profile_repository.dart';
 import 'package:blood_donor_finder/features/home/data/dev/dev_dummy_home_repository.dart';
 import 'package:blood_donor_finder/features/home/domain/repositories/home_repository.dart';
+import 'package:blood_donor_finder/features/matching/data/dev/dev_dummy_matching_repository.dart';
+import 'package:blood_donor_finder/features/matching/domain/repositories/matching_repository.dart';
 import 'package:blood_donor_finder/features/profile/data/dev/dev_dummy_donor_profile_repository.dart';
 import 'package:blood_donor_finder/features/profile/domain/repositories/donor_profile_repository.dart';
 import 'package:blood_donor_finder/features/request/data/dev/dev_dummy_request_repository.dart';
@@ -16,7 +18,6 @@ import 'package:blood_donor_finder/features/splash/data/datasources/auth_session
 import 'package:blood_donor_finder/features/splash/data/dev/dev_dummy_auth_session_data_source.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -53,6 +54,9 @@ Future<void> bootstrap(Flavor flavor) async {
       )
       ..registerLazySingleton<RequestRepository>(
         () => DevDummyRequestRepository(requestStore),
+      )
+      ..registerLazySingleton<MatchingRepository>(
+        () => DevDummyMatchingRepository(requestStore),
       )
       ..registerLazySingleton<AuthSessionDataSource>(
         () => DevDummyAuthSessionDataSource(backend),

@@ -27,9 +27,10 @@ class RequestReviewView extends StatelessWidget {
     final l10n = context.l10n;
     final draft = state.draft;
     final session = context.watch<SessionCubit>().state;
-    final phone = session is SessionAuthenticated
-        ? session.profile.phone
+    final rawPhone = session is SessionAuthenticated
+        ? session.profile.phone?.trim()
         : null;
+    final phone = rawPhone == null || rawPhone.isEmpty ? null : rawPhone;
     final failure = state.failureCode == null
         ? null
         : ErrorCodeMapper.map(state.failureCode, l10n);

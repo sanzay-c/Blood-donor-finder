@@ -45,7 +45,8 @@ abstract final class AuthRouteGuard {
 
   static bool _isProtected(String path) {
     return _protectedPaths.contains(path) ||
-        path.startsWith('${AppRoutes.requestsPath}/');
+        path.startsWith('${AppRoutes.requestsPath}/') ||
+        path.startsWith('/incoming/');
   }
 
   static String? _redirectAuthenticated(

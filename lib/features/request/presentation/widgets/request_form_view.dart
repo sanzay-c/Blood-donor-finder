@@ -2,7 +2,6 @@ import 'package:blood_donor_finder/core/error/error_code_mapper.dart';
 import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
 import 'package:blood_donor_finder/features/profile/presentation/widgets/blood_group_grid.dart';
 import 'package:blood_donor_finder/features/request/domain/constants/request_constants.dart';
-import 'package:blood_donor_finder/features/request/domain/entities/needed_by_preset.dart';
 import 'package:blood_donor_finder/features/request/domain/entities/request_draft_validation.dart';
 import 'package:blood_donor_finder/features/request/presentation/bloc/create_request_cubit.dart';
 import 'package:blood_donor_finder/features/request/presentation/widgets/map_location_card.dart';
@@ -107,7 +106,7 @@ class _RequestFormViewState extends State<RequestFormView> {
         .firstInvalidField;
     final key = field == null ? null : _sectionKeys[field];
     final target = key?.currentContext;
-    if (target != null) {
+    if (target != null && target.mounted) {
       await Scrollable.ensureVisible(
         target,
         duration: const Duration(milliseconds: 240),

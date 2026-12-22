@@ -12,6 +12,11 @@ abstract final class RequestConstants {
   static const int maxRecentHospitals = 5;
   static const int coordinateDecimals = 5;
   static const int initialUnits = 1;
+  static const int myRequestsPageSize = 20;
+  static const double myRequestsLoadMoreThreshold = 200;
+  static const Duration detailTickerInterval = Duration(seconds: 30);
+  static const double detailMapHeight = 160;
+  static const double detailMapZoom = 15.5;
 
   static const String recentHospitalsStorageKey = 'request_recent_hospitals';
 

@@ -1,0 +1,220 @@
+import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
+import 'package:blood_donor_finder/features/home/presentation/widgets/home_tokens.dart';
+import 'package:blood_donor_finder/features/request/domain/entities/match_summary.dart';
+import 'package:blood_donor_finder/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+/// Anonymous accepted/donated donor cards without names, phones or locations.
+class RequestDonorsSection extends StatelessWidget {
+  const RequestDonorsSection({
+    required this.donors,
+    required this.now,
+    required this.onContact,
+    super.key,
+  });
+
+  final List<MatchSummary> donors;
+  final DateTime now;
+  final ValueChanged<String> onContact;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final l10n = context.l10n;
+    final visibleDonors = donors
+        .where(
+          (match) =>
+              match.status == MatchStatus.accepted ||
+              match.status == MatchStatus.donated,
+        )
+        .toList(growable: false);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.requestDetailDonorsTitle, style: theme.textTheme.titleMedium),
+        SizedBox(height: 10.h),
+        if (visibleDonors.isEmpty)
+          Card(
+            child: Padding(
+              padding: EdgeInsets.all(16.w),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.hourglass_empty_rounded,
+                    size: 22.r,
+                    color: colors.onSurfaceVariant,
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.requestDetailDonorEmptyTitle,
+                          style: theme.textTheme.titleSmall,
+                        ),
+                        SizedBox(height: 4.h),
+                        Text(
+                          l10n.requestDetailDonorEmptyBody,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else
+          for (var index = 0; index < visibleDonors.length; index++) ...[
+            _AnonymousDonorCard(
+              index: index + 1,
+              match: visibleDonors[index],
+              now: now,
+              onContact: () => onContact(visibleDonors[index].id),
+            ),
+            if (index != visibleDonors.length - 1) SizedBox(height: 10.h),
+          ],
+      ],
+    );
+  }
+}
+
+class _AnonymousDonorCard extends StatelessWidget {
+  const _AnonymousDonorCard({
+    required this.index,
+    required this.match,
+    required this.now,
+    required this.onContact,
+  });
+
+  final int index;
+  final MatchSummary match;
+  final DateTime now;
+  final VoidCallback onContact;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final l10n = context.l10n;
+    final since = match.respondedAt ?? match.notifiedAt;
+    final sinceText = _formatTimeSince(l10n, now.difference(since));
+
+    return Card(
+      child: Padding(
+        padding: EdgeInsets.all(16.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        spacing: 8.w,
+                        runSpacing: 6.h,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            l10n.requestDetailDonorNumber(index),
+                            style: theme.textTheme.titleMedium,
+                          ),
+                          _MatchStatusChip(status: match.status),
+                        ],
+                      ),
+                      SizedBox(height: 6.h),
+                      Text(
+                        sinceText,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 12.w),
+                OutlinedButton.icon(
+                  onPressed: onContact,
+                  icon: Icon(Icons.call_outlined, size: 18.r),
+                  label: Text(l10n.requestDetailContactButton),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _formatTimeSince(AppLocalizations l10n, Duration elapsed) {
+    if (elapsed.isNegative || elapsed.inMinutes < 1) {
+      return l10n.requestDetailAgoJustNow;
+    }
+    if (elapsed.inHours < 1) {
+      return l10n.requestDetailAgoMinutes(elapsed.inMinutes);
+    }
+    if (elapsed.inDays < 1) {
+      return l10n.requestDetailAgoHours(elapsed.inHours);
+    }
+    return l10n.requestDetailAgoDays(elapsed.inDays);
+  }
+}
+
+class _MatchStatusChip extends StatelessWidget {
+  const _MatchStatusChip({required this.status});
+
+  final MatchStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final l10n = context.l10n;
+    final success = successPalette(theme);
+
+    final (
+      IconData icon,
+      String label,
+      Color bg,
+      Color fg,
+    ) = status == MatchStatus.donated
+        ? (
+            Icons.volunteer_activism_rounded,
+            l10n.requestDetailDonorStatusDonated,
+            success.container,
+            success.onContainer,
+          )
+        : (
+            Icons.check_circle_outline_rounded,
+            l10n.requestDetailDonorStatusAccepted,
+            colors.primaryContainer,
+            colors.onPrimaryContainer,
+          );
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14.r, color: fg),
+          SizedBox(width: 4.w),
+          Text(label, style: theme.textTheme.labelMedium?.copyWith(color: fg)),
+        ],
+      ),
+    );
+  }
+}

@@ -30,6 +30,9 @@ abstract final class BackendErrorCode {
   static const String locationRequired = 'location_required';
   static const String accountSuspended = 'account_suspended';
   static const String requestClosed = 'request_closed';
+  static const String invalidStatus = 'invalid_status';
+  static const String requestNotFound = 'request_not_found';
+  static const String matchNotFound = 'match_not_found';
   static const String alreadyResponded = 'already_responded';
   static const String invalidEmail = 'invalid_email';
   static const String otpInvalid = 'otp_invalid';
@@ -68,6 +71,9 @@ abstract final class BackendErrorCode {
     locationRequired,
     accountSuspended,
     requestClosed,
+    invalidStatus,
+    requestNotFound,
+    matchNotFound,
     alreadyResponded,
     invalidEmail,
     otpInvalid,
@@ -116,6 +122,9 @@ abstract final class ErrorCodeMapper {
       BackendErrorCode.locationRequired => l10n.errorLocationRequired,
       BackendErrorCode.accountSuspended => l10n.errorAccountSuspended,
       BackendErrorCode.requestClosed => l10n.errorRequestClosed,
+      BackendErrorCode.invalidStatus => l10n.errorInvalidStatus,
+      BackendErrorCode.requestNotFound => l10n.errorRequestNotFound,
+      BackendErrorCode.matchNotFound => l10n.errorMatchNotFound,
       BackendErrorCode.alreadyResponded => l10n.errorAlreadyResponded,
       BackendErrorCode.invalidEmail => l10n.errorInvalidEmail,
       BackendErrorCode.otpInvalid => l10n.errorOtpInvalid,

@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:blood_donor_finder/core/error/failures.dart';
+import 'package:blood_donor_finder/core/events/request_refresh_signal.dart';
 import 'package:blood_donor_finder/core/usecase/usecase.dart';
 import 'package:blood_donor_finder/features/home/domain/entities/eligibility.dart';
 import 'package:blood_donor_finder/features/home/domain/entities/my_open_request.dart';
@@ -105,12 +108,22 @@ class HomeCubit extends Cubit<HomeState> {
     this._getMyOpenRequests,
     this._getDonationGapDays,
     this._calculateEligibility,
-  ) : super(const HomeState());
+    this._refreshSignal,
+  ) : super(const HomeState()) {
+    _refreshSubscription = _refreshSignal.stream.listen((_) {
+      if (!isClosed) {
+        loadMyRequests();
+      }
+    });
+  }
 
   final GetMyDisplayName _getMyDisplayName;
   final GetMyOpenRequests _getMyOpenRequests;
   final GetDonationGapDays _getDonationGapDays;
   final CalculateEligibility _calculateEligibility;
+  final RequestRefreshSignal _refreshSignal;
+
+  StreamSubscription<void>? _refreshSubscription;
 
   bool _profileSet = false;
   DonorProfile? _donorProfile;
@@ -328,5 +341,12 @@ class HomeCubit extends Cubit<HomeState> {
     return failure is NetworkFailure
         ? HomeSectionStatus.offline
         : HomeSectionStatus.failure;
+  }
+
+  @override
+  Future<void> close() async {
+    await _refreshSubscription?.cancel();
+    _refreshSubscription = null;
+    return super.close();
   }
 }

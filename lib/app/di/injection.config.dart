@@ -11,6 +11,8 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:blood_donor_finder/app/di/register_module.dart' as _i4;
+import 'package:blood_donor_finder/core/events/request_refresh_signal.dart'
+    as _i1035;
 import 'package:blood_donor_finder/core/l10n/locale_cubit.dart' as _i461;
 import 'package:blood_donor_finder/core/theme/theme_cubit.dart' as _i571;
 import 'package:blood_donor_finder/features/auth/data/datasources/auth_remote_data_source.dart'
@@ -67,6 +69,46 @@ import 'package:blood_donor_finder/features/home/presentation/bloc/home_cubit.da
     as _i433;
 import 'package:blood_donor_finder/features/home/presentation/bloc/nearby_requests_cubit.dart'
     as _i739;
+import 'package:blood_donor_finder/features/incoming/data/datasources/incoming_remote_data_source.dart'
+    as _i269;
+import 'package:blood_donor_finder/features/incoming/data/datasources/url_launcher_phone_action_launcher.dart'
+    as _i456;
+import 'package:blood_donor_finder/features/incoming/data/repositories/incoming_repository_impl.dart'
+    as _i930;
+import 'package:blood_donor_finder/features/incoming/domain/repositories/incoming_repository.dart'
+    as _i465;
+import 'package:blood_donor_finder/features/incoming/domain/repositories/phone_action_launcher.dart'
+    as _i173;
+import 'package:blood_donor_finder/features/incoming/domain/usecases/get_contact.dart'
+    as _i785;
+import 'package:blood_donor_finder/features/incoming/domain/usecases/get_incoming_request.dart'
+    as _i96;
+import 'package:blood_donor_finder/features/incoming/domain/usecases/list_incoming_requests.dart'
+    as _i293;
+import 'package:blood_donor_finder/features/incoming/domain/usecases/respond_to_request.dart'
+    as _i398;
+import 'package:blood_donor_finder/features/incoming/domain/usecases/withdraw_acceptance.dart'
+    as _i285;
+import 'package:blood_donor_finder/features/incoming/presentation/bloc/contact_cubit.dart'
+    as _i1058;
+import 'package:blood_donor_finder/features/incoming/presentation/bloc/incoming_detail_cubit.dart'
+    as _i745;
+import 'package:blood_donor_finder/features/incoming/presentation/bloc/incoming_list_cubit.dart'
+    as _i698;
+import 'package:blood_donor_finder/features/matching/data/datasources/matching_remote_data_source.dart'
+    as _i496;
+import 'package:blood_donor_finder/features/matching/data/repositories/matching_repository_impl.dart'
+    as _i626;
+import 'package:blood_donor_finder/features/matching/domain/repositories/matching_repository.dart'
+    as _i738;
+import 'package:blood_donor_finder/features/matching/domain/usecases/build_share_text.dart'
+    as _i171;
+import 'package:blood_donor_finder/features/matching/domain/usecases/close_request.dart'
+    as _i558;
+import 'package:blood_donor_finder/features/matching/domain/usecases/watch_search_progress.dart'
+    as _i874;
+import 'package:blood_donor_finder/features/matching/presentation/bloc/search_progress_cubit.dart'
+    as _i45;
 import 'package:blood_donor_finder/features/profile/data/datasources/donor_profile_remote_data_source.dart'
     as _i594;
 import 'package:blood_donor_finder/features/profile/data/repositories/donor_profile_repository_impl.dart'
@@ -93,6 +135,50 @@ import 'package:blood_donor_finder/features/profile/presentation/bloc/donor_regi
     as _i823;
 import 'package:blood_donor_finder/features/profile/presentation/bloc/edit_donor_profile_cubit.dart'
     as _i818;
+import 'package:blood_donor_finder/features/request/data/datasources/recent_hospitals_local_data_source.dart'
+    as _i103;
+import 'package:blood_donor_finder/features/request/data/datasources/request_remote_data_source.dart'
+    as _i544;
+import 'package:blood_donor_finder/features/request/data/datasources/url_launcher_directions_launcher.dart'
+    as _i64;
+import 'package:blood_donor_finder/features/request/data/providers/open_street_map_tile_provider.dart'
+    as _i1013;
+import 'package:blood_donor_finder/features/request/data/repositories/recent_hospitals_repository_impl.dart'
+    as _i790;
+import 'package:blood_donor_finder/features/request/data/repositories/request_repository_impl.dart'
+    as _i35;
+import 'package:blood_donor_finder/features/request/domain/repositories/directions_launcher.dart'
+    as _i388;
+import 'package:blood_donor_finder/features/request/domain/repositories/map_tile_provider.dart'
+    as _i771;
+import 'package:blood_donor_finder/features/request/domain/repositories/request_repository.dart'
+    as _i387;
+import 'package:blood_donor_finder/features/request/domain/usecases/build_timeline.dart'
+    as _i543;
+import 'package:blood_donor_finder/features/request/domain/usecases/create_blood_request.dart'
+    as _i718;
+import 'package:blood_donor_finder/features/request/domain/usecases/get_current_map_location.dart'
+    as _i324;
+import 'package:blood_donor_finder/features/request/domain/usecases/get_my_requests.dart'
+    as _i194;
+import 'package:blood_donor_finder/features/request/domain/usecases/get_recent_hospitals.dart'
+    as _i675;
+import 'package:blood_donor_finder/features/request/domain/usecases/get_request_detail.dart'
+    as _i32;
+import 'package:blood_donor_finder/features/request/domain/usecases/open_directions.dart'
+    as _i693;
+import 'package:blood_donor_finder/features/request/domain/usecases/save_recent_hospital.dart'
+    as _i797;
+import 'package:blood_donor_finder/features/request/domain/usecases/validate_request_draft.dart'
+    as _i632;
+import 'package:blood_donor_finder/features/request/presentation/bloc/create_request_cubit.dart'
+    as _i239;
+import 'package:blood_donor_finder/features/request/presentation/bloc/location_picker_cubit.dart'
+    as _i257;
+import 'package:blood_donor_finder/features/request/presentation/bloc/my_requests_cubit.dart'
+    as _i44;
+import 'package:blood_donor_finder/features/request/presentation/bloc/request_detail_cubit.dart'
+    as _i48;
 import 'package:blood_donor_finder/features/splash/data/datasources/app_start_local_datasource.dart'
     as _i775;
 import 'package:blood_donor_finder/features/splash/data/datasources/auth_session_datasource.dart'
@@ -130,16 +216,30 @@ extension GetItInjectableX on _i174.GetIt {
       () => const _i365.CalculateEligibility(),
     );
     gh.factory<_i878.IsCompatible>(() => const _i878.IsCompatible());
+    gh.factory<_i171.BuildShareText>(() => const _i171.BuildShareText());
+    gh.factory<_i543.BuildTimeline>(() => const _i543.BuildTimeline());
+    gh.factory<_i632.ValidateRequestDraft>(
+      () => const _i632.ValidateRequestDraft(),
+    );
     await gh.lazySingletonAsync<_i460.SharedPreferences>(
       () => registerModule.sharedPreferences,
       preResolve: true,
     );
     gh.lazySingleton<_i454.SupabaseClient>(() => registerModule.supabaseClient);
+    gh.lazySingleton<_i1035.RequestRefreshSignal>(
+      () => _i1035.RequestRefreshSignal(),
+    );
+    gh.lazySingleton<_i771.MapTileProvider>(
+      () => const _i1013.OpenStreetMapTileProvider(),
+    );
     gh.factory<_i461.LocaleCubit>(
       () => _i461.LocaleCubit(gh<_i460.SharedPreferences>()),
     );
     gh.factory<_i571.ThemeCubit>(
       () => _i571.ThemeCubit(gh<_i460.SharedPreferences>()),
+    );
+    gh.lazySingleton<_i173.PhoneActionLauncher>(
+      () => const _i456.UrlLauncherPhoneActionLauncher(),
     );
     gh.lazySingleton<_i775.AppStartLocalDataSource>(
       () => _i775.AppStartLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
@@ -147,8 +247,27 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i386.LocationService>(
       () => const _i144.GeolocatorLocationService(),
     );
+    gh.lazySingleton<_i388.DirectionsLauncher>(
+      () => const _i64.UrlLauncherDirectionsLauncher(),
+    );
+    gh.lazySingleton<_i103.RecentHospitalsLocalDataSource>(
+      () => _i103.SharedPreferencesRecentHospitalsLocalDataSource(
+        gh<_i460.SharedPreferences>(),
+      ),
+    );
+    gh.lazySingleton<_i387.RecentHospitalsRepository>(
+      () => _i790.RecentHospitalsRepositoryImpl(
+        gh<_i103.RecentHospitalsLocalDataSource>(),
+      ),
+    );
+    gh.factory<_i693.OpenDirections>(
+      () => _i693.OpenDirections(gh<_i388.DirectionsLauncher>()),
+    );
     gh.lazySingleton<_i1038.ProfileRemoteDataSource>(
       () => _i1038.SupabaseProfileRemoteDataSource(gh<_i454.SupabaseClient>()),
+    );
+    gh.lazySingleton<_i269.IncomingRemoteDataSource>(
+      () => _i269.SupabaseIncomingRemoteDataSource(gh<_i454.SupabaseClient>()),
     );
     gh.lazySingleton<_i822.HomeRemoteDataSource>(
       () => _i822.SupabaseHomeRemoteDataSource(gh<_i454.SupabaseClient>()),
@@ -158,11 +277,29 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i454.SupabaseClient>(),
       ),
     );
+    gh.lazySingleton<_i544.RequestRemoteDataSource>(
+      () => _i544.SupabaseRequestRemoteDataSource(gh<_i454.SupabaseClient>()),
+    );
     gh.factory<_i755.GetCurrentLocation>(
       () => _i755.GetCurrentLocation(gh<_i386.LocationService>()),
     );
     gh.factory<_i170.OpenSettings>(
       () => _i170.OpenSettings(gh<_i386.LocationService>()),
+    );
+    gh.factory<_i324.GetCurrentMapLocation>(
+      () => _i324.GetCurrentMapLocation(gh<_i386.LocationService>()),
+    );
+    gh.lazySingleton<_i496.MatchingRemoteDataSource>(
+      () => _i496.SupabaseMatchingRemoteDataSource(gh<_i454.SupabaseClient>()),
+    );
+    gh.factory<_i675.GetRecentHospitals>(
+      () => _i675.GetRecentHospitals(gh<_i387.RecentHospitalsRepository>()),
+    );
+    gh.factory<_i797.SaveRecentHospital>(
+      () => _i797.SaveRecentHospital(gh<_i387.RecentHospitalsRepository>()),
+    );
+    gh.lazySingleton<_i465.IncomingRepository>(
+      () => _i930.IncomingRepositoryImpl(gh<_i269.IncomingRemoteDataSource>()),
     );
     gh.lazySingleton<_i609.AuthRemoteDataSource>(
       () => _i609.SupabaseAuthRemoteDataSource(gh<_i454.SupabaseClient>()),
@@ -191,13 +328,70 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i166.AuthSessionDataSource>(),
       ),
     );
+    gh.lazySingleton<_i387.RequestRepository>(
+      () => _i35.RequestRepositoryImpl(gh<_i544.RequestRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i738.MatchingRepository>(
+      () => _i626.MatchingRepositoryImpl(gh<_i496.MatchingRemoteDataSource>()),
+    );
+    gh.factory<_i433.HomeCubit>(
+      () => _i433.HomeCubit(
+        gh<_i201.GetMyDisplayName>(),
+        gh<_i763.GetMyOpenRequests>(),
+        gh<_i1034.GetDonationGapDays>(),
+        gh<_i365.CalculateEligibility>(),
+        gh<_i1035.RequestRefreshSignal>(),
+      ),
+    );
     gh.lazySingleton<_i301.ProfileRepository>(
       () => _i832.ProfileRepositoryImpl(gh<_i1038.ProfileRemoteDataSource>()),
+    );
+    gh.factory<_i718.CreateBloodRequest>(
+      () => _i718.CreateBloodRequest(gh<_i387.RequestRepository>()),
+    );
+    gh.factory<_i194.GetMyRequests>(
+      () => _i194.GetMyRequests(gh<_i387.RequestRepository>()),
+    );
+    gh.factory<_i257.LocationPickerCubit>(
+      () => _i257.LocationPickerCubit(
+        gh<_i324.GetCurrentMapLocation>(),
+        gh<_i170.OpenSettings>(),
+      ),
+    );
+    gh.factory<_i239.CreateRequestCubit>(
+      () => _i239.CreateRequestCubit(
+        gh<_i632.ValidateRequestDraft>(),
+        gh<_i718.CreateBloodRequest>(),
+        gh<_i675.GetRecentHospitals>(),
+        gh<_i797.SaveRecentHospital>(),
+        gh<_i763.GetMyOpenRequests>(),
+      ),
+    );
+    gh.factory<_i44.MyRequestsCubit>(
+      () => _i44.MyRequestsCubit(
+        gh<_i194.GetMyRequests>(),
+        gh<_i1035.RequestRefreshSignal>(),
+      ),
     );
     gh.lazySingleton<_i815.DonorProfileRepository>(
       () => _i990.DonorProfileRepositoryImpl(
         gh<_i594.DonorProfileRemoteDataSource>(),
       ),
+    );
+    gh.factory<_i785.GetContact>(
+      () => _i785.GetContact(gh<_i465.IncomingRepository>()),
+    );
+    gh.factory<_i96.GetIncomingRequest>(
+      () => _i96.GetIncomingRequest(gh<_i465.IncomingRepository>()),
+    );
+    gh.factory<_i293.ListIncomingRequests>(
+      () => _i293.ListIncomingRequests(gh<_i465.IncomingRepository>()),
+    );
+    gh.factory<_i398.RespondToRequest>(
+      () => _i398.RespondToRequest(gh<_i465.IncomingRepository>()),
+    );
+    gh.factory<_i285.WithdrawAcceptance>(
+      () => _i285.WithdrawAcceptance(gh<_i465.IncomingRepository>()),
     );
     gh.factory<_i831.GetMyDonorProfile>(
       () => _i831.GetMyDonorProfile(gh<_i815.DonorProfileRepository>()),
@@ -229,6 +423,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i948.AuthRepository>(
       () => _i288.AuthRepositoryImpl(gh<_i609.AuthRemoteDataSource>()),
     );
+    gh.factory<_i745.IncomingDetailCubit>(
+      () => _i745.IncomingDetailCubit(
+        gh<_i96.GetIncomingRequest>(),
+        gh<_i398.RespondToRequest>(),
+        gh<_i285.WithdrawAcceptance>(),
+        gh<_i693.OpenDirections>(),
+      ),
+    );
     gh.factory<_i818.EditDonorProfileCubit>(
       () => _i818.EditDonorProfileCubit(
         gh<_i831.GetMyDonorProfile>(),
@@ -236,6 +438,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i755.GetCurrentLocation>(),
         gh<_i170.OpenSettings>(),
       ),
+    );
+    gh.factory<_i558.CloseRequest>(
+      () => _i558.CloseRequest(gh<_i738.MatchingRepository>()),
+    );
+    gh.factory<_i874.WatchSearchProgress>(
+      () => _i874.WatchSearchProgress(gh<_i738.MatchingRepository>()),
     );
     gh.factory<_i739.NearbyRequestsCubit>(
       () => _i739.NearbyRequestsCubit(
@@ -251,6 +459,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i301.ProfileRepository>(),
       ),
     );
+    gh.factory<_i1058.ContactCubit>(
+      () => _i1058.ContactCubit(
+        gh<_i785.GetContact>(),
+        gh<_i173.PhoneActionLauncher>(),
+      ),
+    );
     gh.factory<_i1063.SplashCubit>(
       () => _i1063.SplashCubit(gh<_i519.GetAppStartState>()),
     );
@@ -261,25 +475,26 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i170.OpenSettings>(),
       ),
     );
-    gh.factory<_i433.HomeCubit>(
-      () => _i433.HomeCubit(
-        gh<_i201.GetMyDisplayName>(),
-        gh<_i763.GetMyOpenRequests>(),
-        gh<_i1034.GetDonationGapDays>(),
-        gh<_i365.CalculateEligibility>(),
-      ),
-    );
     gh.factory<_i711.LanguageChoiceCubit>(
       () => _i711.LanguageChoiceCubit(gh<_i65.SaveLanguageChosen>()),
     );
     gh.factory<_i584.OnboardingCubit>(
       () => _i584.OnboardingCubit(gh<_i801.SaveOnboardingSeen>()),
     );
+    gh.factory<_i45.SearchProgressCubit>(
+      () => _i45.SearchProgressCubit(
+        gh<_i874.WatchSearchProgress>(),
+        gh<_i558.CloseRequest>(),
+      ),
+    );
     gh.factory<_i544.ProfileCompletionCubit>(
       () => _i544.ProfileCompletionCubit(
         gh<_i91.GetMyProfile>(),
         gh<_i127.SaveMyProfile>(),
       ),
+    );
+    gh.factory<_i698.IncomingListCubit>(
+      () => _i698.IncomingListCubit(gh<_i293.ListIncomingRequests>()),
     );
     gh.factory<_i259.GetCurrentUser>(
       () => _i259.GetCurrentUser(gh<_i948.AuthRepository>()),
@@ -307,6 +522,22 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i659.AuthCubit>(
       () =>
           _i659.AuthCubit(gh<_i180.SendEmailOtp>(), gh<_i719.VerifyEmailOtp>()),
+    );
+    gh.factory<_i32.GetRequestDetail>(
+      () => _i32.GetRequestDetail(
+        gh<_i387.RequestRepository>(),
+        gh<_i259.GetCurrentUser>(),
+      ),
+    );
+    gh.factory<_i48.RequestDetailCubit>(
+      () => _i48.RequestDetailCubit(
+        gh<_i32.GetRequestDetail>(),
+        gh<_i874.WatchSearchProgress>(),
+        gh<_i558.CloseRequest>(),
+        gh<_i543.BuildTimeline>(),
+        gh<_i693.OpenDirections>(),
+        gh<_i1035.RequestRefreshSignal>(),
+      ),
     );
     return this;
   }

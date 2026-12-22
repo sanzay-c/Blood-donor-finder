@@ -114,19 +114,31 @@ class CreateRequestCubit extends Cubit<CreateRequestState> {
     this._createRequest,
     this._getRecentHospitals,
     this._saveRecentHospital,
-    this._getMyOpenRequests, {
-    DateTime Function()? clock,
-  }) : _clock = clock ?? DateTime.now,
-       super(const CreateRequestState());
+    this._getMyOpenRequests,
+  ) : super(const CreateRequestState());
 
   final ValidateRequestDraft _validateRequest;
   final CreateBloodRequest _createRequest;
   final GetRecentHospitals _getRecentHospitals;
   final SaveRecentHospital _saveRecentHospital;
   final GetMyOpenRequests _getMyOpenRequests;
-  final DateTime Function() _clock;
 
   bool _duplicateConfirmed = false;
+
+  void prefill(NewRequestDraft draft) {
+    emit(
+      state.copyWith(
+        step: CreateRequestStep.form,
+        draft: draft,
+        validation: const RequestDraftValidation(),
+        status: CreateRequestStatus.idle,
+        selectedPreset: null,
+        showErrors: false,
+        failureCode: null,
+        showDuplicateWarning: false,
+      ),
+    );
+  }
 
   Future<void> loadRecentHospitals() async {
     final result = await _getRecentHospitals(const NoParams());
@@ -168,7 +180,7 @@ class CreateRequestCubit extends Cubit<CreateRequestState> {
   }
 
   void selectNeededByPreset(NeededByPreset preset) {
-    final resolved = NeededByPresets.resolve(preset, _clock());
+    final resolved = NeededByPresets.resolve(preset, DateTime.now());
     _updateDraft(
       state.draft.copyWith(neededBy: resolved),
       RequestField.neededBy,
@@ -328,7 +340,7 @@ class CreateRequestCubit extends Cubit<CreateRequestState> {
 
   Future<RequestDraftValidation> _validate() async {
     final result = await _validateRequest(
-      ValidateRequestDraftParams(draft: state.draft, now: _clock()),
+      ValidateRequestDraftParams(draft: state.draft, now: DateTime.now()),
     );
     return result.fold(
       (_) =>

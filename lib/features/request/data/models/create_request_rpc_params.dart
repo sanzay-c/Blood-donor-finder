@@ -26,6 +26,9 @@ class CreateRequestRpcParams {
         neededBy == null) {
       throw const FormatException('The request draft is incomplete');
     }
+    if (!latitude.isFinite || !longitude.isFinite) {
+      throw const FormatException('The request coordinate is invalid');
+    }
     final note = draft.note.trim();
     return CreateRequestRpcParams(
       bloodGroup: bloodGroup,

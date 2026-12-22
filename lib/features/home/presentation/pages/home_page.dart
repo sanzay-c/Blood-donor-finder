@@ -4,6 +4,7 @@ import 'package:blood_donor_finder/app/di/injection.dart';
 import 'package:blood_donor_finder/app/router/app_routes.dart';
 import 'package:blood_donor_finder/core/error/failure_mapper.dart';
 import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
+import 'package:blood_donor_finder/features/home/domain/entities/my_open_request.dart';
 import 'package:blood_donor_finder/features/home/presentation/bloc/home_cubit.dart';
 import 'package:blood_donor_finder/features/home/presentation/bloc/nearby_requests_cubit.dart';
 import 'package:blood_donor_finder/features/home/presentation/widgets/availability_card.dart';
@@ -99,6 +100,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     await _homeCubit.loadMyRequests();
   }
 
+  Future<void> _openRequest(String requestId) async {
+    await context.push<void>(AppRoutes.requestSearchingLocation(requestId));
+    if (!mounted) {
+      return;
+    }
+    await _homeCubit.loadMyRequests();
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -146,6 +155,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               unawaited(_donorProfileCubit.setAvailability(value)),
           onRetryEligibility: () => unawaited(_homeCubit.retryEligibility()),
           onRetryMyRequests: () => unawaited(_homeCubit.loadMyRequests()),
+          onOpenRequest: (request) => unawaited(_openRequest(request.id)),
         ),
       ),
     );
@@ -163,6 +173,7 @@ class _HomeView extends StatelessWidget {
     required this.onAvailabilityChanged,
     required this.onRetryEligibility,
     required this.onRetryMyRequests,
+    required this.onOpenRequest,
   });
 
   final ScrollController scrollController;
@@ -174,6 +185,7 @@ class _HomeView extends StatelessWidget {
   final ValueChanged<bool> onAvailabilityChanged;
   final VoidCallback onRetryEligibility;
   final VoidCallback onRetryMyRequests;
+  final ValueChanged<MyOpenRequest> onOpenRequest;
 
   @override
   Widget build(BuildContext context) {
@@ -245,6 +257,7 @@ class _HomeView extends StatelessWidget {
                 builder: (context, homeState) => MyRequestsSection(
                   state: homeState,
                   onRetry: onRetryMyRequests,
+                  onRequestTap: onOpenRequest,
                 ),
               ),
               SizedBox(height: 20.h),
