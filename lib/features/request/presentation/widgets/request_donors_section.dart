@@ -11,12 +11,20 @@ class RequestDonorsSection extends StatelessWidget {
     required this.donors,
     required this.now,
     required this.onContact,
+    required this.requestIsOpen,
+    required this.isMarkingDonation,
+    required this.markingMatchId,
+    required this.onMarkDonated,
     super.key,
   });
 
   final List<MatchSummary> donors;
   final DateTime now;
   final ValueChanged<String> onContact;
+  final bool requestIsOpen;
+  final bool isMarkingDonation;
+  final String? markingMatchId;
+  final ValueChanged<MatchSummary> onMarkDonated;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +86,14 @@ class RequestDonorsSection extends StatelessWidget {
               match: visibleDonors[index],
               now: now,
               onContact: () => onContact(visibleDonors[index].id),
+              canMark:
+                  requestIsOpen &&
+                  visibleDonors[index].status == MatchStatus.accepted,
+              isMarking:
+                  isMarkingDonation &&
+                  markingMatchId == visibleDonors[index].id,
+              markEnabled: !isMarkingDonation,
+              onMarkDonated: () => onMarkDonated(visibleDonors[index]),
             ),
             if (index != visibleDonors.length - 1) SizedBox(height: 10.h),
           ],
@@ -92,12 +108,20 @@ class _AnonymousDonorCard extends StatelessWidget {
     required this.match,
     required this.now,
     required this.onContact,
+    required this.canMark,
+    required this.isMarking,
+    required this.markEnabled,
+    required this.onMarkDonated,
   });
 
   final int index;
   final MatchSummary match;
   final DateTime now;
   final VoidCallback onContact;
+  final bool canMark;
+  final bool isMarking;
+  final bool markEnabled;
+  final VoidCallback onMarkDonated;
 
   @override
   Widget build(BuildContext context) {
@@ -150,6 +174,29 @@ class _AnonymousDonorCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (canMark) ...[
+              SizedBox(height: 12.h),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.tonalIcon(
+                  onPressed: markEnabled ? onMarkDonated : null,
+                  icon: isMarking
+                      ? SizedBox(
+                          width: 18.r,
+                          height: 18.r,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : Icon(Icons.volunteer_activism_outlined, size: 18.r),
+                  label: Text(
+                    isMarking
+                        ? l10n.requestDetailMarkingDonated
+                        : l10n.requestDetailMarkDonated,
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),

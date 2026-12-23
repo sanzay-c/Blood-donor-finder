@@ -7,6 +7,8 @@ import 'package:blood_donor_finder/features/auth/domain/repositories/auth_reposi
 import 'package:blood_donor_finder/features/auth/domain/repositories/profile_repository.dart';
 import 'package:blood_donor_finder/features/home/data/dev/dev_dummy_home_repository.dart';
 import 'package:blood_donor_finder/features/home/domain/repositories/home_repository.dart';
+import 'package:blood_donor_finder/features/history/data/dev/dev_dummy_history_repository.dart';
+import 'package:blood_donor_finder/features/history/domain/repositories/history_repository.dart';
 import 'package:blood_donor_finder/features/matching/data/dev/dev_dummy_matching_repository.dart';
 import 'package:blood_donor_finder/features/matching/domain/repositories/matching_repository.dart';
 import 'package:blood_donor_finder/features/profile/data/dev/dev_dummy_donor_profile_repository.dart';
@@ -46,8 +48,17 @@ Future<void> bootstrap(Flavor flavor) async {
       ..registerLazySingleton<ProfileRepository>(
         () => DevDummyProfileRepository(backend),
       )
-      ..registerLazySingleton<DonorProfileRepository>(
+      ..registerLazySingleton<DevDummyDonorProfileRepository>(
         DevDummyDonorProfileRepository.new,
+      )
+      ..registerLazySingleton<DonorProfileRepository>(
+        () => getIt<DevDummyDonorProfileRepository>(),
+      )
+      ..registerLazySingleton<HistoryRepository>(
+        () => DevDummyHistoryRepository(
+          requestStore,
+          getIt<DevDummyDonorProfileRepository>(),
+        ),
       )
       ..registerLazySingleton<HomeRepository>(
         () => DevDummyHomeRepository(backend, requestStore),

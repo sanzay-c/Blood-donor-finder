@@ -8,6 +8,8 @@ import 'package:blood_donor_finder/features/auth/presentation/pages/complete_pro
 import 'package:blood_donor_finder/features/auth/presentation/pages/email_login_page.dart';
 import 'package:blood_donor_finder/features/auth/presentation/pages/otp_verification_page.dart';
 import 'package:blood_donor_finder/features/home/presentation/pages/home_page.dart';
+import 'package:blood_donor_finder/features/history/presentation/pages/history_donations_page.dart';
+import 'package:blood_donor_finder/features/history/presentation/pages/history_page.dart';
 import 'package:blood_donor_finder/features/incoming/presentation/pages/incoming_detail_page.dart';
 import 'package:blood_donor_finder/features/matching/presentation/pages/searching_donors_page.dart';
 import 'package:blood_donor_finder/features/profile/presentation/pages/donor_profile_page.dart';
@@ -105,11 +107,7 @@ GoRouter createAppRouter({
               GoRoute(
                 name: AppRoutes.historyName,
                 path: AppRoutes.historyPath,
-                builder: (context, state) => ComingSoonPage(
-                  title: context.l10n.navHistory,
-                  body: context.l10n.historyPlaceholderBody,
-                  icon: Icons.history_rounded,
-                ),
+                builder: (context, state) => const HistoryPage(),
               ),
             ],
           ),
@@ -123,6 +121,11 @@ GoRouter createAppRouter({
             ],
           ),
         ],
+      ),
+      GoRoute(
+        name: AppRoutes.historyDonationsName,
+        path: AppRoutes.historyDonationsPath,
+        builder: (context, state) => const HistoryDonationsPage(),
       ),
       GoRoute(
         name: AppRoutes.notificationsName,

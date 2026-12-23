@@ -431,7 +431,14 @@ class _EditForm extends StatelessWidget {
           ),
           SizedBox(height: 20.h),
           Text(l10n.donorLastDonationLabel, style: theme.textTheme.labelLarge),
-          SizedBox(height: 8.h),
+          SizedBox(height: 6.h),
+          Text(
+            l10n.donorLastDonationHelper,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+          SizedBox(height: 10.h),
           if (!state.noLastDonation) ...[
             ProfilePickerTile(
               key: const ValueKey('edit_last_donation_picker_tile'),

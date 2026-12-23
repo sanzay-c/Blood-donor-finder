@@ -43,6 +43,9 @@ abstract final class AppRoutes {
   static const String historyName = 'history';
   static const String historyPath = '/history';
 
+  static const String historyDonationsName = 'historyDonations';
+  static const String historyDonationsPath = '/history/donations';
+
   static const String profileName = 'profile';
   static const String profilePath = '/profile';
 

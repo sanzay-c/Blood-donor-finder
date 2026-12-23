@@ -1841,4 +1841,187 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get requesterContactLoading => 'सम्पर्क विवरण लोड हुँदैछ…';
+
+  @override
+  String get donorLastDonationHelper =>
+      'अनुरोधकर्ताले तपाईंको रक्तदान पुष्टि गर्दा यो स्वतः अद्यावधिक हुन्छ। एप बाहिर गरेको रक्तदानका लागि पनि तपाईंले यसलाई सेट गर्न सक्नुहुन्छ।';
+
+  @override
+  String get requestDetailMarkDonated => 'रक्तदान गरेको चिन्ह लगाउनुहोस्';
+
+  @override
+  String get requestDetailMarkingDonated => 'रक्तदान गरेको चिन्ह लगाउँदै…';
+
+  @override
+  String get markDonationDialogTitle =>
+      'यो रक्तदान सम्पन्न भएको चिन्ह लगाउनुहुन्छ?';
+
+  @override
+  String markDonationDialogBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'यो रक्तदाताले रगत दान गरेको पुष्टि गर्नुहोस्। यो फिर्ता गर्न मिल्दैन। रक्तदाताको अन्तिम रक्तदान मिति अद्यावधिक हुनेछ र उनी $days दिनसम्म फेरि रक्तदान गर्न योग्य हुने छैनन्।',
+      one:
+          'यो रक्तदाताले रगत दान गरेको पुष्टि गर्नुहोस्। यो फिर्ता गर्न मिल्दैन। रक्तदाताको अन्तिम रक्तदान मिति अद्यावधिक हुनेछ र उनी १ दिनसम्म फेरि रक्तदान गर्न योग्य हुने छैनन्।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get markDonationConfirm => 'हो, रक्तदान गरेको चिन्ह लगाउनुहोस्';
+
+  @override
+  String get markDonationCancel => 'रद्द गर्नुहोस्';
+
+  @override
+  String get markDonationSuccess =>
+      'रक्तदान पुष्टि भयो। अनुरोध अद्यावधिक गर्नुभएकोमा धन्यवाद।';
+
+  @override
+  String get markDonationGapLoadFailed =>
+      'रक्तदान अन्तराल लोड गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get historyTitle => 'इतिहास';
+
+  @override
+  String get historyOverviewTitle => 'रक्तदान सारांश';
+
+  @override
+  String get historyTotalDonationsLabel => 'कुल रक्तदान';
+
+  @override
+  String historyDonationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रक्तदान',
+      one: '१ रक्तदान',
+      zero: 'अहिलेसम्म रक्तदान छैन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String historyNextEligibleDate(String date) {
+    return 'रक्तदान गर्न अर्को योग्य मिति: $date';
+  }
+
+  @override
+  String get historyOverviewRefreshFailed =>
+      'रक्तदान सारांश रिफ्रेस गर्न सकिएन।';
+
+  @override
+  String get historySummaryOfflineBanner =>
+      'तपाईं अफलाइन हुनुहुन्छ। पहिले लोड भएको रक्तदान सारांश देखाइएको छ।';
+
+  @override
+  String get historySummaryLoadFailed => 'रक्तदान सारांश लोड गर्न सकिएन।';
+
+  @override
+  String get historySummaryOffline =>
+      'तपाईं अफलाइन हुनुहुन्छ। रक्तदान सारांश लोड गर्न पुनः जडान गर्नुहोस्।';
+
+  @override
+  String get historyBecomeDonorTitle => 'आफ्नो रक्तदान यात्रा सुरु गर्नुहोस्';
+
+  @override
+  String get historyBecomeDonorBody =>
+      'रक्तदान अभिलेख राख्न र नजिकैका मानिसहरूलाई सहयोग गर्न रक्तदाताको रूपमा दर्ता हुनुहोस्।';
+
+  @override
+  String get historyBecomeDonorAction => 'रक्तदाता बन्नुहोस्';
+
+  @override
+  String get historyDonorEmptyTitle => 'अहिलेसम्म रक्तदान अभिलेख छैन';
+
+  @override
+  String get historyDonorEmptyBody =>
+      'अनुरोधकर्ताले तपाईंको रक्तदान पुष्टि गरेपछि त्यो यहाँ देखिनेछ।';
+
+  @override
+  String get historyMyDonationsTab => 'मेरा रक्तदान';
+
+  @override
+  String get historyMyRequestsTab => 'मेरा अनुरोध';
+
+  @override
+  String get historyViewAllDonations => 'सबै रक्तदान हेर्नुहोस्';
+
+  @override
+  String get historyDonationsLoadFailed => 'रक्तदान इतिहास लोड गर्न सकिएन।';
+
+  @override
+  String get historyDonationsOffline =>
+      'तपाईं अफलाइन हुनुहुन्छ। रक्तदान इतिहास लोड गर्न पुनः जडान गर्नुहोस्।';
+
+  @override
+  String get historyDonationsOfflineBanner =>
+      'तपाईं अफलाइन हुनुहुन्छ। पहिले लोड भएका रक्तदान देखाइएका छन्।';
+
+  @override
+  String get historyDonationsRefreshFailed => 'रक्तदान रिफ्रेस गर्न सकिएन।';
+
+  @override
+  String get historyLoadMoreFailed => 'थप रक्तदान लोड गर्न सकिएन।';
+
+  @override
+  String get historyLoadMoreRequests => 'थप अनुरोध लोड गर्नुहोस्';
+
+  @override
+  String get historyPendingTitle => 'पुष्टिको प्रतीक्षामा';
+
+  @override
+  String get historyPendingEmptyTitle => 'पुष्टिको प्रतीक्षामा कुनै छैन';
+
+  @override
+  String get historyPendingEmptyBody =>
+      'अनुरोधकर्ताले तपाईंको रक्तदान पुष्टि नगरेसम्म स्वीकार गरिएका अनुरोध यहाँ देखिन्छन्।';
+
+  @override
+  String get historyPendingBody =>
+      'स्वीकार गरियो। रक्तदान मिलाउन अनुरोधकर्तासँग सम्पर्क गर्नुहोस्।';
+
+  @override
+  String historyPendingNeededBy(String date) {
+    return '$date सम्म आवश्यक';
+  }
+
+  @override
+  String get historyPendingLoadFailed =>
+      'पुष्टिको प्रतीक्षामा रहेका अनुरोध लोड गर्न सकिएन।';
+
+  @override
+  String get historyPendingOffline =>
+      'तपाईं अफलाइन हुनुहुन्छ। प्रतीक्षामा रहेका पुष्टि हेर्न पुनः जडान गर्नुहोस्।';
+
+  @override
+  String get historyPendingOfflineBanner =>
+      'तपाईं अफलाइन हुनुहुन्छ। पहिले लोड भएका पुष्टिहरू देखाइएका छन्।';
+
+  @override
+  String get historyPendingRefreshFailed =>
+      'प्रतीक्षामा रहेका पुष्टि रिफ्रेस गर्न सकिएन।';
+
+  @override
+  String historyDonatedOn(String date) {
+    return '$date मा रक्तदान';
+  }
+
+  @override
+  String get historyRequestEmptyTitle =>
+      'सम्पन्न वा बन्द भएका अनुरोध अहिलेसम्म छैनन्';
+
+  @override
+  String get historyRequestEmptyBody =>
+      'तपाईंले सम्पन्न वा बन्द गर्नुभएका अनुरोध सन्दर्भका लागि यहाँ देखिनेछन्।';
+
+  @override
+  String get historyRequestCreateSimilar => 'त्यस्तै अनुरोध सिर्जना गर्नुहोस्';
+
+  @override
+  String get historyRequestsOffline =>
+      'तपाईं अफलाइन हुनुहुन्छ। सम्पन्न र बन्द भएका अनुरोध हेर्न पुनः जडान गर्नुहोस्।';
 }

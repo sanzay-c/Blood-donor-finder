@@ -12,6 +12,7 @@ import 'package:blood_donor_finder/features/request/domain/entities/request_deta
 import 'package:blood_donor_finder/features/request/domain/entities/request_filter.dart';
 import 'package:blood_donor_finder/features/request/domain/entities/request_page_result.dart';
 import 'package:blood_donor_finder/features/request/domain/entities/request_summary.dart';
+import 'package:blood_donor_finder/features/profile/domain/entities/blood_group.dart';
 
 /// Dev-only in-memory store so created requests and matching progress work.
 class DevDummyRequestStore {
@@ -41,7 +42,7 @@ class DevDummyRequestStore {
         neededBy: neededBy,
         radiusKm: MatchingConstants.initialRadiusKm,
         notifiedCount: 1,
-        acceptedCount: 0,
+        acceptedCount: 1,
         declinedCount: 0,
         donatedCount: 0,
         lastBatchAt: now,
@@ -67,9 +68,9 @@ class DevDummyRequestStore {
         matches: [
           MatchSummary(
             id: 'dev-match-$id',
-            status: MatchStatus.notified,
+            status: MatchStatus.accepted,
             notifiedAt: now,
-            respondedAt: null,
+            respondedAt: now,
           ),
         ],
       );
@@ -93,6 +94,57 @@ class DevDummyRequestStore {
   SearchProgress? progressFor(String id) => _progress[id];
 
   RequestDetail? detailFor(String id) => _details[id];
+
+  ({String requestId, String hospitalName, BloodGroup bloodGroup})? markDonated(
+    String matchId,
+  ) {
+    for (final entry in _details.entries) {
+      final detail = entry.value;
+      if (detail.status != RequestStatus.open) {
+        continue;
+      }
+      final index = detail.matches.indexWhere((match) => match.id == matchId);
+      if (index < 0) {
+        continue;
+      }
+      final match = detail.matches[index];
+      if (match.status != MatchStatus.accepted) {
+        return null;
+      }
+      final now = DateTime.now();
+      final matches = [...detail.matches];
+      matches[index] = MatchSummary(
+        id: match.id,
+        status: MatchStatus.donated,
+        notifiedAt: match.notifiedAt,
+        respondedAt: match.respondedAt ?? now,
+      );
+      final donatedCount = matches
+          .where((item) => item.status == MatchStatus.donated)
+          .length;
+      final fulfilled = donatedCount >= detail.units;
+      _details[entry.key] = detail.copyWith(
+        matches: List.unmodifiable(matches),
+        status: fulfilled ? RequestStatus.fulfilled : null,
+        closedAt: fulfilled ? now : null,
+      );
+      if (fulfilled) {
+        _requests.removeWhere((request) => request.id == entry.key);
+        final progress = _progress[entry.key];
+        if (progress != null && progress.isOpen) {
+          final updated = progress.copyWith(status: RequestStatus.fulfilled);
+          _progress[entry.key] = updated;
+          _changes.add(updated);
+        }
+      }
+      return (
+        requestId: entry.key,
+        hospitalName: detail.hospitalName,
+        bloodGroup: detail.patientBloodGroup,
+      );
+    }
+    return null;
+  }
 
   RequestPageResult myRequests({
     required RequestFilter filter,

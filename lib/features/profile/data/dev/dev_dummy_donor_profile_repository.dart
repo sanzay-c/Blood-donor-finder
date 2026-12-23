@@ -18,6 +18,13 @@ class DevDummyDonorProfileRepository implements DonorProfileRepository {
     return Right(_profile);
   }
 
+  void recordDonation(DateTime donatedOn) {
+    final profile = _profile;
+    if (profile != null) {
+      _profile = profile.copyWith(lastDonationDate: donatedOn);
+    }
+  }
+
   @override
   Future<Either<Failure, DonorProfile>> saveDonorProfile(
     DonorProfileInput input,

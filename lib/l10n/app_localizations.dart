@@ -3185,6 +3185,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading contact details…'**
   String get requesterContactLoading;
+
+  /// No description provided for @donorLastDonationHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'This updates automatically when a requester confirms your donation. You can also set it for donations outside the app.'**
+  String get donorLastDonationHelper;
+
+  /// No description provided for @requestDetailMarkDonated.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as donated'**
+  String get requestDetailMarkDonated;
+
+  /// No description provided for @requestDetailMarkingDonated.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking as donated…'**
+  String get requestDetailMarkingDonated;
+
+  /// No description provided for @markDonationDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark this donation as completed?'**
+  String get markDonationDialogTitle;
+
+  /// No description provided for @markDonationDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Confirm that this donor has donated blood. This cannot be undone. The donor\'s last donation date will update, and they won\'t be eligible to donate again for 1 day.} other{Confirm that this donor has donated blood. This cannot be undone. The donor\'s last donation date will update, and they won\'t be eligible to donate again for {days} days.}}'**
+  String markDonationDialogBody(int days);
+
+  /// No description provided for @markDonationConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, mark as donated'**
+  String get markDonationConfirm;
+
+  /// No description provided for @markDonationCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get markDonationCancel;
+
+  /// No description provided for @markDonationSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation confirmed. Thank you for updating the request.'**
+  String get markDonationSuccess;
+
+  /// No description provided for @markDonationGapLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the donation rest period. Please try again.'**
+  String get markDonationGapLoadFailed;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// No description provided for @historyOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation summary'**
+  String get historyOverviewTitle;
+
+  /// No description provided for @historyTotalDonationsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total donations'**
+  String get historyTotalDonationsLabel;
+
+  /// No description provided for @historyDonationsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No donations yet} =1{1 donation} other{{count} donations}}'**
+  String historyDonationsCount(int count);
+
+  /// No description provided for @historyNextEligibleDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Next eligible to donate: {date}'**
+  String historyNextEligibleDate(String date);
+
+  /// No description provided for @historyOverviewRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh your donation summary.'**
+  String get historyOverviewRefreshFailed;
+
+  /// No description provided for @historySummaryOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Showing your last loaded donation summary.'**
+  String get historySummaryOfflineBanner;
+
+  /// No description provided for @historySummaryLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your donation summary.'**
+  String get historySummaryLoadFailed;
+
+  /// No description provided for @historySummaryOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Reconnect to load your donation summary.'**
+  String get historySummaryOffline;
+
+  /// No description provided for @historyBecomeDonorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your donation journey'**
+  String get historyBecomeDonorTitle;
+
+  /// No description provided for @historyBecomeDonorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Register as a donor to track donations and help people nearby.'**
+  String get historyBecomeDonorBody;
+
+  /// No description provided for @historyBecomeDonorAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a donor'**
+  String get historyBecomeDonorAction;
+
+  /// No description provided for @historyDonorEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No donations recorded yet'**
+  String get historyDonorEmptyTitle;
+
+  /// No description provided for @historyDonorEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'After a requester confirms your donation, it will appear here so you can keep track.'**
+  String get historyDonorEmptyBody;
+
+  /// No description provided for @historyMyDonationsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'My donations'**
+  String get historyMyDonationsTab;
+
+  /// No description provided for @historyMyRequestsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get historyMyRequestsTab;
+
+  /// No description provided for @historyViewAllDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'View all donations'**
+  String get historyViewAllDonations;
+
+  /// No description provided for @historyDonationsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your donation history.'**
+  String get historyDonationsLoadFailed;
+
+  /// No description provided for @historyDonationsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Reconnect to load your donation history.'**
+  String get historyDonationsOffline;
+
+  /// No description provided for @historyDonationsOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Showing your last loaded donations.'**
+  String get historyDonationsOfflineBanner;
+
+  /// No description provided for @historyDonationsRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh your donations.'**
+  String get historyDonationsRefreshFailed;
+
+  /// No description provided for @historyLoadMoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more donations.'**
+  String get historyLoadMoreFailed;
+
+  /// No description provided for @historyLoadMoreRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more requests'**
+  String get historyLoadMoreRequests;
+
+  /// No description provided for @historyPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for confirmation'**
+  String get historyPendingTitle;
+
+  /// No description provided for @historyPendingEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waiting for confirmation'**
+  String get historyPendingEmptyTitle;
+
+  /// No description provided for @historyPendingEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted requests appear here until the requester confirms your donation.'**
+  String get historyPendingEmptyBody;
+
+  /// No description provided for @historyPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted. Contact the requester to coordinate your donation.'**
+  String get historyPendingBody;
+
+  /// No description provided for @historyPendingNeededBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed by {date}'**
+  String historyPendingNeededBy(String date);
+
+  /// No description provided for @historyPendingLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load waiting confirmations.'**
+  String get historyPendingLoadFailed;
+
+  /// No description provided for @historyPendingOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Reconnect to see waiting confirmations.'**
+  String get historyPendingOffline;
+
+  /// No description provided for @historyPendingOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Showing your last loaded confirmations.'**
+  String get historyPendingOfflineBanner;
+
+  /// No description provided for @historyPendingRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh waiting confirmations.'**
+  String get historyPendingRefreshFailed;
+
+  /// No description provided for @historyDonatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Donated on {date}'**
+  String historyDonatedOn(String date);
+
+  /// No description provided for @historyRequestEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed or closed requests yet'**
+  String get historyRequestEmptyTitle;
+
+  /// No description provided for @historyRequestEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests you complete or close will appear here for reference.'**
+  String get historyRequestEmptyBody;
+
+  /// No description provided for @historyRequestCreateSimilar.
+  ///
+  /// In en, this message translates to:
+  /// **'Create similar request'**
+  String get historyRequestCreateSimilar;
+
+  /// No description provided for @historyRequestsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Reconnect to see completed and closed requests.'**
+  String get historyRequestsOffline;
 }
 
 class _AppLocalizationsDelegate

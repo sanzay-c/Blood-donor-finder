@@ -364,7 +364,27 @@ class _DonorRegistrationViewState extends State<_DonorRegistrationView> {
             title: l10n.donorStepLastDonationTitle,
             subtitle: l10n.donorStepLastDonationSubtitle,
           ),
-          SizedBox(height: 24.h),
+          SizedBox(height: 12.h),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.info_outline_rounded,
+                size: 18.r,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: Text(
+                  l10n.donorLastDonationHelper,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 20.h),
           if (!state.noLastDonation) ...[
             _PickerTile(
               key: const ValueKey('last_donation_picker_tile'),

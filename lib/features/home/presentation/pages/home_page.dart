@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:blood_donor_finder/app/di/injection.dart';
 import 'package:blood_donor_finder/app/router/app_routes.dart';
 import 'package:blood_donor_finder/core/error/failure_mapper.dart';
+import 'package:blood_donor_finder/core/events/request_refresh_signal.dart';
 import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
 import 'package:blood_donor_finder/features/home/domain/entities/my_open_request.dart';
 import 'package:blood_donor_finder/features/home/presentation/bloc/home_cubit.dart';
@@ -31,6 +32,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   late final DonorProfileCubit _donorProfileCubit;
   late final HomeCubit _homeCubit;
   late final NearbyRequestsCubit _nearbyCubit;
+  late final RequestRefreshSignal _refreshSignal;
+  StreamSubscription<void>? _refreshSubscription;
   final ScrollController _scrollController = ScrollController();
 
   @override
@@ -40,6 +43,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _donorProfileCubit = getIt<DonorProfileCubit>();
     _homeCubit = getIt<HomeCubit>();
     _nearbyCubit = getIt<NearbyRequestsCubit>();
+    _refreshSignal = getIt<RequestRefreshSignal>();
+    _refreshSubscription = _refreshSignal.stream.listen((_) {
+      unawaited(_donorProfileCubit.load());
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) {
         return;
@@ -52,6 +59,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    unawaited(_refreshSubscription?.cancel());
     _scrollController.dispose();
     unawaited(_donorProfileCubit.close());
     unawaited(_homeCubit.close());

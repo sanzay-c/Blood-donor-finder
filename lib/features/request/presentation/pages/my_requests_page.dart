@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:blood_donor_finder/app/di/injection.dart';
 import 'package:blood_donor_finder/app/router/app_routes.dart';
 import 'package:blood_donor_finder/core/error/error_code_mapper.dart';
-import 'package:blood_donor_finder/core/l10n/date_time_format.dart';
 import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
 import 'package:blood_donor_finder/core/theme/app_theme.dart';
 import 'package:blood_donor_finder/features/home/presentation/widgets/home_skeleton.dart';
@@ -15,7 +14,7 @@ import 'package:blood_donor_finder/features/request/domain/constants/request_con
 import 'package:blood_donor_finder/features/request/domain/entities/request_filter.dart';
 import 'package:blood_donor_finder/features/request/domain/entities/request_summary.dart';
 import 'package:blood_donor_finder/features/request/presentation/bloc/my_requests_cubit.dart';
-import 'package:blood_donor_finder/features/request/presentation/widgets/request_status_chip.dart';
+import 'package:blood_donor_finder/features/request/presentation/widgets/request_summary_card.dart';
 import 'package:blood_donor_finder/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -302,7 +301,7 @@ class _MyRequestsView extends StatelessWidget {
         final itemIndex = index - headerCount;
         if (itemIndex < state.items.length) {
           final request = state.items[itemIndex];
-          return _RequestSummaryCard(
+          return RequestSummaryCard(
             request: request,
             onTap: () => onRequestTap(request),
           );
@@ -403,81 +402,6 @@ class _FilterPill extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _RequestSummaryCard extends StatelessWidget {
-  const _RequestSummaryCard({required this.request, required this.onTap});
-
-  final RequestSummary request;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final l10n = context.l10n;
-    final createdText = l10n.myRequestsCreatedOn(
-      formatLocalDate(context, request.createdAt),
-    );
-
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.all(16.w),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              BloodGroupBadge(bloodGroup: request.patientBloodGroup),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            request.hospitalName,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleMedium,
-                          ),
-                        ),
-                        SizedBox(width: 8.w),
-                        RequestStatusChip(status: request.status),
-                      ],
-                    ),
-                    SizedBox(height: 6.h),
-                    Text(
-                      '${l10n.requestUnitsValue(request.units)} • $createdText',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
-                    if (request.isOpen) ...[
-                      SizedBox(height: 6.h),
-                      Text(
-                        l10n.myRequestsAcceptedOfNeeded(
-                          request.acceptedForUnits,
-                          request.units,
-                        ),
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          color: colors.primary,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ],
           ),
         ),
       ),

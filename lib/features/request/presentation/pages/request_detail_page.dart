@@ -9,6 +9,7 @@ import 'package:blood_donor_finder/core/theme/app_colors.dart';
 import 'package:blood_donor_finder/core/theme/app_theme.dart';
 import 'package:blood_donor_finder/features/home/presentation/widgets/home_skeleton.dart';
 import 'package:blood_donor_finder/features/home/presentation/widgets/home_tokens.dart';
+import 'package:blood_donor_finder/features/history/presentation/bloc/confirm_donation_cubit.dart';
 import 'package:blood_donor_finder/features/incoming/presentation/bloc/contact_cubit.dart';
 import 'package:blood_donor_finder/features/incoming/presentation/widgets/contact_widgets.dart';
 import 'package:blood_donor_finder/features/matching/domain/entities/search_progress.dart';
@@ -40,6 +41,7 @@ class RequestDetailPage extends StatefulWidget {
 
 class _RequestDetailPageState extends State<RequestDetailPage> {
   late final RequestDetailCubit _cubit;
+  late final ConfirmDonationCubit _confirmCubit;
   late final BuildShareText _buildShareText;
   late final MapTileProvider _tileProvider;
 
@@ -47,6 +49,7 @@ class _RequestDetailPageState extends State<RequestDetailPage> {
   void initState() {
     super.initState();
     _cubit = getIt<RequestDetailCubit>();
+    _confirmCubit = getIt<ConfirmDonationCubit>();
     _buildShareText = getIt<BuildShareText>();
     _tileProvider = getIt<MapTileProvider>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -58,6 +61,7 @@ class _RequestDetailPageState extends State<RequestDetailPage> {
 
   @override
   void dispose() {
+    unawaited(_confirmCubit.close());
     unawaited(_cubit.close());
     super.dispose();
   }
@@ -221,53 +225,175 @@ class _RequestDetailPageState extends State<RequestDetailPage> {
     }
   }
 
+  void _showMessage(String message) {
+    if (!mounted) {
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _markDonated(MatchSummary match) async {
+    if (_cubit.state.detail?.isOpen != true || _confirmCubit.state.isBusy) {
+      return;
+    }
+    final gapLoaded = await _confirmCubit.loadGapDays();
+    if (!mounted) {
+      return;
+    }
+    if (!gapLoaded) {
+      final code = _confirmCubit.state.failureCode;
+      _showMessage(
+        code == null
+            ? context.l10n.markDonationGapLoadFailed
+            : ErrorCodeMapper.map(code, context.l10n),
+      );
+      _confirmCubit.clearOutcome();
+      return;
+    }
+    final l10n = context.l10n;
+    final days = _confirmCubit.state.gapDays ?? 0;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        final colors = Theme.of(dialogContext).colorScheme;
+        return AlertDialog(
+          title: Text(l10n.markDonationDialogTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.warning_amber_rounded,
+                    color: colors.error,
+                    size: 24.r,
+                  ),
+                  SizedBox(width: 10.w),
+                  Expanded(
+                    child: Text(l10n.markDonationDialogBody(days)),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(l10n.markDonationCancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(l10n.markDonationConfirm),
+            ),
+          ],
+        );
+      },
+    );
+    if (confirmed == true && mounted) {
+      unawaited(_confirmCubit.markDonated(match.id));
+    }
+  }
+
+  void _onConfirmChanged(ConfirmDonationState state) {
+    if (state.status == ConfirmDonationStatus.success) {
+      _showMessage(context.l10n.markDonationSuccess);
+      _confirmCubit.clearOutcome();
+      unawaited(_cubit.refresh());
+      return;
+    }
+    if (state.status != ConfirmDonationStatus.failure ||
+        state.failureCode == null) {
+      return;
+    }
+    final code = state.failureCode!;
+    _showMessage(ErrorCodeMapper.map(code, context.l10n));
+    if (_isStaleDonationCode(code)) {
+      unawaited(_cubit.refresh());
+    }
+    _confirmCubit.clearOutcome();
+  }
+
+  bool _isStaleDonationCode(String code) {
+    return code == BackendErrorCode.notAllowed ||
+        code == BackendErrorCode.requestClosed ||
+        code == BackendErrorCode.requestNotFound ||
+        code == BackendErrorCode.matchNotFound ||
+        code == BackendErrorCode.alreadyResponded ||
+        code == BackendErrorCode.invalidStatus;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<RequestDetailCubit>.value(
-      value: _cubit,
-      child: BlocConsumer<RequestDetailCubit, RequestDetailState>(
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<RequestDetailCubit>.value(value: _cubit),
+        BlocProvider<ConfirmDonationCubit>.value(value: _confirmCubit),
+      ],
+      child: BlocListener<ConfirmDonationCubit, ConfirmDonationState>(
         listenWhen: (previous, current) =>
-            previous.closeFailureCode != current.closeFailureCode &&
-            current.closeFailureCode != null,
-        listener: (context, state) {
-          final code = state.closeFailureCode;
-          if (code == null) {
-            return;
-          }
-          final messenger = ScaffoldMessenger.of(context);
-          messenger
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(content: Text(ErrorCodeMapper.map(code, context.l10n))),
-            );
-          _cubit.clearCloseFailure();
-        },
-        builder: (context, state) {
-          final l10n = context.l10n;
-          return Scaffold(
-            appBar: AppBar(
-              leading: IconButton(
-                onPressed: _goBack,
-                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                icon: const Icon(Icons.arrow_back_rounded),
+            previous.status != current.status &&
+            (current.status == ConfirmDonationStatus.success ||
+                current.status == ConfirmDonationStatus.failure),
+        listener: (context, state) => _onConfirmChanged(state),
+        child: BlocConsumer<RequestDetailCubit, RequestDetailState>(
+          listenWhen: (previous, current) =>
+              previous.closeFailureCode != current.closeFailureCode &&
+              current.closeFailureCode != null,
+          listener: (context, state) {
+            final code = state.closeFailureCode;
+            if (code == null) {
+              return;
+            }
+            _showMessage(ErrorCodeMapper.map(code, context.l10n));
+            _cubit.clearCloseFailure();
+          },
+          builder: (context, state) {
+            final l10n = context.l10n;
+            return Scaffold(
+              appBar: AppBar(
+                leading: IconButton(
+                  onPressed: _goBack,
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  icon: const Icon(Icons.arrow_back_rounded),
+                ),
+                title: Text(l10n.requestDetailTitle),
               ),
-              title: Text(l10n.requestDetailTitle),
-            ),
-            body: SafeArea(top: false, child: _buildBody(context, state)),
-          );
-        },
+              body: SafeArea(
+                top: false,
+                child: BlocBuilder<ConfirmDonationCubit, ConfirmDonationState>(
+                  builder: (context, confirmState) =>
+                      _buildBody(context, state, confirmState),
+                ),
+              ),
+            );
+          },
+        ),
       ),
     );
   }
 
-  Widget _buildBody(BuildContext context, RequestDetailState state) {
+  Widget _buildBody(
+    BuildContext context,
+    RequestDetailState state,
+    ConfirmDonationState confirmState,
+  ) {
     final l10n = context.l10n;
     final detail = state.detail;
     if (state.status == RequestDetailStatus.ready && detail != null) {
+      final isMarking =
+          confirmState.status == ConfirmDonationStatus.loadingGap ||
+          confirmState.status == ConfirmDonationStatus.submitting;
       return _DetailContent(
         state: state,
         detail: detail,
         tileProvider: _tileProvider,
+        isMarkingDonation: isMarking,
+        markingMatchId: confirmState.matchId,
         onRefresh: _cubit.refresh,
         onGetDirections: () => unawaited(_openDirections()),
         onOpenLiveSearch: () => unawaited(_openLiveSearch(detail.id)),
@@ -276,6 +402,7 @@ class _RequestDetailPageState extends State<RequestDetailPage> {
         onShare: () => unawaited(_share(detail)),
         onCreateSimilar: () => _createSimilar(detail),
         onContact: (matchId) => unawaited(_openDonorContact(matchId)),
+        onMarkDonated: (match) => unawaited(_markDonated(match)),
       );
     }
 
@@ -315,6 +442,8 @@ class _DetailContent extends StatelessWidget {
     required this.state,
     required this.detail,
     required this.tileProvider,
+    required this.isMarkingDonation,
+    required this.markingMatchId,
     required this.onRefresh,
     required this.onGetDirections,
     required this.onOpenLiveSearch,
@@ -323,11 +452,14 @@ class _DetailContent extends StatelessWidget {
     required this.onShare,
     required this.onCreateSimilar,
     required this.onContact,
+    required this.onMarkDonated,
   });
 
   final RequestDetailState state;
   final RequestDetail detail;
   final MapTileProvider tileProvider;
+  final bool isMarkingDonation;
+  final String? markingMatchId;
   final Future<void> Function() onRefresh;
   final VoidCallback onGetDirections;
   final VoidCallback onOpenLiveSearch;
@@ -336,6 +468,7 @@ class _DetailContent extends StatelessWidget {
   final VoidCallback onShare;
   final VoidCallback onCreateSimilar;
   final ValueChanged<String> onContact;
+  final ValueChanged<MatchSummary> onMarkDonated;
 
   @override
   Widget build(BuildContext context) {
@@ -382,6 +515,10 @@ class _DetailContent extends StatelessWidget {
             donors: detail.matches,
             now: now,
             onContact: onContact,
+            requestIsOpen: detail.isOpen,
+            isMarkingDonation: isMarkingDonation,
+            markingMatchId: markingMatchId,
+            onMarkDonated: onMarkDonated,
           ),
           SizedBox(height: 20.h),
           _ActionsSection(

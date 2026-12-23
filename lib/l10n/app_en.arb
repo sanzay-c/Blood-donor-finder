@@ -696,5 +696,86 @@
   "requesterContactSheetTitle": "Donor contact",
   "requesterContactSafetyText": "Please confirm with the donor and the hospital.",
   "requesterContactUnavailable": "Contact is no longer available.",
-  "requesterContactLoading": "Loading contact details…"
+  "requesterContactLoading": "Loading contact details…",
+  "donorLastDonationHelper": "This updates automatically when a requester confirms your donation. You can also set it for donations outside the app.",
+  "requestDetailMarkDonated": "Mark as donated",
+  "requestDetailMarkingDonated": "Marking as donated…",
+  "markDonationDialogTitle": "Mark this donation as completed?",
+  "markDonationDialogBody": "{days, plural, =1{Confirm that this donor has donated blood. This cannot be undone. The donor's last donation date will update, and they won't be eligible to donate again for 1 day.} other{Confirm that this donor has donated blood. This cannot be undone. The donor's last donation date will update, and they won't be eligible to donate again for {days} days.}}",
+  "@markDonationDialogBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "markDonationConfirm": "Yes, mark as donated",
+  "markDonationCancel": "Cancel",
+  "markDonationSuccess": "Donation confirmed. Thank you for updating the request.",
+  "markDonationGapLoadFailed": "Couldn't load the donation rest period. Please try again.",
+  "historyTitle": "History",
+  "historyOverviewTitle": "Donation summary",
+  "historyTotalDonationsLabel": "Total donations",
+  "historyDonationsCount": "{count, plural, =0{No donations yet} =1{1 donation} other{{count} donations}}",
+  "@historyDonationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyNextEligibleDate": "Next eligible to donate: {date}",
+  "@historyNextEligibleDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "historyOverviewRefreshFailed": "Couldn't refresh your donation summary.",
+  "historySummaryOfflineBanner": "You're offline. Showing your last loaded donation summary.",
+  "historySummaryLoadFailed": "Couldn't load your donation summary.",
+  "historySummaryOffline": "You're offline. Reconnect to load your donation summary.",
+  "historyBecomeDonorTitle": "Start your donation journey",
+  "historyBecomeDonorBody": "Register as a donor to track donations and help people nearby.",
+  "historyBecomeDonorAction": "Become a donor",
+  "historyDonorEmptyTitle": "No donations recorded yet",
+  "historyDonorEmptyBody": "After a requester confirms your donation, it will appear here so you can keep track.",
+  "historyMyDonationsTab": "My donations",
+  "historyMyRequestsTab": "My requests",
+  "historyViewAllDonations": "View all donations",
+  "historyDonationsLoadFailed": "Couldn't load your donation history.",
+  "historyDonationsOffline": "You're offline. Reconnect to load your donation history.",
+  "historyDonationsOfflineBanner": "You're offline. Showing your last loaded donations.",
+  "historyDonationsRefreshFailed": "Couldn't refresh your donations.",
+  "historyLoadMoreFailed": "Couldn't load more donations.",
+  "historyLoadMoreRequests": "Load more requests",
+  "historyPendingTitle": "Waiting for confirmation",
+  "historyPendingEmptyTitle": "Nothing waiting for confirmation",
+  "historyPendingEmptyBody": "Accepted requests appear here until the requester confirms your donation.",
+  "historyPendingBody": "Accepted. Contact the requester to coordinate your donation.",
+  "historyPendingNeededBy": "Needed by {date}",
+  "@historyPendingNeededBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "historyPendingLoadFailed": "Couldn't load waiting confirmations.",
+  "historyPendingOffline": "You're offline. Reconnect to see waiting confirmations.",
+  "historyPendingOfflineBanner": "You're offline. Showing your last loaded confirmations.",
+  "historyPendingRefreshFailed": "Couldn't refresh waiting confirmations.",
+  "historyDonatedOn": "Donated on {date}",
+  "@historyDonatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "historyRequestEmptyTitle": "No completed or closed requests yet",
+  "historyRequestEmptyBody": "Requests you complete or close will appear here for reference.",
+  "historyRequestCreateSimilar": "Create similar request",
+  "historyRequestsOffline": "You're offline. Reconnect to see completed and closed requests."
 }

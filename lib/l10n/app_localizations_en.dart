@@ -1859,4 +1859,188 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requesterContactLoading => 'Loading contact details…';
+
+  @override
+  String get donorLastDonationHelper =>
+      'This updates automatically when a requester confirms your donation. You can also set it for donations outside the app.';
+
+  @override
+  String get requestDetailMarkDonated => 'Mark as donated';
+
+  @override
+  String get requestDetailMarkingDonated => 'Marking as donated…';
+
+  @override
+  String get markDonationDialogTitle => 'Mark this donation as completed?';
+
+  @override
+  String markDonationDialogBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Confirm that this donor has donated blood. This cannot be undone. The donor\'s last donation date will update, and they won\'t be eligible to donate again for $days days.',
+      one:
+          'Confirm that this donor has donated blood. This cannot be undone. The donor\'s last donation date will update, and they won\'t be eligible to donate again for 1 day.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get markDonationConfirm => 'Yes, mark as donated';
+
+  @override
+  String get markDonationCancel => 'Cancel';
+
+  @override
+  String get markDonationSuccess =>
+      'Donation confirmed. Thank you for updating the request.';
+
+  @override
+  String get markDonationGapLoadFailed =>
+      'Couldn\'t load the donation rest period. Please try again.';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get historyOverviewTitle => 'Donation summary';
+
+  @override
+  String get historyTotalDonationsLabel => 'Total donations';
+
+  @override
+  String historyDonationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count donations',
+      one: '1 donation',
+      zero: 'No donations yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String historyNextEligibleDate(String date) {
+    return 'Next eligible to donate: $date';
+  }
+
+  @override
+  String get historyOverviewRefreshFailed =>
+      'Couldn\'t refresh your donation summary.';
+
+  @override
+  String get historySummaryOfflineBanner =>
+      'You\'re offline. Showing your last loaded donation summary.';
+
+  @override
+  String get historySummaryLoadFailed =>
+      'Couldn\'t load your donation summary.';
+
+  @override
+  String get historySummaryOffline =>
+      'You\'re offline. Reconnect to load your donation summary.';
+
+  @override
+  String get historyBecomeDonorTitle => 'Start your donation journey';
+
+  @override
+  String get historyBecomeDonorBody =>
+      'Register as a donor to track donations and help people nearby.';
+
+  @override
+  String get historyBecomeDonorAction => 'Become a donor';
+
+  @override
+  String get historyDonorEmptyTitle => 'No donations recorded yet';
+
+  @override
+  String get historyDonorEmptyBody =>
+      'After a requester confirms your donation, it will appear here so you can keep track.';
+
+  @override
+  String get historyMyDonationsTab => 'My donations';
+
+  @override
+  String get historyMyRequestsTab => 'My requests';
+
+  @override
+  String get historyViewAllDonations => 'View all donations';
+
+  @override
+  String get historyDonationsLoadFailed =>
+      'Couldn\'t load your donation history.';
+
+  @override
+  String get historyDonationsOffline =>
+      'You\'re offline. Reconnect to load your donation history.';
+
+  @override
+  String get historyDonationsOfflineBanner =>
+      'You\'re offline. Showing your last loaded donations.';
+
+  @override
+  String get historyDonationsRefreshFailed =>
+      'Couldn\'t refresh your donations.';
+
+  @override
+  String get historyLoadMoreFailed => 'Couldn\'t load more donations.';
+
+  @override
+  String get historyLoadMoreRequests => 'Load more requests';
+
+  @override
+  String get historyPendingTitle => 'Waiting for confirmation';
+
+  @override
+  String get historyPendingEmptyTitle => 'Nothing waiting for confirmation';
+
+  @override
+  String get historyPendingEmptyBody =>
+      'Accepted requests appear here until the requester confirms your donation.';
+
+  @override
+  String get historyPendingBody =>
+      'Accepted. Contact the requester to coordinate your donation.';
+
+  @override
+  String historyPendingNeededBy(String date) {
+    return 'Needed by $date';
+  }
+
+  @override
+  String get historyPendingLoadFailed =>
+      'Couldn\'t load waiting confirmations.';
+
+  @override
+  String get historyPendingOffline =>
+      'You\'re offline. Reconnect to see waiting confirmations.';
+
+  @override
+  String get historyPendingOfflineBanner =>
+      'You\'re offline. Showing your last loaded confirmations.';
+
+  @override
+  String get historyPendingRefreshFailed =>
+      'Couldn\'t refresh waiting confirmations.';
+
+  @override
+  String historyDonatedOn(String date) {
+    return 'Donated on $date';
+  }
+
+  @override
+  String get historyRequestEmptyTitle => 'No completed or closed requests yet';
+
+  @override
+  String get historyRequestEmptyBody =>
+      'Requests you complete or close will appear here for reference.';
+
+  @override
+  String get historyRequestCreateSimilar => 'Create similar request';
+
+  @override
+  String get historyRequestsOffline =>
+      'You\'re offline. Reconnect to see completed and closed requests.';
 }
