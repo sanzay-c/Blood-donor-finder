@@ -2024,4 +2024,1066 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get historyRequestsOffline =>
       'तपाईं अफलाइन हुनुहुन्छ। सम्पन्न र बन्द भएका अनुरोध हेर्न पुनः जडान गर्नुहोस्।';
+
+  @override
+  String get errorNameInvalid => 'नाम २ देखि ६० अक्षरको हुनुपर्छ।';
+
+  @override
+  String get errorDeleteAccountFailed =>
+      'तपाईंको खाता मेटाउन सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get errorLinkOpenFailed =>
+      'त्यो लिंक खोल्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get profileEditAccount => 'खाता सम्पादन गर्नुहोस्';
+
+  @override
+  String get profileSettingsSubtitle => 'खाता, भाषा, देखावट र गोपनीयता';
+
+  @override
+  String get profileAccountUnavailable => 'खाताको विवरण अहिले उपलब्ध छैन।';
+
+  @override
+  String get settingsTitle => 'सेटिङहरू';
+
+  @override
+  String get settingsSectionPreferences => 'प्राथमिकताहरू';
+
+  @override
+  String get settingsSectionPrivacy => 'गोपनीयता र डेटा';
+
+  @override
+  String get settingsSectionAbout => 'बारेमा';
+
+  @override
+  String get settingsEditAccountSubtitle => 'नाम, फोन र इमेल';
+
+  @override
+  String get settingsNotificationsHint =>
+      'यी स्विचहरूले यो यन्त्रको पुश सूचनाहरू नियन्त्रण गर्छन्। सूचना अनुमति यन्त्र सेटिङबाट व्यवस्थापन गर्नुहोस्।';
+
+  @override
+  String get settingsDataUseSubtitle =>
+      'हामी के संकलन गर्छौं र कसले देख्न सक्छ';
+
+  @override
+  String get settingsVersionLabel => 'संस्करण';
+
+  @override
+  String settingsVersionValue(String version, String build) {
+    return '$version ($build)';
+  }
+
+  @override
+  String settingsDevFlavor(String flavor) {
+    return 'डेभलपर बिल्ड · $flavor';
+  }
+
+  @override
+  String get settingsLicensesLabel => 'खुला स्रोत लाइसेन्सहरू';
+
+  @override
+  String get settingsSupportLabel => 'सहयोगसँग सम्पर्क गर्नुहोस्';
+
+  @override
+  String get settingsSupportSubtitle =>
+      'प्रश्न, प्रतिक्रिया वा गोपनीयता अनुरोध';
+
+  @override
+  String get settingsLogoutSubtitle => 'यो यन्त्रबाट लगआउट गर्नुहोस्';
+
+  @override
+  String get settingsDangerZone => 'खतराको क्षेत्र';
+
+  @override
+  String get settingsDeleteAccountSubtitle =>
+      'आफ्नो खाता र डेटा सधैंका लागि हटाउनुहोस्';
+
+  @override
+  String get settingsChooseLanguage => 'भाषा छान्नुहोस्';
+
+  @override
+  String get settingsChooseTheme => 'देखावट छान्नुहोस्';
+
+  @override
+  String get settingsLanguageSubtitle => 'पूरै एपमा प्रयोग हुन्छ';
+
+  @override
+  String get settingsNotificationPermissionLabel => 'यन्त्रको सूचना अनुमति';
+
+  @override
+  String get settingsPermissionGranted => 'अनुमति छ';
+
+  @override
+  String get settingsPermissionDenied => 'अनुमति छैन';
+
+  @override
+  String get settingsPermissionBlocked => 'यन्त्र सेटिङमा रोकिएको';
+
+  @override
+  String get settingsPermissionUnavailable => 'उपलब्ध छैन';
+
+  @override
+  String get settingsPermissionLoading => 'अनुमति जाँच हुँदैछ…';
+
+  @override
+  String get settingsPermissionAllow => 'सूचनाहरू अनुमति दिनुहोस्';
+
+  @override
+  String get settingsPermissionRequesting => 'अनुरोध हुँदैछ…';
+
+  @override
+  String get settingsOpenSettings => 'सेटिङ खोल्नुहोस्';
+
+  @override
+  String get settingsNotificationPermissionNeededTitle =>
+      'सूचनाहरू अनुमति दिनुहोस्';
+
+  @override
+  String get settingsNotificationPermissionNeededBody =>
+      'पुश सूचना प्राप्त गर्न यन्त्र सेटिङमा Blood Donor Finder का लागि सूचनाहरू अनुमति दिनुहोस्।';
+
+  @override
+  String get settingsNotificationPermissionRetry => 'फेरि प्रयास गर्नुहोस्';
+
+  @override
+  String get settingsPushRequestsTitle => 'मेरो नजिकका अनुरोधहरू';
+
+  @override
+  String get settingsPushRequestsSubtitle =>
+      'मैले सहयोग गर्न सक्ने रक्त अनुरोधका सूचनाहरू';
+
+  @override
+  String get settingsPushUpdatesTitle => 'मेरा अनुरोध र रक्तदानका अपडेटहरू';
+
+  @override
+  String get settingsPushUpdatesSubtitle =>
+      'प्रतिक्रिया, पुष्टि र स्थिति परिवर्तनहरू';
+
+  @override
+  String get settingsBlockedBody =>
+      'तपाईंले ब्लक गर्नुभएका व्यक्तिहरू व्यवस्थापन गर्नुहोस्।';
+
+  @override
+  String get settingsDataUseTitle => 'तपाईंको डेटा कसरी प्रयोग हुन्छ';
+
+  @override
+  String get dataUseTitle => 'तपाईंको डेटा कसरी प्रयोग हुन्छ';
+
+  @override
+  String get dataUseIntro =>
+      'Blood Donor Finder ले रक्तदाताहरूलाई सुरक्षित रूपमा जोड्न आवश्यक पर्ने जानकारी मात्र साझा गर्छ।';
+
+  @override
+  String get dataUseAccountTitle => 'खाताको जानकारी';
+
+  @override
+  String get dataUseAccountBody =>
+      'तपाईंको इमेल लगइनका लागि प्रयोग हुन्छ। तपाईंको नाम र फोन नम्बरले अनुरोधकर्तालाई रक्तदान मिलाउन मद्दत गर्छ।';
+
+  @override
+  String get dataUseDonorTitle => 'रक्तदाता प्रोफाइल';
+
+  @override
+  String get dataUseDonorBody =>
+      'तपाईंको रक्त समूह, जिल्ला, नजिकको क्षेत्र र उपलब्धता मिल्दो रक्तदाता खोज्ने व्यक्तिहरूलाई देखाइन्छ। तपाईंले अनुरोध स्वीकार नगरेसम्म फोन नम्बर र ठ्याक्कै स्थान देखाइँदैन।';
+
+  @override
+  String get dataUseRequestsTitle => 'अनुरोध र रक्तदान';
+
+  @override
+  String get dataUseRequestsBody =>
+      'तपाईं र अनुरोधकर्ताले ट्र्याक गर्न सक्न अनुरोध, प्रतिक्रिया र रक्तदान पुष्टिहरू भण्डारण गरिन्छ।';
+
+  @override
+  String get dataUseNotificationsTitle => 'सूचनाहरू';
+
+  @override
+  String get dataUseNotificationsBody =>
+      'यन्त्र टोकनहरू सूचना पठाउन प्रयोग हुन्छन्। तपाईंले सेटिङमा पुश सूचना बन्द गर्न वा खाता मेटाएर आफ्नो डेटा हटाउन सक्नुहुन्छ।';
+
+  @override
+  String get dataUseStorageTitle => 'यो यन्त्रमा';
+
+  @override
+  String get dataUseStorageBody =>
+      'हालैका अस्पतालका नाम, देखाइएका धन्यवाद आईडीहरू र अनुरोध ड्राफ्टहरू यही यन्त्रमा मात्र भण्डारण हुन्छन्। लगआउट वा खाता मेटाउँदा भाषा र थिम सुरक्षित राखेर ती हटाइन्छन्।';
+
+  @override
+  String get dataUseContactTitle => 'प्रश्न वा गोपनीयता अनुरोध';
+
+  @override
+  String get dataUseContactBody =>
+      'गोपनीयता सम्बन्धी प्रश्न वा डेटाबारे सहयोगका लागि सम्पर्क गर्नुहोस्।';
+
+  @override
+  String get dataUseContactAction => 'सहयोगसँग सम्पर्क गर्नुहोस्';
+
+  @override
+  String get editAccountTitle => 'खाता सम्पादन गर्नुहोस्';
+
+  @override
+  String get editAccountSubtitle =>
+      'तपाईंको खातासँग जोडिएको नाम र फोन नम्बर अपडेट गर्नुहोस्।';
+
+  @override
+  String get editAccountEmailReadOnly =>
+      'यो संस्करणमा इमेल परिवर्तन गर्न मिल्दैन';
+
+  @override
+  String get editAccountNameHelper => '२–६० अक्षर';
+
+  @override
+  String get editAccountSaveName => 'नाम सुरक्षित गर्नुहोस्';
+
+  @override
+  String get editAccountSavePhone => 'फोन सुरक्षित गर्नुहोस्';
+
+  @override
+  String get editAccountNameSaved => 'नाम अपडेट भयो';
+
+  @override
+  String get editAccountPhoneSaved => 'फोन अपडेट भयो';
+
+  @override
+  String get logoutConfirmTitle => 'लगआउट गर्ने हो?';
+
+  @override
+  String get logoutConfirmBody =>
+      'यो यन्त्रमा फेरि लगइन गर्न तपाईंले इमेल पुनः प्रमाणित गर्नुपर्नेछ।';
+
+  @override
+  String get deleteAccountTitle => 'खाता मेटाउनुहोस्';
+
+  @override
+  String get deleteAccountIntroTitle =>
+      'यसले तपाईंको खाता सधैंका लागि मेटाउनेछ';
+
+  @override
+  String get deleteAccountIntroBody =>
+      'खाता मेटाउनु पूर्ववत् गर्न मिल्दैन। तपाईंको रक्तदाता जानकारी र खाता पहुँच हटाइनेछ।';
+
+  @override
+  String get deleteAccountBulletAccount =>
+      'तपाईंको खाता, प्रोफाइल र रक्तदाता विवरण';
+
+  @override
+  String get deleteAccountBulletRequests =>
+      'तपाईंका रक्त अनुरोध र रक्तदान रेकर्डहरू';
+
+  @override
+  String get deleteAccountBulletDevices =>
+      'तपाईंका सूचना यन्त्रहरू र लगइन पहुँच';
+
+  @override
+  String get deleteAccountBulletLocal =>
+      'यो यन्त्रमा सुरक्षित रहेका हालैका अस्पताल, धन्यवाद आईडी र अनुरोध ड्राफ्टहरू';
+
+  @override
+  String get deleteAccountEmailInstruction =>
+      'पुष्टि गर्न आफ्नो इमेल ठेगाना लेख्नुहोस्';
+
+  @override
+  String get deleteAccountEmailMismatch =>
+      'अगाडि बढ्न यो खाताको इमेल ठेगाना लेख्नुहोस्।';
+
+  @override
+  String get deleteAccountConfirmButton => 'मेरो खाता मेट्नुहोस्';
+
+  @override
+  String get deleteAccountConfirmTitle => 'तपाईंको खाता सधैंका लागि मेट्ने हो?';
+
+  @override
+  String get deleteAccountConfirmBody =>
+      'यो पूर्ववत् गर्न मिल्दैन। तपाईंको खाता तुरुन्तै मेटिनेछ।';
+
+  @override
+  String get deleteAccountDeleting => 'तपाईंको खाता मेटिँदैछ…';
+
+  @override
+  String get deleteAccountErrorTitle => 'तपाईंको खाता मेटाउन सकिएन';
+
+  @override
+  String get deleteAccountAccountUnavailable =>
+      'खाताको विवरण लोड गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get accountDeletedLoginNotice => 'तपाईंको खाता मेटियो';
+
+  @override
+  String get settingsBlockedTitle => 'रोकिएका प्रयोगकर्ताहरू';
+
+  @override
+  String get deleteAccountKeptLocal =>
+      'तपाईंको भाषा र देखावट प्राथमिकताहरू यही यन्त्रमा रहनेछन्।';
+
+  @override
+  String get safetyReportTitle => 'रिपोर्ट वा ब्लक गर्नुहोस्';
+
+  @override
+  String get safetyReportSubtitle =>
+      'के भयो बताउनुहोस्। तपाईंको रिपोर्ट गोप्य रहन्छ।';
+
+  @override
+  String get safetyReportReasonHeading => 'के भयो?';
+
+  @override
+  String get safetyReportSafetyNote =>
+      'रक्तदान स्वैच्छिक हो। कहिल्यै पैसा नदिनुहोस् र नमाग्नुहोस्।';
+
+  @override
+  String get safetyReportUnsafeNote =>
+      'यदि तपाईं असुरक्षित महसुस गर्नुहुन्छ भने त्यो अवस्थाबाट बाहिर निस्कनुहोस् र स्थानीय प्रहरीसँग सम्पर्क गर्नुहोस्।';
+
+  @override
+  String get safetyReportDetailsTitle => 'थप विवरण (वैकल्पिक)';
+
+  @override
+  String get safetyReportDetailsHint =>
+      'के भयो बुझ्न मद्दत गर्ने कुरा लेख्नुहोस्।';
+
+  @override
+  String get safetyReportDetailsPrivacy =>
+      'व्यक्तिगत वा चिकित्सा जानकारी नलेख्नुहोस्।';
+
+  @override
+  String get safetyReportDetailsTooLong => 'विवरण ५०० अक्षरभित्र राख्नुहोस्।';
+
+  @override
+  String get safetyReportReasonRequired => 'अगाडि बढ्न कारण छान्नुहोस्।';
+
+  @override
+  String get safetyAlsoBlockTitle => 'यो प्रयोगकर्तालाई पनि ब्लक गर्नुहोस्';
+
+  @override
+  String get safetyAlsoBlockSubtitle =>
+      'उनीहरूले तपाईंलाई सम्पर्क गर्न वा तपाईंका अनुरोध देख्न सक्दैनन्, र तपाईंबीचको खुला मिलान बन्द हुनेछ।';
+
+  @override
+  String get safetyReportSubmit => 'रिपोर्ट पेश गर्नुहोस्';
+
+  @override
+  String get safetyReportSubmitting => 'पेश गर्दै…';
+
+  @override
+  String get safetyReportDiscardTitle => 'यो रिपोर्ट त्याग्ने हो?';
+
+  @override
+  String get safetyReportDiscardBody => 'तपाईंको कारण र विवरण पठाइने छैन।';
+
+  @override
+  String get safetyReportDiscardConfirm => 'त्याग्नुहोस्';
+
+  @override
+  String get safetyReportSuccessTitle => 'रिपोर्ट पेश भयो';
+
+  @override
+  String get safetyReportSuccessBody =>
+      'समुदायलाई सुरक्षित राख्न मद्दत गरेकोमा धन्यवाद। हामी तपाईंको रिपोर्ट समीक्षा गर्नेछौं।';
+
+  @override
+  String get safetyReportSuccessBlockedBody =>
+      'समुदायलाई सुरक्षित राख्न मद्दत गरेकोमा धन्यवाद। यो प्रयोगकर्तालाई पनि ब्लक गरिएको छ।';
+
+  @override
+  String get safetyReportDone => 'भयो';
+
+  @override
+  String get safetyMenuTooltip => 'सुरक्षा विकल्पहरू';
+
+  @override
+  String get safetyReportAction => 'रिपोर्ट गर्नुहोस्';
+
+  @override
+  String get safetyBlockAction => 'प्रयोगकर्तालाई ब्लक गर्नुहोस्';
+
+  @override
+  String get safetyBlockConfirmTitle => 'यो प्रयोगकर्तालाई ब्लक गर्ने हो?';
+
+  @override
+  String get safetyBlockConfirmBody =>
+      'उनीहरूले तपाईंलाई सम्पर्क गर्न वा तपाईंका अनुरोध देख्न सक्दैनन्। तपाईंबीचको खुला मिलान बन्द हुनेछ। उनीहरूलाई यसबारे जानकारी दिइने छैन।';
+
+  @override
+  String get safetyBlockConfirmAction => 'ब्लक गर्नुहोस्';
+
+  @override
+  String get safetyBlocking => 'ब्लक गर्दै…';
+
+  @override
+  String get safetyBlockedMessage => 'प्रयोगकर्तालाई ब्लक गरियो।';
+
+  @override
+  String get reportReasonFakeRequestTitle => 'नक्कली वा हास्यास्पद अनुरोध';
+
+  @override
+  String get reportReasonFakeRequestBody =>
+      'अनुरोध वा रक्तदानको विवरण झुटो वा बनावटी देखिन्छ।';
+
+  @override
+  String get reportReasonAskingForMoneyTitle => 'पैसा मागेको';
+
+  @override
+  String get reportReasonAskingForMoneyBody =>
+      'उनीहरूले भुक्तानी, घुस वा रगतको लागि पैसा मागे।';
+
+  @override
+  String get reportReasonHarassmentTitle => 'उत्पीडन वा धम्की';
+
+  @override
+  String get reportReasonHarassmentBody =>
+      'उनीहरूले गाली गर्ने सन्देश, धम्की वा नचाहिने सम्पर्क गरे।';
+
+  @override
+  String get reportReasonWrongInformationTitle => 'गलत वा भ्रामक जानकारी';
+
+  @override
+  String get reportReasonWrongInformationBody =>
+      'उनीहरूले झुटो अस्पताल, समय, रगतको आवश्यकता वा पहिचान दिए।';
+
+  @override
+  String get reportReasonNoShowTitle => 'उपस्थित भएनन्';
+
+  @override
+  String get reportReasonNoShowBody =>
+      'उनीहरूले रक्तदानको पुष्टि गरे तर अस्पताल आएनन्।';
+
+  @override
+  String get reportReasonSpamTitle => 'स्प्याम वा दोहोरिएका सन्देश';
+
+  @override
+  String get reportReasonSpamBody =>
+      'उनीहरूले नचाहिने प्रचार वा बारम्बार सन्देश पठाए।';
+
+  @override
+  String get reportReasonOtherTitle => 'अन्य केही';
+
+  @override
+  String get reportReasonOtherBody =>
+      'यहाँ सूचीबद्ध नगरिएको अर्को सुरक्षा वा विश्वासको समस्या।';
+
+  @override
+  String get safetyErrorInvalidReason =>
+      'मान्य कारण छानेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get safetyErrorDetailsTooLong => 'विवरण ५०० अक्षर वा कम हुनुपर्छ।';
+
+  @override
+  String get safetyErrorAlreadyReported =>
+      'तपाईंले यो मिलान पहिले नै रिपोर्ट गरिसक्नुभएको छ।';
+
+  @override
+  String get safetyErrorRateLimited =>
+      'तपाईंले रिपोर्ट गर्ने सीमा पुग्यो। कृपया पछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get safetyErrorNotAllowed =>
+      'तपाईंले अहिले यो प्रयोगकर्तालाई रिपोर्ट वा ब्लक गर्न सक्नुहुन्न।';
+
+  @override
+  String get blockedUsersLoading => 'ब्लक गरिएका प्रयोगकर्ता लोड हुँदैछन्…';
+
+  @override
+  String get blockedUsersEmptyTitle => 'ब्लक गरिएका प्रयोगकर्ता छैनन्';
+
+  @override
+  String get blockedUsersEmptyBody =>
+      'तपाईंले ब्लक गर्ने व्यक्तिहरू यहाँ देखिनेछन्।';
+
+  @override
+  String get blockedUsersOffline =>
+      'तपाईं अफलाइन हुनुहुन्छ। ब्लक गरिएका प्रयोगकर्ता लोड गर्न पुनः जडान गर्नुहोस्।';
+
+  @override
+  String get blockedUsersErrorTitle => 'ब्लक गरिएका प्रयोगकर्ता लोड गर्न सकिएन';
+
+  @override
+  String get blockedUsersErrorBody =>
+      'केही समस्या आयो। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get blockedUsersUnknownName => 'अज्ञात प्रयोगकर्ता';
+
+  @override
+  String blockedUsersBlockedOn(String date) {
+    return 'ब्लक गरिएको मिति: $date';
+  }
+
+  @override
+  String get blockedUsersUnblockAction => 'अनब्लक गर्नुहोस्';
+
+  @override
+  String get blockedUsersUnblockConfirmTitle =>
+      'यो प्रयोगकर्तालाई अनब्लक गर्ने हो?';
+
+  @override
+  String get blockedUsersUnblockConfirmBody =>
+      'मिलान भएमा उनीहरूले तपाईंका अनुरोध देख्न र तपाईंलाई सम्पर्क गर्न सक्नेछन्। पछि चाहेमा फेरि ब्लक गर्न सक्नुहुन्छ।';
+
+  @override
+  String get blockedUsersUnblockConfirmAction => 'अनब्लक गर्नुहोस्';
+
+  @override
+  String get blockedUsersUnblocking => 'अनब्लक गर्दै…';
+
+  @override
+  String get blockedUsersUnblockedMessage => 'प्रयोगकर्तालाई अनब्लक गरियो।';
+
+  @override
+  String get accountSuspendedTitle => 'खाता निलम्बित गरिएको छ';
+
+  @override
+  String get accountSuspendedBody =>
+      'तपाईंको रक्तदाता खोज खाता निलम्बित गरिएको छ। तपाईंले अहिले एप प्रयोग गर्न वा रक्तदाता तथा अनुरोधकर्तासँग सम्पर्क गर्न सक्नुहुन्न।';
+
+  @override
+  String get accountSuspendedSupportNote =>
+      'यो गल्ती भएको लाग्छ भने सहायता केन्द्रमा सम्पर्क गर्नुहोस्। रगत वा रक्तदानका लागि कसैलाई पैसा नदिनुहोस्।';
+
+  @override
+  String get accountSuspendedContactSupport =>
+      'सहायता केन्द्रमा सम्पर्क गर्नुहोस्';
+
+  @override
+  String get accountSuspendedDeleteAccount => 'खाता मेटाउनुहोस्';
+
+  @override
+  String get adminAppTitle => 'Blood Donor Finder — Admin';
+
+  @override
+  String get adminBrandSubtitle => 'Nepal Community Trust & Safety';
+
+  @override
+  String get adminCheckingSession => 'Checking admin access…';
+
+  @override
+  String get adminSignInTitle => 'Admin sign in';
+
+  @override
+  String get adminSignInSubtitle =>
+      'Enter your admin email and we\'ll send you a 6-digit code.';
+
+  @override
+  String get adminOtpTitle => 'Check your email';
+
+  @override
+  String get adminOtpSubtitle =>
+      'Enter the 6-digit code we sent to your admin email.';
+
+  @override
+  String get adminMfaSetupTitle => 'Set up two-factor authentication';
+
+  @override
+  String get adminMfaSetupBody =>
+      'Scan this QR code with an authenticator app, then enter the 6-digit code it shows.';
+
+  @override
+  String get adminMfaQrLabel => 'Authenticator QR code';
+
+  @override
+  String get adminMfaSecretLabel =>
+      'Can\'t scan? Enter this setup key manually:';
+
+  @override
+  String get adminMfaSettingUp => 'Preparing your authenticator setup…';
+
+  @override
+  String get adminMfaSetupRetry => 'Retry setup';
+
+  @override
+  String get adminMfaChallengeTitle => 'Two-factor verification';
+
+  @override
+  String get adminMfaChallengeBody =>
+      'Enter the 6-digit code from your authenticator app.';
+
+  @override
+  String get adminMfaCodeLabel => 'Authenticator code';
+
+  @override
+  String get adminMfaVerify => 'Verify and continue';
+
+  @override
+  String get adminSignedOutInactivity =>
+      'You were signed out after 30 minutes of inactivity.';
+
+  @override
+  String get adminNotAuthorized => 'This account doesn\'t have admin access.';
+
+  @override
+  String get adminSignOut => 'Sign out';
+
+  @override
+  String get adminSignOutConfirmTitle => 'Sign out of admin?';
+
+  @override
+  String get adminSignOutConfirmBody =>
+      'You\'ll need to verify your email and authenticator again.';
+
+  @override
+  String get adminNavDashboard => 'Dashboard';
+
+  @override
+  String get adminNavDonors => 'Donors';
+
+  @override
+  String get adminNavReports => 'Reports';
+
+  @override
+  String get adminNavAudit => 'Audit log';
+
+  @override
+  String get adminMenuTooltip => 'Open navigation';
+
+  @override
+  String get adminRefresh => 'Refresh';
+
+  @override
+  String get adminErrorTitle => 'Couldn\'t load this page';
+
+  @override
+  String get adminOfflineTitle => 'You\'re offline';
+
+  @override
+  String get adminOfflineBody => 'Reconnect to the internet and try again.';
+
+  @override
+  String get adminErrorNotFound => 'That record could not be found.';
+
+  @override
+  String get adminErrorMfaRequired =>
+      'Two-factor authentication is required. Please verify again.';
+
+  @override
+  String get adminErrorReasonRequired =>
+      'Enter a reason before changing this account.';
+
+  @override
+  String get adminDashboardTitle => 'Dashboard';
+
+  @override
+  String get adminDashboardSubtitle =>
+      'Overview of users, donors, requests, and reports across Nepal.';
+
+  @override
+  String get adminStatTotalUsers => 'Total users';
+
+  @override
+  String get adminStatTotalDonors => 'Donor profiles';
+
+  @override
+  String get adminStatVerifiedDonors => 'Verified donors';
+
+  @override
+  String get adminStatUnverifiedDonors => 'Unverified donors';
+
+  @override
+  String get adminStatSuspendedUsers => 'Suspended accounts';
+
+  @override
+  String get adminStatOpenRequests => 'Open requests';
+
+  @override
+  String get adminStatOpenReports => 'Open reports';
+
+  @override
+  String get adminStatTotalDonations => 'Completed donations';
+
+  @override
+  String get adminQuickActionsTitle => 'Quick actions';
+
+  @override
+  String get adminManageDonors => 'Manage donors';
+
+  @override
+  String get adminReviewReports => 'Review reports';
+
+  @override
+  String get adminDonorsTitle => 'Donors';
+
+  @override
+  String get adminDonorsSubtitle =>
+      'Search and review donor accounts, verification, and suspension status.';
+
+  @override
+  String get adminDonorsSearchLabel => 'Search donors';
+
+  @override
+  String get adminDonorsSearchHint => 'Name, email, or phone';
+
+  @override
+  String get adminClearSearch => 'Clear search';
+
+  @override
+  String get adminDonorsEmptyTitle => 'No donors found';
+
+  @override
+  String get adminDonorsEmptyBody =>
+      'Try a different name, email, or phone number.';
+
+  @override
+  String get adminDonorsColumnDonor => 'Donor';
+
+  @override
+  String get adminDonorsColumnContact => 'Contact';
+
+  @override
+  String get adminDonorsColumnBloodGroup => 'Blood group';
+
+  @override
+  String get adminDonorsColumnDistrict => 'District';
+
+  @override
+  String get adminDonorsColumnStatus => 'Status';
+
+  @override
+  String get adminDonorsActionView => 'View';
+
+  @override
+  String get adminDonorsUnknown => 'Unnamed donor';
+
+  @override
+  String get adminVerified => 'Verified';
+
+  @override
+  String get adminUnverified => 'Unverified';
+
+  @override
+  String get adminSuspended => 'Suspended';
+
+  @override
+  String get adminActive => 'Active';
+
+  @override
+  String get adminNotProvided => 'Not provided';
+
+  @override
+  String get adminPreviousPage => 'Previous';
+
+  @override
+  String get adminNextPage => 'Next';
+
+  @override
+  String adminPageRange(int start, int end, int total) {
+    return 'Showing $start–$end of $total';
+  }
+
+  @override
+  String adminPageRangeUnknown(int start, int end) {
+    return 'Showing $start–$end';
+  }
+
+  @override
+  String adminPageNumber(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String get adminUserTitle => 'User details';
+
+  @override
+  String get adminUserSubtitle =>
+      'Review account status, donor verification, and access.';
+
+  @override
+  String get adminUserIdLabel => 'User ID';
+
+  @override
+  String get adminUserBackToDonors => 'Back to donors';
+
+  @override
+  String get adminUserProfileSection => 'Account';
+
+  @override
+  String get adminUserDonorSection => 'Donor profile';
+
+  @override
+  String get adminUserFullName => 'Full name';
+
+  @override
+  String get adminUserEmail => 'Email';
+
+  @override
+  String get adminUserPhone => 'Phone';
+
+  @override
+  String get adminUserRole => 'Role';
+
+  @override
+  String get adminUserJoined => 'Joined';
+
+  @override
+  String get adminUserAccountStatus => 'Account status';
+
+  @override
+  String get adminUserRoleAdmin => 'Admin';
+
+  @override
+  String get adminUserRoleUser => 'User';
+
+  @override
+  String get adminUserBloodGroup => 'Blood group';
+
+  @override
+  String get adminUserDateOfBirth => 'Date of birth';
+
+  @override
+  String get adminUserDistrict => 'District';
+
+  @override
+  String get adminUserAvailable => 'Available to donate';
+
+  @override
+  String get adminUserLastDonation => 'Last donation';
+
+  @override
+  String get adminUserConsentAt => 'Consent recorded';
+
+  @override
+  String get adminUserDonorUpdated => 'Profile updated';
+
+  @override
+  String get adminUserNoDonorProfile =>
+      'This account does not have a donor profile yet.';
+
+  @override
+  String get adminUserVerifyTitle => 'Donor verification';
+
+  @override
+  String get adminUserVerifyBody =>
+      'Verified donors can receive matching requests.';
+
+  @override
+  String get adminUserVerifyAction => 'Verify donor';
+
+  @override
+  String get adminUserUnverifyAction => 'Remove verification';
+
+  @override
+  String get adminUserVerifySuccess => 'Donor verified.';
+
+  @override
+  String get adminUserUnverifySuccess => 'Donor verification removed.';
+
+  @override
+  String get adminUserSuspendSection => 'Account access';
+
+  @override
+  String get adminUserSuspendBody =>
+      'Suspending an account blocks the user from signing in and using the app.';
+
+  @override
+  String get adminUserSuspendAction => 'Suspend account';
+
+  @override
+  String get adminUserUnsuspendAction => 'Restore account';
+
+  @override
+  String get adminUserSuspendDialogTitle => 'Suspend this account?';
+
+  @override
+  String get adminUserSuspendDialogBody =>
+      'The user will immediately lose access to the app. This is recorded in the audit log.';
+
+  @override
+  String get adminUserUnsuspendDialogTitle => 'Restore this account?';
+
+  @override
+  String get adminUserUnsuspendDialogBody =>
+      'The user will be able to sign in and use the app again.';
+
+  @override
+  String get adminUserReasonLabel => 'Reason';
+
+  @override
+  String get adminUserReasonHint => 'Why is this account being suspended?';
+
+  @override
+  String get adminUserRestoreReasonHint => 'Why is access being restored?';
+
+  @override
+  String get adminUserSuspendConfirm => 'Suspend';
+
+  @override
+  String get adminUserUnsuspendConfirm => 'Restore';
+
+  @override
+  String get adminUserSuspendSuccess => 'Account suspended.';
+
+  @override
+  String get adminUserUnsuspendSuccess => 'Account restored.';
+
+  @override
+  String get adminYes => 'Yes';
+
+  @override
+  String get adminNo => 'No';
+
+  @override
+  String get adminReportsTitle => 'Safety reports';
+
+  @override
+  String get adminReportsSubtitle =>
+      'Review reports from the community and record outcomes.';
+
+  @override
+  String get adminReportsFilterAll => 'All';
+
+  @override
+  String get adminReportsFilterOpen => 'Open';
+
+  @override
+  String get adminReportsFilterReviewed => 'Reviewed';
+
+  @override
+  String get adminReportsFilterDismissed => 'Dismissed';
+
+  @override
+  String get adminDonorsFilterAll => 'All';
+
+  @override
+  String get adminDonorsFilterVerified => 'Verified';
+
+  @override
+  String get adminDonorsFilterUnverified => 'Unverified';
+
+  @override
+  String get adminReportsEmptyTitle => 'No reports here';
+
+  @override
+  String get adminReportsEmptyBody =>
+      'There are no reports matching this filter.';
+
+  @override
+  String get adminReportsColumnReport => 'Report';
+
+  @override
+  String get adminReportsColumnReporter => 'Reporter';
+
+  @override
+  String get adminReportsColumnTarget => 'Reported user';
+
+  @override
+  String get adminReportsColumnStatus => 'Status';
+
+  @override
+  String get adminReportsColumnCreated => 'Created';
+
+  @override
+  String get adminReportDetailTitle => 'Report details';
+
+  @override
+  String get adminReportBackToReports => 'Back to reports';
+
+  @override
+  String get adminReportReason => 'Reason';
+
+  @override
+  String get adminReportDetails => 'Reported details';
+
+  @override
+  String get adminReportDetailsNone => 'No additional details were provided.';
+
+  @override
+  String get adminReportReporter => 'Reporter';
+
+  @override
+  String get adminReportTarget => 'Reported user';
+
+  @override
+  String get adminReportRequest => 'Related request';
+
+  @override
+  String get adminReportRequestNone => 'No request linked.';
+
+  @override
+  String get adminReportSubmitted => 'Submitted';
+
+  @override
+  String get adminReportStatusSection => 'Review outcome';
+
+  @override
+  String get adminReportStatusLabel => 'Status';
+
+  @override
+  String get adminReportNoteLabel => 'Internal note';
+
+  @override
+  String get adminReportNoteHint => 'Add context for other admins (optional)';
+
+  @override
+  String get adminReportSaveAction => 'Save outcome';
+
+  @override
+  String get adminReportSaveSuccess => 'Report outcome saved.';
+
+  @override
+  String get adminReportNoName => 'Unknown user';
+
+  @override
+  String get adminReportDetailSubtitle =>
+      'Review the report and record an outcome.';
+
+  @override
+  String get adminReportDetailBack => 'Back to reports';
+
+  @override
+  String get adminReportDetailReason => 'Report reason and details';
+
+  @override
+  String get adminReportDetailRequest => 'Related request';
+
+  @override
+  String get adminReportDetailPeople => 'People';
+
+  @override
+  String get adminReportDetailDecision => 'Review outcome';
+
+  @override
+  String get adminReportDetailNote => 'Internal admin note';
+
+  @override
+  String get adminReportActionReviewed => 'Mark reviewed';
+
+  @override
+  String get adminReportActionDismiss => 'Dismiss';
+
+  @override
+  String get adminReportActionReopen => 'Reopen';
+
+  @override
+  String get adminAuditTitle => 'Audit log';
+
+  @override
+  String get adminAuditSubtitle => 'A record of sensitive admin actions.';
+
+  @override
+  String get adminAuditEmptyTitle => 'No audit entries yet';
+
+  @override
+  String get adminAuditEmptyBody => 'Admin actions will appear here.';
+
+  @override
+  String get adminAuditColumnAction => 'Action';
+
+  @override
+  String get adminAuditColumnAdmin => 'Admin';
+
+  @override
+  String get adminAuditColumnTarget => 'Target';
+
+  @override
+  String get adminAuditColumnDetails => 'Details';
+
+  @override
+  String get adminAuditColumnTime => 'Time';
+
+  @override
+  String get adminAuditUnknown => 'Unknown';
+
+  @override
+  String get adminAuditSystem => 'System';
 }

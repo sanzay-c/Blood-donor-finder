@@ -15,6 +15,8 @@ import 'package:blood_donor_finder/features/request/domain/entities/match_summar
 import 'package:blood_donor_finder/features/request/domain/entities/request_urgency.dart';
 import 'package:blood_donor_finder/features/request/domain/repositories/map_tile_provider.dart';
 import 'package:blood_donor_finder/features/request/presentation/widgets/request_hospital_map_card.dart';
+import 'package:blood_donor_finder/features/safety/domain/entities/safety_role.dart';
+import 'package:blood_donor_finder/features/safety/presentation/widgets/safety_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -155,6 +157,20 @@ class _IncomingDetailPageState extends State<IncomingDetailPage>
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
+  Future<void> _handleBlocked() async {
+    if (!mounted) {
+      return;
+    }
+    _contactCubit.clear();
+    await _detailCubit.refresh();
+    if (!mounted) {
+      return;
+    }
+    if (_detailCubit.state.status == IncomingDetailStatus.notFound) {
+      _goBack();
+    }
+  }
+
   void _onDetailStateChanged(
     BuildContext context,
     IncomingDetailState current,
@@ -221,6 +237,17 @@ class _IncomingDetailPageState extends State<IncomingDetailPage>
                 icon: const Icon(Icons.arrow_back_rounded),
               ),
               title: Text(l10n.incomingDetailTitle),
+              actions: [
+                if (state.status == IncomingDetailStatus.ready)
+                  Padding(
+                    padding: EdgeInsets.only(right: 4.w),
+                    child: SafetyMenu(
+                      matchId: widget.matchId,
+                      role: SafetyRole.donor,
+                      onBlocked: _handleBlocked,
+                    ),
+                  ),
+              ],
             ),
             body: SafeArea(top: false, child: _buildBody(context, state)),
           );
@@ -244,6 +271,7 @@ class _IncomingDetailPageState extends State<IncomingDetailPage>
         onDecline: () => unawaited(_confirmRespond(accept: false)),
         onWithdraw: () => unawaited(_confirmWithdraw()),
         onRetry: () => unawaited(_detailCubit.retry()),
+        onBlocked: _handleBlocked,
       );
     }
 
@@ -290,6 +318,7 @@ class _IncomingDetailContent extends StatelessWidget {
     required this.onDecline,
     required this.onWithdraw,
     required this.onRetry,
+    required this.onBlocked,
   });
 
   final IncomingRequest request;
@@ -302,6 +331,7 @@ class _IncomingDetailContent extends StatelessWidget {
   final VoidCallback onDecline;
   final VoidCallback onWithdraw;
   final VoidCallback onRetry;
+  final Future<void> Function() onBlocked;
 
   @override
   Widget build(BuildContext context) {
@@ -353,6 +383,7 @@ class _IncomingDetailContent extends StatelessWidget {
               canWithdraw: state.canWithdraw,
               onWithdraw: onWithdraw,
               onDirections: onDirections,
+              onBlocked: onBlocked,
             ),
           ],
           if (request.canRespond && !closed) ...[

@@ -119,8 +119,62 @@ class DevDummyProfileRepository implements ProfileRepository {
       fullName: fullName,
       phone: phone,
       preferredLocale: _backend.profile?.preferredLocale ?? 'en',
+      pushRequests: _backend.profile?.pushRequests ?? true,
+      pushUpdates: _backend.profile?.pushUpdates ?? true,
     );
     _backend.saveProfile(profile);
     return Right(profile);
+  }
+
+  @override
+  Future<Either<Failure, Profile>> updateMyName({required String fullName}) {
+    return _update((profile) => profile.copyWith(fullName: fullName));
+  }
+
+  @override
+  Future<Either<Failure, Profile>> updateMyPhone({required String phone}) {
+    return _update((profile) => profile.copyWith(phone: phone));
+  }
+
+  @override
+  Future<Either<Failure, Profile>> updatePushPreferences({
+    required bool pushRequests,
+    required bool pushUpdates,
+  }) {
+    return _update(
+      (profile) => profile.copyWith(
+        pushRequests: pushRequests,
+        pushUpdates: pushUpdates,
+      ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, Profile>> updatePreferredLocale({
+    required String locale,
+  }) {
+    return _update((profile) => profile.copyWith(preferredLocale: locale));
+  }
+
+  Future<Either<Failure, Profile>> _update(
+    Profile Function(Profile profile) transform,
+  ) async {
+    final user = _backend.user;
+    if (user == null) {
+      return const Left<Failure, Profile>(
+        AuthFailure('No active dummy session'),
+      );
+    }
+    final current =
+        _backend.profile ??
+        Profile(
+          id: user.id,
+          email: user.email,
+          pushRequests: true,
+          pushUpdates: true,
+        );
+    final updated = transform(current);
+    _backend.saveProfile(updated);
+    return Right(updated);
   }
 }

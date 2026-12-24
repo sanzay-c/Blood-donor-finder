@@ -41,7 +41,17 @@ abstract final class BackendErrorCode {
   static const String phoneInvalid = 'phone_invalid';
   static const String phoneTaken = 'phone_taken';
   static const String nameRequired = 'name_required';
+  static const String nameInvalid = 'name_invalid';
+  static const String deleteAccountFailed = 'delete_account_failed';
+  static const String invalidReason = 'invalid_reason';
+  static const String detailsTooLong = 'details_too_long';
+  static const String alreadyReported = 'already_reported';
+  static const String linkOpenFailed = 'link_open_failed';
   static const String networkError = 'network_error';
+  static const String notFound = 'not_found';
+  static const String mfaRequired = 'mfa_required';
+  static const String reasonRequired = 'reason_required';
+  static const String serverError = 'server_error';
 
   static const List<String> all = [
     requestFull,
@@ -82,7 +92,16 @@ abstract final class BackendErrorCode {
     phoneInvalid,
     phoneTaken,
     nameRequired,
+    nameInvalid,
+    deleteAccountFailed,
+    invalidReason,
+    detailsTooLong,
+    alreadyReported,
+    linkOpenFailed,
     networkError,
+    notFound,
+    mfaRequired,
+    reasonRequired,
   ];
 }
 
@@ -133,7 +152,17 @@ abstract final class ErrorCodeMapper {
       BackendErrorCode.phoneInvalid => l10n.errorPhoneInvalid,
       BackendErrorCode.phoneTaken => l10n.errorPhoneTaken,
       BackendErrorCode.nameRequired => l10n.errorNameRequired,
+      BackendErrorCode.nameInvalid => l10n.errorNameInvalid,
+      BackendErrorCode.deleteAccountFailed => l10n.errorDeleteAccountFailed,
+      BackendErrorCode.invalidReason => l10n.safetyErrorInvalidReason,
+      BackendErrorCode.detailsTooLong => l10n.safetyErrorDetailsTooLong,
+      BackendErrorCode.alreadyReported => l10n.safetyErrorAlreadyReported,
+      BackendErrorCode.linkOpenFailed => l10n.errorLinkOpenFailed,
       BackendErrorCode.networkError => l10n.errorNetwork,
+      BackendErrorCode.notFound => l10n.adminErrorNotFound,
+      BackendErrorCode.mfaRequired => l10n.adminErrorMfaRequired,
+      BackendErrorCode.reasonRequired => l10n.adminErrorReasonRequired,
+      BackendErrorCode.serverError => l10n.errorUnknown,
       _ => l10n.errorUnknown,
     };
   }

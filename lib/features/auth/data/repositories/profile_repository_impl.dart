@@ -26,6 +26,36 @@ class ProfileRepositoryImpl implements ProfileRepository {
     return _run(() => _remote.saveMyProfile(fullName: fullName, phone: phone));
   }
 
+  @override
+  Future<Either<Failure, Profile>> updateMyName({required String fullName}) {
+    return _run(() => _remote.updateMyName(fullName: fullName));
+  }
+
+  @override
+  Future<Either<Failure, Profile>> updateMyPhone({required String phone}) {
+    return _run(() => _remote.updateMyPhone(phone: phone));
+  }
+
+  @override
+  Future<Either<Failure, Profile>> updatePushPreferences({
+    required bool pushRequests,
+    required bool pushUpdates,
+  }) {
+    return _run(
+      () => _remote.updatePushPreferences(
+        pushRequests: pushRequests,
+        pushUpdates: pushUpdates,
+      ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, Profile>> updatePreferredLocale({
+    required String locale,
+  }) {
+    return _run(() => _remote.updatePreferredLocale(locale: locale));
+  }
+
   Future<Either<Failure, Profile>> _run(
     Future<Profile> Function() action,
   ) async {

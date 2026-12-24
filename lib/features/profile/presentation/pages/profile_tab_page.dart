@@ -1,8 +1,6 @@
 import 'package:blood_donor_finder/app/di/injection.dart';
 import 'package:blood_donor_finder/app/router/app_routes.dart';
-import 'package:blood_donor_finder/core/error/failure_mapper.dart';
 import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
-import 'package:blood_donor_finder/core/theme/app_theme.dart';
 import 'package:blood_donor_finder/features/auth/presentation/bloc/session_cubit.dart';
 import 'package:blood_donor_finder/features/profile/presentation/bloc/donor_profile_cubit.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-/// Simple Profile tab with identity, account info, donor profile, and logout.
+/// Profile tab with identity details, donor profile, and Settings entry.
 class ProfileTabPage extends StatelessWidget {
   const ProfileTabPage({super.key});
 
@@ -48,17 +46,8 @@ class _ProfileTabView extends StatelessWidget {
     }
   }
 
-  Future<void> _signOut(BuildContext context) async {
-    final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
-    final failure = await context.read<SessionCubit>().signOut();
-    if (failure != null) {
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(failureMessage(failure, l10n))),
-        );
-    }
+  Future<void> _openSettings(BuildContext context) {
+    return context.push<void>(AppRoutes.settingsPath);
   }
 
   @override
@@ -89,12 +78,16 @@ class _ProfileTabView extends StatelessWidget {
             child: ListView(
               padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 24.h),
               children: [
-                Text(l10n.profileTabTitle, style: theme.textTheme.headlineMedium),
+                Text(
+                  l10n.profileTabTitle,
+                  style: theme.textTheme.headlineMedium,
+                ),
                 SizedBox(height: 16.h),
                 Card(
                   child: Padding(
                     padding: EdgeInsets.all(16.w),
                     child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
                           width: 64.r,
@@ -128,16 +121,19 @@ class _ProfileTabView extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.titleLarge,
                               ),
-                              SizedBox(height: 4.h),
-                              Text(
-                                email.isEmpty
+                              SizedBox(height: 6.h),
+                              _IdentityRow(
+                                icon: Icons.mail_outline_rounded,
+                                value: email.isEmpty
                                     ? l10n.profileNotAdded
                                     : email,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: colors.onSurfaceVariant,
-                                ),
+                              ),
+                              SizedBox(height: 4.h),
+                              _IdentityRow(
+                                icon: Icons.phone_outlined,
+                                value: phone.isEmpty
+                                    ? l10n.profileNotAdded
+                                    : phone,
                               ),
                             ],
                           ),
@@ -151,88 +147,110 @@ class _ProfileTabView extends StatelessWidget {
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: () => _openDonorProfile(context),
-                    child: Padding(
-                      padding: EdgeInsets.all(16.w),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 40.r,
-                            height: 40.r,
-                            decoration: BoxDecoration(
-                              color: colors.primaryContainer,
-                              shape: BoxShape.circle,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: 56.h),
+                      child: Padding(
+                        padding: EdgeInsets.all(16.w),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 40.r,
+                              height: 40.r,
+                              decoration: BoxDecoration(
+                                color: colors.primaryContainer,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.volunteer_activism_outlined,
+                                size: 20.r,
+                                color: colors.onPrimaryContainer,
+                              ),
                             ),
-                            child: Icon(
-                              Icons.volunteer_activism_outlined,
-                              size: 20.r,
-                              color: colors.onPrimaryContainer,
-                            ),
-                          ),
-                          SizedBox(width: 12.w),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  donorTitle,
-                                  style: theme.textTheme.titleMedium,
-                                ),
-                                SizedBox(height: 2.h),
-                                Text(
-                                  l10n.profileDonorCardSubtitle,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: colors.onSurfaceVariant,
+                            SizedBox(width: 12.w),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    donorTitle,
+                                    style: theme.textTheme.titleMedium,
                                   ),
-                                ),
-                              ],
+                                  SizedBox(height: 2.h),
+                                  Text(
+                                    l10n.profileDonorCardSubtitle,
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      color: colors.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          SizedBox(width: 8.w),
-                          Icon(
-                            Icons.chevron_right_rounded,
-                            size: 22.r,
-                            color: colors.onSurfaceVariant,
-                          ),
-                        ],
+                            SizedBox(width: 8.w),
+                            Icon(
+                              Icons.chevron_right_rounded,
+                              size: 22.r,
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-                SizedBox(height: 20.h),
-                Text(
-                  l10n.profileAccountSection,
-                  style: theme.textTheme.titleMedium,
-                ),
-                SizedBox(height: 8.h),
+                SizedBox(height: 16.h),
                 Card(
-                  child: Column(
-                    children: [
-                      _AccountRow(
-                        icon: Icons.mail_outline_rounded,
-                        label: l10n.profileEmailLabel,
-                        value: email.isEmpty ? l10n.profileNotAdded : email,
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => _openSettings(context),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: 56.h),
+                      child: Padding(
+                        padding: EdgeInsets.all(16.w),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 40.r,
+                              height: 40.r,
+                              decoration: BoxDecoration(
+                                color: colors.surfaceContainerHigh,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.settings_outlined,
+                                size: 20.r,
+                                color: colors.onSurface,
+                              ),
+                            ),
+                            SizedBox(width: 12.w),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    l10n.settingsTitle,
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                  SizedBox(height: 2.h),
+                                  Text(
+                                    l10n.profileSettingsSubtitle,
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      color: colors.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(width: 8.w),
+                            Icon(
+                              Icons.chevron_right_rounded,
+                              size: 22.r,
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ],
+                        ),
                       ),
-                      Divider(height: 1, color: colors.outlineVariant),
-                      _AccountRow(
-                        icon: Icons.phone_outlined,
-                        label: l10n.profilePhoneLabel,
-                        value: phone.isEmpty ? l10n.profileNotAdded : phone,
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 24.h),
-                OutlinedButton.icon(
-                  onPressed: () => _signOut(context),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: Size(
-                      double.infinity,
-                      AppTheme.minTouchTarget.h,
                     ),
-                    foregroundColor: colors.error,
                   ),
-                  icon: Icon(Icons.logout_rounded, size: 20.r),
-                  label: Text(l10n.logout),
                 ),
               ],
             ),
@@ -243,15 +261,10 @@ class _ProfileTabView extends StatelessWidget {
   }
 }
 
-class _AccountRow extends StatelessWidget {
-  const _AccountRow({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
+class _IdentityRow extends StatelessWidget {
+  const _IdentityRow({required this.icon, required this.value});
 
   final IconData icon;
-  final String label;
   final String value;
 
   @override
@@ -259,25 +272,21 @@ class _AccountRow extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    return Padding(
-      padding: EdgeInsets.all(16.w),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 20.r, color: colors.onSurfaceVariant),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, style: theme.textTheme.labelMedium),
-                SizedBox(height: 2.h),
-                Text(value, style: theme.textTheme.bodyLarge),
-              ],
+    return Row(
+      children: [
+        Icon(icon, size: 16.r, color: colors.onSurfaceVariant),
+        SizedBox(width: 6.w),
+        Expanded(
+          child: Text(
+            value,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: colors.onSurfaceVariant,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

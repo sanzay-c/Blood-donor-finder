@@ -14,6 +14,17 @@ abstract interface class ProfileRemoteDataSource {
     required String fullName,
     required String phone,
   });
+
+  Future<Profile> updateMyName({required String fullName});
+
+  Future<Profile> updateMyPhone({required String phone});
+
+  Future<Profile> updatePushPreferences({
+    required bool pushRequests,
+    required bool pushUpdates,
+  });
+
+  Future<Profile> updatePreferredLocale({required String locale});
 }
 
 /// Maps Supabase/Postgres errors on profile writes to coded exceptions.
@@ -42,6 +53,17 @@ app_exceptions.AppException mapProfilePostgrestException(
     );
   }
 
+  if (code == '23514' || code == '23502') {
+    if (lowerDetails.contains('full_name') || lowerDetails.contains('name')) {
+      return app_exceptions.ServerException(
+        code: lowerDetails.contains('required')
+            ? BackendErrorCode.nameRequired
+            : BackendErrorCode.nameInvalid,
+        message: exception.message,
+      );
+    }
+  }
+
   if (code == '42501') {
     return app_exceptions.ServerException(
       code: BackendErrorCode.notAllowed,
@@ -61,7 +83,7 @@ class SupabaseProfileRemoteDataSource implements ProfileRemoteDataSource {
   const SupabaseProfileRemoteDataSource(this._client);
 
   static const String _columns =
-      'id, email, full_name, phone, preferred_locale';
+      'id, email, full_name, phone, is_suspended, preferred_locale, push_requests, push_updates';
 
   final SupabaseClient _client;
 
@@ -109,6 +131,54 @@ class SupabaseProfileRemoteDataSource implements ProfileRemoteDataSource {
       throw const app_exceptions.ServerException(
         code: 'server_error',
         message: 'Could not save the profile',
+      );
+    }
+  }
+
+  @override
+  Future<Profile> updateMyName({required String fullName}) {
+    return _update({'full_name': fullName});
+  }
+
+  @override
+  Future<Profile> updateMyPhone({required String phone}) {
+    return _update({'phone': phone});
+  }
+
+  @override
+  Future<Profile> updatePushPreferences({
+    required bool pushRequests,
+    required bool pushUpdates,
+  }) {
+    return _update({
+      'push_requests': pushRequests,
+      'push_updates': pushUpdates,
+    });
+  }
+
+  @override
+  Future<Profile> updatePreferredLocale({required String locale}) {
+    return _update({'preferred_locale': locale});
+  }
+
+  Future<Profile> _update(Map<String, dynamic> values) async {
+    final userId = _requireUserId();
+    try {
+      final row = await _client
+          .from('profiles')
+          .update(values)
+          .eq('id', userId)
+          .select(_columns)
+          .single();
+      return ProfileModel.fromJson(row).toEntity();
+    } on PostgrestException catch (e) {
+      throw mapProfilePostgrestException(e);
+    } on app_exceptions.AppException {
+      rethrow;
+    } catch (_) {
+      throw const app_exceptions.ServerException(
+        code: 'server_error',
+        message: 'Could not update the profile',
       );
     }
   }

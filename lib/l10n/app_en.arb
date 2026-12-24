@@ -513,14 +513,20 @@
   "myRequestsAcceptedOfNeeded": "{accepted} accepted of {needed} needed",
   "@myRequestsAcceptedOfNeeded": {
     "placeholders": {
-      "accepted": { "type": "int" },
-      "needed": { "type": "int" }
+      "accepted": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "int"
+      }
     }
   },
   "myRequestsCreatedOn": "Created {date}",
   "@myRequestsCreatedOn": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
   "myRequestsEmptyTitle": "No blood requests yet",
@@ -541,19 +547,25 @@
   "requestDetailTimelineNotified": "{count, plural, =0{Waiting to notify nearby donors} =1{1 donor notified} other{{count} donors notified}}",
   "@requestDetailTimelineNotified": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "requestDetailTimelineAccepted": "{count, plural, =0{Waiting for a donor to accept} =1{First donor accepted (1)} other{First donor accepted ({count})}}",
   "@requestDetailTimelineAccepted": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "requestDetailTimelineDonated": "{count, plural, =0{Donation at hospital} =1{1 donation confirmed} other{{count} donations confirmed}}",
   "@requestDetailTimelineDonated": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "requestDetailTimelineCompleted": "Completed",
@@ -565,7 +577,9 @@
   "requestDetailDonorNumber": "Donor {number}",
   "@requestDetailDonorNumber": {
     "placeholders": {
-      "number": { "type": "int" }
+      "number": {
+        "type": "int"
+      }
     }
   },
   "requestDetailDonorStatusAccepted": "Accepted",
@@ -578,19 +592,25 @@
   "requestDetailAgoMinutes": "{minutes, plural, =1{Accepted 1 min ago} other{Accepted {minutes} mins ago}}",
   "@requestDetailAgoMinutes": {
     "placeholders": {
-      "minutes": { "type": "int" }
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "requestDetailAgoHours": "{hours, plural, =1{Accepted 1 hr ago} other{Accepted {hours} hrs ago}}",
   "@requestDetailAgoHours": {
     "placeholders": {
-      "hours": { "type": "int" }
+      "hours": {
+        "type": "int"
+      }
     }
   },
   "requestDetailAgoDays": "{days, plural, =1{Accepted 1 day ago} other{Accepted {days} days ago}}",
   "@requestDetailAgoDays": {
     "placeholders": {
-      "days": { "type": "int" }
+      "days": {
+        "type": "int"
+      }
     }
   },
   "requestDetailMarkCompleted": "Mark as completed",
@@ -613,7 +633,9 @@
   "incomingPendingBadge": "{count, plural, =1{1 pending request} other{{count} pending requests}}",
   "@incomingPendingBadge": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "incomingListEmptyTitle": "No requests yet",
@@ -627,31 +649,41 @@
   "incomingDistanceApprox": "About {distance} km away",
   "@incomingDistanceApprox": {
     "placeholders": {
-      "distance": { "type": "String" }
+      "distance": {
+        "type": "String"
+      }
     }
   },
   "incomingTimeLeftMinutes": "{minutes, plural, =0{Less than a minute left} =1{1 minute left} other{{minutes} minutes left}}",
   "@incomingTimeLeftMinutes": {
     "placeholders": {
-      "minutes": { "type": "int" }
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "incomingTimeLeftHours": "{hours, plural, =1{1 hour left} other{{hours} hours left}}",
   "@incomingTimeLeftHours": {
     "placeholders": {
-      "hours": { "type": "int" }
+      "hours": {
+        "type": "int"
+      }
     }
   },
   "incomingTimeLeftDays": "{days, plural, =1{1 day left} other{{days} days left}}",
   "@incomingTimeLeftDays": {
     "placeholders": {
-      "days": { "type": "int" }
+      "days": {
+        "type": "int"
+      }
     }
   },
   "incomingUnits": "{units, plural, =1{1 unit needed} other{{units} units needed}}",
   "@incomingUnits": {
     "placeholders": {
-      "units": { "type": "int" }
+      "units": {
+        "type": "int"
+      }
     }
   },
   "incomingStatusPending": "Pending",
@@ -777,5 +809,383 @@
   "historyRequestEmptyTitle": "No completed or closed requests yet",
   "historyRequestEmptyBody": "Requests you complete or close will appear here for reference.",
   "historyRequestCreateSimilar": "Create similar request",
-  "historyRequestsOffline": "You're offline. Reconnect to see completed and closed requests."
+  "historyRequestsOffline": "You're offline. Reconnect to see completed and closed requests.",
+  "errorNameInvalid": "Name must be between 2 and 60 characters.",
+  "errorDeleteAccountFailed": "We couldn't delete your account. Please try again.",
+  "errorLinkOpenFailed": "Couldn't open that link. Please try again.",
+  "profileEditAccount": "Edit account",
+  "profileSettingsSubtitle": "Account, language, appearance and privacy",
+  "profileAccountUnavailable": "Account details aren't available right now.",
+  "settingsTitle": "Settings",
+  "settingsSectionPreferences": "Preferences",
+  "settingsSectionPrivacy": "Privacy and data",
+  "settingsSectionAbout": "About",
+  "settingsEditAccountSubtitle": "Name, phone and email",
+  "settingsNotificationsHint": "These switches control push alerts on this device. Manage notification permission in device settings.",
+  "settingsDataUseSubtitle": "What we collect and who can see it",
+  "settingsVersionLabel": "Version",
+  "settingsVersionValue": "{version} ({build})",
+  "@settingsVersionValue": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDevFlavor": "Developer build · {flavor}",
+  "@settingsDevFlavor": {
+    "placeholders": {
+      "flavor": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLicensesLabel": "Open source licenses",
+  "settingsSupportLabel": "Contact support",
+  "settingsSupportSubtitle": "Questions, feedback, or privacy requests",
+  "settingsLogoutSubtitle": "Sign out of this device",
+  "settingsDangerZone": "Danger zone",
+  "settingsDeleteAccountSubtitle": "Permanently remove your account and data",
+  "settingsChooseLanguage": "Choose language",
+  "settingsChooseTheme": "Choose appearance",
+  "settingsLanguageSubtitle": "Used across the app",
+  "settingsNotificationPermissionLabel": "System notification permission",
+  "settingsPermissionGranted": "Allowed",
+  "settingsPermissionDenied": "Not allowed",
+  "settingsPermissionBlocked": "Blocked in device settings",
+  "settingsPermissionUnavailable": "Unavailable",
+  "settingsPermissionLoading": "Checking permission…",
+  "settingsPermissionAllow": "Allow notifications",
+  "settingsPermissionRequesting": "Requesting…",
+  "settingsOpenSettings": "Open settings",
+  "settingsNotificationPermissionNeededTitle": "Allow notifications",
+  "settingsNotificationPermissionNeededBody": "To receive push alerts, allow notifications for Blood Donor Finder in device settings.",
+  "settingsNotificationPermissionRetry": "Try again",
+  "settingsPushRequestsTitle": "Requests near me",
+  "settingsPushRequestsSubtitle": "Alerts about blood requests I can help with",
+  "settingsPushUpdatesTitle": "Updates about my requests and donations",
+  "settingsPushUpdatesSubtitle": "Responses, confirmations, and status changes",
+  "settingsBlockedBody": "Manage people you have blocked.",
+  "settingsDataUseTitle": "How your data is used",
+  "dataUseTitle": "How your data is used",
+  "dataUseIntro": "Blood Donor Finder shares only what is needed to match donors safely.",
+  "dataUseAccountTitle": "Account information",
+  "dataUseAccountBody": "Your email is used to sign in. Your name and phone number help requesters coordinate a donation with you.",
+  "dataUseDonorTitle": "Donor profile",
+  "dataUseDonorBody": "Your blood group, district, approximate area, and availability are shown to people looking for compatible donors. Your phone number and exact location are not shown until you accept a request.",
+  "dataUseRequestsTitle": "Requests and donations",
+  "dataUseRequestsBody": "We store requests, responses, and donation confirmations so you and the requester can track them.",
+  "dataUseNotificationsTitle": "Notifications",
+  "dataUseNotificationsBody": "Device tokens are used to send alerts. You can turn off push alerts in Settings or delete your account to remove your data.",
+  "dataUseStorageTitle": "On this device",
+  "dataUseStorageBody": "Recent hospital names, shown thank-you IDs, and request drafts are stored only on this device. Signing out or deleting your account clears them while keeping your language and theme.",
+  "dataUseContactTitle": "Questions or privacy requests",
+  "dataUseContactBody": "Contact support for privacy questions or help with your data.",
+  "dataUseContactAction": "Contact support",
+  "editAccountTitle": "Edit account",
+  "editAccountSubtitle": "Update the name and phone number linked to your account.",
+  "editAccountEmailReadOnly": "Email cannot be changed in this version",
+  "editAccountNameHelper": "2–60 characters",
+  "editAccountSaveName": "Save name",
+  "editAccountSavePhone": "Save phone",
+  "editAccountNameSaved": "Name updated",
+  "editAccountPhoneSaved": "Phone updated",
+  "logoutConfirmTitle": "Log out?",
+  "logoutConfirmBody": "You will need to verify your email again to sign in on this device.",
+  "deleteAccountTitle": "Delete account",
+  "deleteAccountIntroTitle": "This permanently deletes your account",
+  "deleteAccountIntroBody": "Deleting your account cannot be undone. Your donor information and account access will be removed.",
+  "deleteAccountBulletAccount": "Your account, profile, and donor details",
+  "deleteAccountBulletRequests": "Your blood requests and donation records",
+  "deleteAccountBulletDevices": "Your notification devices and sign-in access",
+  "deleteAccountBulletLocal": "Recent hospitals, thank-you IDs, and request drafts saved on this device",
+  "deleteAccountEmailInstruction": "Type your email address to confirm",
+  "deleteAccountEmailMismatch": "Enter the email address for this account to continue.",
+  "deleteAccountConfirmButton": "Delete my account",
+  "deleteAccountConfirmTitle": "Delete your account permanently?",
+  "deleteAccountConfirmBody": "This cannot be undone. Your account will be deleted immediately.",
+  "deleteAccountDeleting": "Deleting your account…",
+  "deleteAccountErrorTitle": "We couldn't delete your account",
+  "deleteAccountAccountUnavailable": "We couldn't load your account details. Please try again.",
+  "accountDeletedLoginNotice": "Your account was deleted",
+  "settingsBlockedTitle": "Blocked users",
+  "deleteAccountKeptLocal": "Your language and appearance preferences stay on this device.",
+  "safetyReportTitle": "Report or block",
+  "safetyReportSubtitle": "Tell us what happened. Your report is private.",
+  "safetyReportReasonHeading": "What happened?",
+  "safetyReportSafetyNote": "Blood donation is voluntary. Never pay or ask for money.",
+  "safetyReportUnsafeNote": "If you feel unsafe, leave the situation and contact the local authorities.",
+  "safetyReportDetailsTitle": "Add details (optional)",
+  "safetyReportDetailsHint": "Anything that helps us understand what happened.",
+  "safetyReportDetailsPrivacy": "Don't include personal or medical information.",
+  "safetyReportDetailsTooLong": "Keep details under 500 characters.",
+  "safetyReportReasonRequired": "Choose a reason to continue.",
+  "safetyAlsoBlockTitle": "Also block this user",
+  "safetyAlsoBlockSubtitle": "They won't be able to contact you or see your requests, and any open match between you will close.",
+  "safetyReportSubmit": "Submit report",
+  "safetyReportSubmitting": "Submitting…",
+  "safetyReportDiscardTitle": "Discard this report?",
+  "safetyReportDiscardBody": "Your reason and details won't be sent.",
+  "safetyReportDiscardConfirm": "Discard",
+  "safetyReportSuccessTitle": "Report submitted",
+  "safetyReportSuccessBody": "Thanks for helping keep the community safe. We'll review your report.",
+  "safetyReportSuccessBlockedBody": "Thanks for helping keep the community safe. This user has also been blocked.",
+  "safetyReportDone": "Done",
+  "safetyMenuTooltip": "Safety options",
+  "safetyReportAction": "Report",
+  "safetyBlockAction": "Block user",
+  "safetyBlockConfirmTitle": "Block this user?",
+  "safetyBlockConfirmBody": "They won't be able to contact you or see your requests. Any open match between you will close. This won't notify them.",
+  "safetyBlockConfirmAction": "Block",
+  "safetyBlocking": "Blocking…",
+  "safetyBlockedMessage": "User blocked.",
+  "reportReasonFakeRequestTitle": "Fake or prank request",
+  "reportReasonFakeRequestBody": "The request or donation details seem false or made up.",
+  "reportReasonAskingForMoneyTitle": "Asking for money",
+  "reportReasonAskingForMoneyBody": "They asked for payment, a bribe, or money for blood.",
+  "reportReasonHarassmentTitle": "Harassment or threats",
+  "reportReasonHarassmentBody": "They sent abusive messages, threats, or unwanted contact.",
+  "reportReasonWrongInformationTitle": "Wrong or misleading information",
+  "reportReasonWrongInformationBody": "They gave a false hospital, time, blood need, or identity.",
+  "reportReasonNoShowTitle": "Didn't show up",
+  "reportReasonNoShowBody": "They confirmed the donation but didn't come to the hospital.",
+  "reportReasonSpamTitle": "Spam or repeated messages",
+  "reportReasonSpamBody": "They sent unwanted promotions or repeated messages.",
+  "reportReasonOtherTitle": "Something else",
+  "reportReasonOtherBody": "Another safety or trust problem not listed here.",
+  "safetyErrorInvalidReason": "Choose a valid reason and try again.",
+  "safetyErrorDetailsTooLong": "Details must be 500 characters or fewer.",
+  "safetyErrorAlreadyReported": "You have already reported this match.",
+  "safetyErrorRateLimited": "You've reached the report limit. Please try again later.",
+  "safetyErrorNotAllowed": "You can't report or block this user right now.",
+  "blockedUsersLoading": "Loading blocked users…",
+  "blockedUsersEmptyTitle": "No blocked users",
+  "blockedUsersEmptyBody": "People you block will appear here.",
+  "blockedUsersOffline": "You're offline. Reconnect to load blocked users.",
+  "blockedUsersErrorTitle": "Couldn't load blocked users",
+  "blockedUsersErrorBody": "Something went wrong. Please try again.",
+  "blockedUsersUnknownName": "Unknown user",
+  "blockedUsersBlockedOn": "Blocked on {date}",
+  "@blockedUsersBlockedOn": {
+    "description": "Date a user was blocked",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "blockedUsersUnblockAction": "Unblock",
+  "blockedUsersUnblockConfirmTitle": "Unblock this user?",
+  "blockedUsersUnblockConfirmBody": "They will be able to see your requests and contact you again if you match. You can block them again later.",
+  "blockedUsersUnblockConfirmAction": "Unblock",
+  "blockedUsersUnblocking": "Unblocking…",
+  "blockedUsersUnblockedMessage": "User unblocked.",
+  "accountSuspendedTitle": "Account suspended",
+  "accountSuspendedBody": "Your Blood Donor Finder account has been suspended. You can't use the app or contact donors and requesters right now.",
+  "accountSuspendedSupportNote": "If you think this is a mistake, contact support. Never pay anyone for blood or donations.",
+  "accountSuspendedContactSupport": "Contact support",
+  "accountSuspendedDeleteAccount": "Delete account",
+  "adminAppTitle": "Blood Donor Finder — Admin",
+  "adminBrandSubtitle": "Nepal Community Trust & Safety",
+  "adminCheckingSession": "Checking admin access…",
+  "adminSignInTitle": "Admin sign in",
+  "adminSignInSubtitle": "Enter your admin email and we'll send you a 6-digit code.",
+  "adminOtpTitle": "Check your email",
+  "adminOtpSubtitle": "Enter the 6-digit code we sent to your admin email.",
+  "adminMfaSetupTitle": "Set up two-factor authentication",
+  "adminMfaSetupBody": "Scan this QR code with an authenticator app, then enter the 6-digit code it shows.",
+  "adminMfaQrLabel": "Authenticator QR code",
+  "adminMfaSecretLabel": "Can't scan? Enter this setup key manually:",
+  "adminMfaSettingUp": "Preparing your authenticator setup…",
+  "adminMfaSetupRetry": "Retry setup",
+  "adminMfaChallengeTitle": "Two-factor verification",
+  "adminMfaChallengeBody": "Enter the 6-digit code from your authenticator app.",
+  "adminMfaCodeLabel": "Authenticator code",
+  "adminMfaVerify": "Verify and continue",
+  "adminSignedOutInactivity": "You were signed out after 30 minutes of inactivity.",
+  "adminNotAuthorized": "This account doesn't have admin access.",
+  "adminSignOut": "Sign out",
+  "adminSignOutConfirmTitle": "Sign out of admin?",
+  "adminSignOutConfirmBody": "You'll need to verify your email and authenticator again.",
+  "adminNavDashboard": "Dashboard",
+  "adminNavDonors": "Donors",
+  "adminNavReports": "Reports",
+  "adminNavAudit": "Audit log",
+  "adminMenuTooltip": "Open navigation",
+  "adminRefresh": "Refresh",
+  "adminErrorTitle": "Couldn't load this page",
+  "adminOfflineTitle": "You're offline",
+  "adminOfflineBody": "Reconnect to the internet and try again.",
+  "adminErrorNotFound": "That record could not be found.",
+  "adminErrorMfaRequired": "Two-factor authentication is required. Please verify again.",
+  "adminErrorReasonRequired": "Enter a reason before changing this account.",
+  "adminDashboardTitle": "Dashboard",
+  "adminDashboardSubtitle": "Overview of users, donors, requests, and reports across Nepal.",
+  "adminStatTotalUsers": "Total users",
+  "adminStatTotalDonors": "Donor profiles",
+  "adminStatVerifiedDonors": "Verified donors",
+  "adminStatUnverifiedDonors": "Unverified donors",
+  "adminStatSuspendedUsers": "Suspended accounts",
+  "adminStatOpenRequests": "Open requests",
+  "adminStatOpenReports": "Open reports",
+  "adminStatTotalDonations": "Completed donations",
+  "adminQuickActionsTitle": "Quick actions",
+  "adminManageDonors": "Manage donors",
+  "adminReviewReports": "Review reports",
+  "adminDonorsTitle": "Donors",
+  "adminDonorsSubtitle": "Search and review donor accounts, verification, and suspension status.",
+  "adminDonorsSearchLabel": "Search donors",
+  "adminDonorsSearchHint": "Name, email, or phone",
+  "adminClearSearch": "Clear search",
+  "adminDonorsEmptyTitle": "No donors found",
+  "adminDonorsEmptyBody": "Try a different name, email, or phone number.",
+  "adminDonorsColumnDonor": "Donor",
+  "adminDonorsColumnContact": "Contact",
+  "adminDonorsColumnBloodGroup": "Blood group",
+  "adminDonorsColumnDistrict": "District",
+  "adminDonorsColumnStatus": "Status",
+  "adminDonorsActionView": "View",
+  "adminDonorsUnknown": "Unnamed donor",
+  "adminVerified": "Verified",
+  "adminUnverified": "Unverified",
+  "adminSuspended": "Suspended",
+  "adminActive": "Active",
+  "adminNotProvided": "Not provided",
+  "adminPreviousPage": "Previous",
+  "adminNextPage": "Next",
+  "adminPageRange": "Showing {start}–{end} of {total}",
+  "@adminPageRange": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPageRangeUnknown": "Showing {start}–{end}",
+  "@adminPageRangeUnknown": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPageNumber": "Page {page}",
+  "@adminPageNumber": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUserTitle": "User details",
+  "adminUserSubtitle": "Review account status, donor verification, and access.",
+  "adminUserIdLabel": "User ID",
+  "adminUserBackToDonors": "Back to donors",
+  "adminUserProfileSection": "Account",
+  "adminUserDonorSection": "Donor profile",
+  "adminUserFullName": "Full name",
+  "adminUserEmail": "Email",
+  "adminUserPhone": "Phone",
+  "adminUserRole": "Role",
+  "adminUserJoined": "Joined",
+  "adminUserAccountStatus": "Account status",
+  "adminUserRoleAdmin": "Admin",
+  "adminUserRoleUser": "User",
+  "adminUserBloodGroup": "Blood group",
+  "adminUserDateOfBirth": "Date of birth",
+  "adminUserDistrict": "District",
+  "adminUserAvailable": "Available to donate",
+  "adminUserLastDonation": "Last donation",
+  "adminUserConsentAt": "Consent recorded",
+  "adminUserDonorUpdated": "Profile updated",
+  "adminUserNoDonorProfile": "This account does not have a donor profile yet.",
+  "adminUserVerifyTitle": "Donor verification",
+  "adminUserVerifyBody": "Verified donors can receive matching requests.",
+  "adminUserVerifyAction": "Verify donor",
+  "adminUserUnverifyAction": "Remove verification",
+  "adminUserVerifySuccess": "Donor verified.",
+  "adminUserUnverifySuccess": "Donor verification removed.",
+  "adminUserSuspendSection": "Account access",
+  "adminUserSuspendBody": "Suspending an account blocks the user from signing in and using the app.",
+  "adminUserSuspendAction": "Suspend account",
+  "adminUserUnsuspendAction": "Restore account",
+  "adminUserSuspendDialogTitle": "Suspend this account?",
+  "adminUserSuspendDialogBody": "The user will immediately lose access to the app. This is recorded in the audit log.",
+  "adminUserUnsuspendDialogTitle": "Restore this account?",
+  "adminUserUnsuspendDialogBody": "The user will be able to sign in and use the app again.",
+  "adminUserReasonLabel": "Reason",
+  "adminUserReasonHint": "Why is this account being suspended?",
+  "adminUserRestoreReasonHint": "Why is access being restored?",
+  "adminUserSuspendConfirm": "Suspend",
+  "adminUserUnsuspendConfirm": "Restore",
+  "adminUserSuspendSuccess": "Account suspended.",
+  "adminUserUnsuspendSuccess": "Account restored.",
+  "adminYes": "Yes",
+  "adminNo": "No",
+  "adminReportsTitle": "Safety reports",
+  "adminReportsSubtitle": "Review reports from the community and record outcomes.",
+  "adminReportsFilterAll": "All",
+  "adminReportsFilterOpen": "Open",
+  "adminReportsFilterReviewed": "Reviewed",
+  "adminReportsFilterDismissed": "Dismissed",
+  "adminDonorsFilterAll": "All",
+  "adminDonorsFilterVerified": "Verified",
+  "adminDonorsFilterUnverified": "Unverified",
+  "adminReportsEmptyTitle": "No reports here",
+  "adminReportsEmptyBody": "There are no reports matching this filter.",
+  "adminReportsColumnReport": "Report",
+  "adminReportsColumnReporter": "Reporter",
+  "adminReportsColumnTarget": "Reported user",
+  "adminReportsColumnStatus": "Status",
+  "adminReportsColumnCreated": "Created",
+  "adminReportDetailTitle": "Report details",
+  "adminReportBackToReports": "Back to reports",
+  "adminReportReason": "Reason",
+  "adminReportDetails": "Reported details",
+  "adminReportDetailsNone": "No additional details were provided.",
+  "adminReportReporter": "Reporter",
+  "adminReportTarget": "Reported user",
+  "adminReportRequest": "Related request",
+  "adminReportRequestNone": "No request linked.",
+  "adminReportSubmitted": "Submitted",
+  "adminReportStatusSection": "Review outcome",
+  "adminReportStatusLabel": "Status",
+  "adminReportNoteLabel": "Internal note",
+  "adminReportNoteHint": "Add context for other admins (optional)",
+  "adminReportSaveAction": "Save outcome",
+  "adminReportSaveSuccess": "Report outcome saved.",
+  "adminReportNoName": "Unknown user",
+  "adminReportDetailSubtitle": "Review the report and record an outcome.",
+  "adminReportDetailBack": "Back to reports",
+  "adminReportDetailReason": "Report reason and details",
+  "adminReportDetailRequest": "Related request",
+  "adminReportDetailPeople": "People",
+  "adminReportDetailDecision": "Review outcome",
+  "adminReportDetailNote": "Internal admin note",
+  "adminReportActionReviewed": "Mark reviewed",
+  "adminReportActionDismiss": "Dismiss",
+  "adminReportActionReopen": "Reopen",
+  "adminAuditTitle": "Audit log",
+  "adminAuditSubtitle": "A record of sensitive admin actions.",
+  "adminAuditEmptyTitle": "No audit entries yet",
+  "adminAuditEmptyBody": "Admin actions will appear here.",
+  "adminAuditColumnAction": "Action",
+  "adminAuditColumnAdmin": "Admin",
+  "adminAuditColumnTarget": "Target",
+  "adminAuditColumnDetails": "Details",
+  "adminAuditColumnTime": "Time",
+  "adminAuditUnknown": "Unknown",
+  "adminAuditSystem": "System"
 }

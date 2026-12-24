@@ -1,4 +1,5 @@
--- Blood Donor Finder: database setup (Supabase)
+
+0+9-54321`-- Blood Donor Finder: database setup (Supabase)
 -- Run in: Supabase Dashboard -> SQL Editor -> New query -> Run
 
 create extension if not exists postgis with schema extensions;

@@ -4,7 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Persists and emits the user's preferred [ThemeMode] (`system`, `light`, `dark`).
-@injectable
+@lazySingleton
 class ThemeCubit extends Cubit<ThemeMode> {
   ThemeCubit(this._prefs) : super(_loadSavedTheme(_prefs));
 

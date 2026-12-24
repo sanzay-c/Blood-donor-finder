@@ -7,7 +7,10 @@ class ProfileModel {
     this.email,
     this.fullName,
     this.phone,
+    this.isSuspended = false,
     this.preferredLocale = 'en',
+    this.pushRequests = true,
+    this.pushUpdates = true,
   });
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) {
@@ -16,7 +19,10 @@ class ProfileModel {
       email: json['email'] as String?,
       fullName: json['full_name'] as String?,
       phone: json['phone'] as String?,
+      isSuspended: (json['is_suspended'] as bool?) ?? false,
       preferredLocale: (json['preferred_locale'] as String?) ?? 'en',
+      pushRequests: (json['push_requests'] as bool?) ?? true,
+      pushUpdates: (json['push_updates'] as bool?) ?? true,
     );
   }
 
@@ -24,7 +30,10 @@ class ProfileModel {
   final String? email;
   final String? fullName;
   final String? phone;
+  final bool isSuspended;
   final String preferredLocale;
+  final bool pushRequests;
+  final bool pushUpdates;
 
   Profile toEntity() {
     return Profile(
@@ -32,7 +41,10 @@ class ProfileModel {
       email: email,
       fullName: fullName,
       phone: phone,
+      isSuspended: isSuspended,
       preferredLocale: preferredLocale,
+      pushRequests: pushRequests,
+      pushUpdates: pushUpdates,
     );
   }
 }

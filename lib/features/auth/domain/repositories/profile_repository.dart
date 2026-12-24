@@ -6,9 +6,21 @@ import 'package:fpdart/fpdart.dart';
 abstract interface class ProfileRepository {
   Future<Either<Failure, Profile>> getMyProfile();
 
-  /// Saves [fullName] and the stored `+9779XXXXXXXXX` [phone] for the user.
   Future<Either<Failure, Profile>> saveMyProfile({
     required String fullName,
     required String phone,
+  });
+
+  Future<Either<Failure, Profile>> updateMyName({required String fullName});
+
+  Future<Either<Failure, Profile>> updateMyPhone({required String phone});
+
+  Future<Either<Failure, Profile>> updatePushPreferences({
+    required bool pushRequests,
+    required bool pushUpdates,
+  });
+
+  Future<Either<Failure, Profile>> updatePreferredLocale({
+    required String locale,
   });
 }

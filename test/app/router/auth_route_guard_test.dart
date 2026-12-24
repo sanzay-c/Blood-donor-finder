@@ -125,6 +125,19 @@ void main() {
       );
     });
 
+    test('protects safety and blocked-users routes', () {
+      for (final path in [
+        AppRoutes.safetyReportLocation('match-1', role: 'donor'),
+        AppRoutes.safetyReportLocation('match-1', role: 'requester'),
+        AppRoutes.settingsBlockedPath,
+      ]) {
+        expect(
+          AuthRouteGuard.redirect(path: path, session: session),
+          AppRoutes.loginPath,
+        );
+      }
+    });
+
     test('allows public auth flow routes', () {
       for (final path in [
         AppRoutes.languagePath,
@@ -167,6 +180,9 @@ void main() {
         AppRoutes.donorRegisterPath,
         AppRoutes.donorProfilePath,
         AppRoutes.donorEditPath,
+        AppRoutes.safetyReportLocation('match-1', role: 'donor'),
+        AppRoutes.settingsPath,
+        AppRoutes.settingsBlockedPath,
       ]) {
         expect(
           AuthRouteGuard.redirect(path: path, session: session),
@@ -207,6 +223,15 @@ void main() {
         AppRoutes.donorRegisterPath,
         AppRoutes.donorProfilePath,
         AppRoutes.donorEditPath,
+      ]) {
+        expect(AuthRouteGuard.redirect(path: path, session: session), isNull);
+      }
+    });
+
+    test('allows safety and blocked-users routes after profile completion', () {
+      for (final path in [
+        AppRoutes.safetyReportLocation('match-1', role: 'donor'),
+        AppRoutes.settingsBlockedPath,
       ]) {
         expect(AuthRouteGuard.redirect(path: path, session: session), isNull);
       }
@@ -257,6 +282,44 @@ void main() {
           isNull,
         );
       }
+    });
+  });
+
+  group('suspended account', () {
+    const suspendedProfile = Profile(
+      id: 'user-1',
+      email: 'donor@example.com',
+      fullName: 'Asha Rai',
+      phone: '+9779812345678',
+      isSuspended: true,
+    );
+    const suspendedSession = SessionAuthenticated(
+      user: AppUser(id: 'user-1', email: 'donor@example.com'),
+      profile: suspendedProfile,
+    );
+
+    test('allows only suspended and delete-account routes', () {
+      expect(
+        AuthRouteGuard.redirect(
+          path: AppRoutes.accountSuspendedPath,
+          session: suspendedSession,
+        ),
+        isNull,
+      );
+      expect(
+        AuthRouteGuard.redirect(
+          path: AppRoutes.settingsDeleteAccountPath,
+          session: suspendedSession,
+        ),
+        isNull,
+      );
+      expect(
+        AuthRouteGuard.redirect(
+          path: AppRoutes.homePath,
+          session: suspendedSession,
+        ),
+        AppRoutes.accountSuspendedPath,
+      );
     });
   });
 

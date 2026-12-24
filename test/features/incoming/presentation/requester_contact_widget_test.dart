@@ -6,6 +6,7 @@ import 'package:blood_donor_finder/features/incoming/presentation/bloc/contact_c
 import 'package:blood_donor_finder/features/incoming/presentation/widgets/contact_widgets.dart';
 import 'package:blood_donor_finder/features/request/domain/entities/match_summary.dart';
 import 'package:blood_donor_finder/features/request/presentation/widgets/request_donors_section.dart';
+import 'package:blood_donor_finder/features/safety/presentation/widgets/safety_menu.dart';
 import 'package:blood_donor_finder/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -48,6 +49,7 @@ void main() {
       find.text('Please confirm with the donor and the hospital.'),
       findsOneWidget,
     );
+    expect(find.byType(SafetyMenu), findsOneWidget);
     await cubit.close();
   });
 

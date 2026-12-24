@@ -3461,6 +3461,1944 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'re offline. Reconnect to see completed and closed requests.'**
   String get historyRequestsOffline;
+
+  /// No description provided for @errorNameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be between 2 and 60 characters.'**
+  String get errorNameInvalid;
+
+  /// No description provided for @errorDeleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t delete your account. Please try again.'**
+  String get errorDeleteAccountFailed;
+
+  /// No description provided for @errorLinkOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open that link. Please try again.'**
+  String get errorLinkOpenFailed;
+
+  /// No description provided for @profileEditAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit account'**
+  String get profileEditAccount;
+
+  /// No description provided for @profileSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account, language, appearance and privacy'**
+  String get profileSettingsSubtitle;
+
+  /// No description provided for @profileAccountUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Account details aren\'t available right now.'**
+  String get profileAccountUnavailable;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsSectionPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsSectionPreferences;
+
+  /// No description provided for @settingsSectionPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and data'**
+  String get settingsSectionPrivacy;
+
+  /// No description provided for @settingsSectionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsSectionAbout;
+
+  /// No description provided for @settingsEditAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, phone and email'**
+  String get settingsEditAccountSubtitle;
+
+  /// No description provided for @settingsNotificationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These switches control push alerts on this device. Manage notification permission in device settings.'**
+  String get settingsNotificationsHint;
+
+  /// No description provided for @settingsDataUseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What we collect and who can see it'**
+  String get settingsDataUseSubtitle;
+
+  /// No description provided for @settingsVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get settingsVersionLabel;
+
+  /// No description provided for @settingsVersionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{version} ({build})'**
+  String settingsVersionValue(String version, String build);
+
+  /// No description provided for @settingsDevFlavor.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer build · {flavor}'**
+  String settingsDevFlavor(String flavor);
+
+  /// No description provided for @settingsLicensesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source licenses'**
+  String get settingsLicensesLabel;
+
+  /// No description provided for @settingsSupportLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get settingsSupportLabel;
+
+  /// No description provided for @settingsSupportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions, feedback, or privacy requests'**
+  String get settingsSupportSubtitle;
+
+  /// No description provided for @settingsLogoutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of this device'**
+  String get settingsLogoutSubtitle;
+
+  /// No description provided for @settingsDangerZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger zone'**
+  String get settingsDangerZone;
+
+  /// No description provided for @settingsDeleteAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently remove your account and data'**
+  String get settingsDeleteAccountSubtitle;
+
+  /// No description provided for @settingsChooseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose language'**
+  String get settingsChooseLanguage;
+
+  /// No description provided for @settingsChooseTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose appearance'**
+  String get settingsChooseTheme;
+
+  /// No description provided for @settingsLanguageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used across the app'**
+  String get settingsLanguageSubtitle;
+
+  /// No description provided for @settingsNotificationPermissionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'System notification permission'**
+  String get settingsNotificationPermissionLabel;
+
+  /// No description provided for @settingsPermissionGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get settingsPermissionGranted;
+
+  /// No description provided for @settingsPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allowed'**
+  String get settingsPermissionDenied;
+
+  /// No description provided for @settingsPermissionBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked in device settings'**
+  String get settingsPermissionBlocked;
+
+  /// No description provided for @settingsPermissionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get settingsPermissionUnavailable;
+
+  /// No description provided for @settingsPermissionLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking permission…'**
+  String get settingsPermissionLoading;
+
+  /// No description provided for @settingsPermissionAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get settingsPermissionAllow;
+
+  /// No description provided for @settingsPermissionRequesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Requesting…'**
+  String get settingsPermissionRequesting;
+
+  /// No description provided for @settingsOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get settingsOpenSettings;
+
+  /// No description provided for @settingsNotificationPermissionNeededTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get settingsNotificationPermissionNeededTitle;
+
+  /// No description provided for @settingsNotificationPermissionNeededBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To receive push alerts, allow notifications for Blood Donor Finder in device settings.'**
+  String get settingsNotificationPermissionNeededBody;
+
+  /// No description provided for @settingsNotificationPermissionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get settingsNotificationPermissionRetry;
+
+  /// No description provided for @settingsPushRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests near me'**
+  String get settingsPushRequestsTitle;
+
+  /// No description provided for @settingsPushRequestsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts about blood requests I can help with'**
+  String get settingsPushRequestsSubtitle;
+
+  /// No description provided for @settingsPushUpdatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates about my requests and donations'**
+  String get settingsPushUpdatesTitle;
+
+  /// No description provided for @settingsPushUpdatesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Responses, confirmations, and status changes'**
+  String get settingsPushUpdatesSubtitle;
+
+  /// No description provided for @settingsBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage people you have blocked.'**
+  String get settingsBlockedBody;
+
+  /// No description provided for @settingsDataUseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How your data is used'**
+  String get settingsDataUseTitle;
+
+  /// No description provided for @dataUseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How your data is used'**
+  String get dataUseTitle;
+
+  /// No description provided for @dataUseIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Donor Finder shares only what is needed to match donors safely.'**
+  String get dataUseIntro;
+
+  /// No description provided for @dataUseAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account information'**
+  String get dataUseAccountTitle;
+
+  /// No description provided for @dataUseAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email is used to sign in. Your name and phone number help requesters coordinate a donation with you.'**
+  String get dataUseAccountBody;
+
+  /// No description provided for @dataUseDonorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor profile'**
+  String get dataUseDonorTitle;
+
+  /// No description provided for @dataUseDonorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your blood group, district, approximate area, and availability are shown to people looking for compatible donors. Your phone number and exact location are not shown until you accept a request.'**
+  String get dataUseDonorBody;
+
+  /// No description provided for @dataUseRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests and donations'**
+  String get dataUseRequestsTitle;
+
+  /// No description provided for @dataUseRequestsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We store requests, responses, and donation confirmations so you and the requester can track them.'**
+  String get dataUseRequestsBody;
+
+  /// No description provided for @dataUseNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get dataUseNotificationsTitle;
+
+  /// No description provided for @dataUseNotificationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Device tokens are used to send alerts. You can turn off push alerts in Settings or delete your account to remove your data.'**
+  String get dataUseNotificationsBody;
+
+  /// No description provided for @dataUseStorageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get dataUseStorageTitle;
+
+  /// No description provided for @dataUseStorageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent hospital names, shown thank-you IDs, and request drafts are stored only on this device. Signing out or deleting your account clears them while keeping your language and theme.'**
+  String get dataUseStorageBody;
+
+  /// No description provided for @dataUseContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions or privacy requests'**
+  String get dataUseContactTitle;
+
+  /// No description provided for @dataUseContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support for privacy questions or help with your data.'**
+  String get dataUseContactBody;
+
+  /// No description provided for @dataUseContactAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get dataUseContactAction;
+
+  /// No description provided for @editAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit account'**
+  String get editAccountTitle;
+
+  /// No description provided for @editAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the name and phone number linked to your account.'**
+  String get editAccountSubtitle;
+
+  /// No description provided for @editAccountEmailReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Email cannot be changed in this version'**
+  String get editAccountEmailReadOnly;
+
+  /// No description provided for @editAccountNameHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'2–60 characters'**
+  String get editAccountNameHelper;
+
+  /// No description provided for @editAccountSaveName.
+  ///
+  /// In en, this message translates to:
+  /// **'Save name'**
+  String get editAccountSaveName;
+
+  /// No description provided for @editAccountSavePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Save phone'**
+  String get editAccountSavePhone;
+
+  /// No description provided for @editAccountNameSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Name updated'**
+  String get editAccountNameSaved;
+
+  /// No description provided for @editAccountPhoneSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone updated'**
+  String get editAccountPhoneSaved;
+
+  /// No description provided for @logoutConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get logoutConfirmTitle;
+
+  /// No description provided for @logoutConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to verify your email again to sign in on this device.'**
+  String get logoutConfirmBody;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account'**
+  String get deleteAccountIntroTitle;
+
+  /// No description provided for @deleteAccountIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account cannot be undone. Your donor information and account access will be removed.'**
+  String get deleteAccountIntroBody;
+
+  /// No description provided for @deleteAccountBulletAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account, profile, and donor details'**
+  String get deleteAccountBulletAccount;
+
+  /// No description provided for @deleteAccountBulletRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Your blood requests and donation records'**
+  String get deleteAccountBulletRequests;
+
+  /// No description provided for @deleteAccountBulletDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Your notification devices and sign-in access'**
+  String get deleteAccountBulletDevices;
+
+  /// No description provided for @deleteAccountBulletLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent hospitals, thank-you IDs, and request drafts saved on this device'**
+  String get deleteAccountBulletLocal;
+
+  /// No description provided for @deleteAccountEmailInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your email address to confirm'**
+  String get deleteAccountEmailInstruction;
+
+  /// No description provided for @deleteAccountEmailMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email address for this account to continue.'**
+  String get deleteAccountEmailMismatch;
+
+  /// No description provided for @deleteAccountConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccountConfirmButton;
+
+  /// No description provided for @deleteAccountConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account permanently?'**
+  String get deleteAccountConfirmTitle;
+
+  /// No description provided for @deleteAccountConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone. Your account will be deleted immediately.'**
+  String get deleteAccountConfirmBody;
+
+  /// No description provided for @deleteAccountDeleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account…'**
+  String get deleteAccountDeleting;
+
+  /// No description provided for @deleteAccountErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t delete your account'**
+  String get deleteAccountErrorTitle;
+
+  /// No description provided for @deleteAccountAccountUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your account details. Please try again.'**
+  String get deleteAccountAccountUnavailable;
+
+  /// No description provided for @accountDeletedLoginNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted'**
+  String get accountDeletedLoginNotice;
+
+  /// No description provided for @settingsBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked users'**
+  String get settingsBlockedTitle;
+
+  /// No description provided for @deleteAccountKeptLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your language and appearance preferences stay on this device.'**
+  String get deleteAccountKeptLocal;
+
+  /// No description provided for @safetyReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report or block'**
+  String get safetyReportTitle;
+
+  /// No description provided for @safetyReportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what happened. Your report is private.'**
+  String get safetyReportSubtitle;
+
+  /// No description provided for @safetyReportReasonHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?'**
+  String get safetyReportReasonHeading;
+
+  /// No description provided for @safetyReportSafetyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood donation is voluntary. Never pay or ask for money.'**
+  String get safetyReportSafetyNote;
+
+  /// No description provided for @safetyReportUnsafeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If you feel unsafe, leave the situation and contact the local authorities.'**
+  String get safetyReportUnsafeNote;
+
+  /// No description provided for @safetyReportDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add details (optional)'**
+  String get safetyReportDetailsTitle;
+
+  /// No description provided for @safetyReportDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything that helps us understand what happened.'**
+  String get safetyReportDetailsHint;
+
+  /// No description provided for @safetyReportDetailsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t include personal or medical information.'**
+  String get safetyReportDetailsPrivacy;
+
+  /// No description provided for @safetyReportDetailsTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep details under 500 characters.'**
+  String get safetyReportDetailsTooLong;
+
+  /// No description provided for @safetyReportReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason to continue.'**
+  String get safetyReportReasonRequired;
+
+  /// No description provided for @safetyAlsoBlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also block this user'**
+  String get safetyAlsoBlockTitle;
+
+  /// No description provided for @safetyAlsoBlockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'They won\'t be able to contact you or see your requests, and any open match between you will close.'**
+  String get safetyAlsoBlockSubtitle;
+
+  /// No description provided for @safetyReportSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit report'**
+  String get safetyReportSubmit;
+
+  /// No description provided for @safetyReportSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting…'**
+  String get safetyReportSubmitting;
+
+  /// No description provided for @safetyReportDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this report?'**
+  String get safetyReportDiscardTitle;
+
+  /// No description provided for @safetyReportDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason and details won\'t be sent.'**
+  String get safetyReportDiscardBody;
+
+  /// No description provided for @safetyReportDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get safetyReportDiscardConfirm;
+
+  /// No description provided for @safetyReportSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report submitted'**
+  String get safetyReportSuccessTitle;
+
+  /// No description provided for @safetyReportSuccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for helping keep the community safe. We\'ll review your report.'**
+  String get safetyReportSuccessBody;
+
+  /// No description provided for @safetyReportSuccessBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for helping keep the community safe. This user has also been blocked.'**
+  String get safetyReportSuccessBlockedBody;
+
+  /// No description provided for @safetyReportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get safetyReportDone;
+
+  /// No description provided for @safetyMenuTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety options'**
+  String get safetyMenuTooltip;
+
+  /// No description provided for @safetyReportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get safetyReportAction;
+
+  /// No description provided for @safetyBlockAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Block user'**
+  String get safetyBlockAction;
+
+  /// No description provided for @safetyBlockConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this user?'**
+  String get safetyBlockConfirmTitle;
+
+  /// No description provided for @safetyBlockConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They won\'t be able to contact you or see your requests. Any open match between you will close. This won\'t notify them.'**
+  String get safetyBlockConfirmBody;
+
+  /// No description provided for @safetyBlockConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get safetyBlockConfirmAction;
+
+  /// No description provided for @safetyBlocking.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocking…'**
+  String get safetyBlocking;
+
+  /// No description provided for @safetyBlockedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'User blocked.'**
+  String get safetyBlockedMessage;
+
+  /// No description provided for @reportReasonFakeRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake or prank request'**
+  String get reportReasonFakeRequestTitle;
+
+  /// No description provided for @reportReasonFakeRequestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The request or donation details seem false or made up.'**
+  String get reportReasonFakeRequestBody;
+
+  /// No description provided for @reportReasonAskingForMoneyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking for money'**
+  String get reportReasonAskingForMoneyTitle;
+
+  /// No description provided for @reportReasonAskingForMoneyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They asked for payment, a bribe, or money for blood.'**
+  String get reportReasonAskingForMoneyBody;
+
+  /// No description provided for @reportReasonHarassmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment or threats'**
+  String get reportReasonHarassmentTitle;
+
+  /// No description provided for @reportReasonHarassmentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They sent abusive messages, threats, or unwanted contact.'**
+  String get reportReasonHarassmentBody;
+
+  /// No description provided for @reportReasonWrongInformationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong or misleading information'**
+  String get reportReasonWrongInformationTitle;
+
+  /// No description provided for @reportReasonWrongInformationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They gave a false hospital, time, blood need, or identity.'**
+  String get reportReasonWrongInformationBody;
+
+  /// No description provided for @reportReasonNoShowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t show up'**
+  String get reportReasonNoShowTitle;
+
+  /// No description provided for @reportReasonNoShowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They confirmed the donation but didn\'t come to the hospital.'**
+  String get reportReasonNoShowBody;
+
+  /// No description provided for @reportReasonSpamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or repeated messages'**
+  String get reportReasonSpamTitle;
+
+  /// No description provided for @reportReasonSpamBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They sent unwanted promotions or repeated messages.'**
+  String get reportReasonSpamBody;
+
+  /// No description provided for @reportReasonOtherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportReasonOtherTitle;
+
+  /// No description provided for @reportReasonOtherBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Another safety or trust problem not listed here.'**
+  String get reportReasonOtherBody;
+
+  /// No description provided for @safetyErrorInvalidReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a valid reason and try again.'**
+  String get safetyErrorInvalidReason;
+
+  /// No description provided for @safetyErrorDetailsTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Details must be 500 characters or fewer.'**
+  String get safetyErrorDetailsTooLong;
+
+  /// No description provided for @safetyErrorAlreadyReported.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already reported this match.'**
+  String get safetyErrorAlreadyReported;
+
+  /// No description provided for @safetyErrorRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the report limit. Please try again later.'**
+  String get safetyErrorRateLimited;
+
+  /// No description provided for @safetyErrorNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t report or block this user right now.'**
+  String get safetyErrorNotAllowed;
+
+  /// No description provided for @blockedUsersLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading blocked users…'**
+  String get blockedUsersLoading;
+
+  /// No description provided for @blockedUsersEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No blocked users'**
+  String get blockedUsersEmptyTitle;
+
+  /// No description provided for @blockedUsersEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'People you block will appear here.'**
+  String get blockedUsersEmptyBody;
+
+  /// No description provided for @blockedUsersOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Reconnect to load blocked users.'**
+  String get blockedUsersOffline;
+
+  /// No description provided for @blockedUsersErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load blocked users'**
+  String get blockedUsersErrorTitle;
+
+  /// No description provided for @blockedUsersErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get blockedUsersErrorBody;
+
+  /// No description provided for @blockedUsersUnknownName.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown user'**
+  String get blockedUsersUnknownName;
+
+  /// Date a user was blocked
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked on {date}'**
+  String blockedUsersBlockedOn(String date);
+
+  /// No description provided for @blockedUsersUnblockAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get blockedUsersUnblockAction;
+
+  /// No description provided for @blockedUsersUnblockConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock this user?'**
+  String get blockedUsersUnblockConfirmTitle;
+
+  /// No description provided for @blockedUsersUnblockConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They will be able to see your requests and contact you again if you match. You can block them again later.'**
+  String get blockedUsersUnblockConfirmBody;
+
+  /// No description provided for @blockedUsersUnblockConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get blockedUsersUnblockConfirmAction;
+
+  /// No description provided for @blockedUsersUnblocking.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblocking…'**
+  String get blockedUsersUnblocking;
+
+  /// No description provided for @blockedUsersUnblockedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'User unblocked.'**
+  String get blockedUsersUnblockedMessage;
+
+  /// No description provided for @accountSuspendedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account suspended'**
+  String get accountSuspendedTitle;
+
+  /// No description provided for @accountSuspendedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Blood Donor Finder account has been suspended. You can\'t use the app or contact donors and requesters right now.'**
+  String get accountSuspendedBody;
+
+  /// No description provided for @accountSuspendedSupportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If you think this is a mistake, contact support. Never pay anyone for blood or donations.'**
+  String get accountSuspendedSupportNote;
+
+  /// No description provided for @accountSuspendedContactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get accountSuspendedContactSupport;
+
+  /// No description provided for @accountSuspendedDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get accountSuspendedDeleteAccount;
+
+  /// No description provided for @adminAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Donor Finder — Admin'**
+  String get adminAppTitle;
+
+  /// No description provided for @adminBrandSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nepal Community Trust & Safety'**
+  String get adminBrandSubtitle;
+
+  /// No description provided for @adminCheckingSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking admin access…'**
+  String get adminCheckingSession;
+
+  /// No description provided for @adminSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin sign in'**
+  String get adminSignInTitle;
+
+  /// No description provided for @adminSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your admin email and we\'ll send you a 6-digit code.'**
+  String get adminSignInSubtitle;
+
+  /// No description provided for @adminOtpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get adminOtpTitle;
+
+  /// No description provided for @adminOtpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code we sent to your admin email.'**
+  String get adminOtpSubtitle;
+
+  /// No description provided for @adminMfaSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up two-factor authentication'**
+  String get adminMfaSetupTitle;
+
+  /// No description provided for @adminMfaSetupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this QR code with an authenticator app, then enter the 6-digit code it shows.'**
+  String get adminMfaSetupBody;
+
+  /// No description provided for @adminMfaQrLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator QR code'**
+  String get adminMfaQrLabel;
+
+  /// No description provided for @adminMfaSecretLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t scan? Enter this setup key manually:'**
+  String get adminMfaSecretLabel;
+
+  /// No description provided for @adminMfaSettingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your authenticator setup…'**
+  String get adminMfaSettingUp;
+
+  /// No description provided for @adminMfaSetupRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry setup'**
+  String get adminMfaSetupRetry;
+
+  /// No description provided for @adminMfaChallengeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor verification'**
+  String get adminMfaChallengeTitle;
+
+  /// No description provided for @adminMfaChallengeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code from your authenticator app.'**
+  String get adminMfaChallengeBody;
+
+  /// No description provided for @adminMfaCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator code'**
+  String get adminMfaCodeLabel;
+
+  /// No description provided for @adminMfaVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify and continue'**
+  String get adminMfaVerify;
+
+  /// No description provided for @adminSignedOutInactivity.
+  ///
+  /// In en, this message translates to:
+  /// **'You were signed out after 30 minutes of inactivity.'**
+  String get adminSignedOutInactivity;
+
+  /// No description provided for @adminNotAuthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'This account doesn\'t have admin access.'**
+  String get adminNotAuthorized;
+
+  /// No description provided for @adminSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get adminSignOut;
+
+  /// No description provided for @adminSignOutConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of admin?'**
+  String get adminSignOutConfirmTitle;
+
+  /// No description provided for @adminSignOutConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll need to verify your email and authenticator again.'**
+  String get adminSignOutConfirmBody;
+
+  /// No description provided for @adminNavDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get adminNavDashboard;
+
+  /// No description provided for @adminNavDonors.
+  ///
+  /// In en, this message translates to:
+  /// **'Donors'**
+  String get adminNavDonors;
+
+  /// No description provided for @adminNavReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get adminNavReports;
+
+  /// No description provided for @adminNavAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get adminNavAudit;
+
+  /// No description provided for @adminMenuTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open navigation'**
+  String get adminMenuTooltip;
+
+  /// No description provided for @adminRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get adminRefresh;
+
+  /// No description provided for @adminErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this page'**
+  String get adminErrorTitle;
+
+  /// No description provided for @adminOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get adminOfflineTitle;
+
+  /// No description provided for @adminOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect to the internet and try again.'**
+  String get adminOfflineBody;
+
+  /// No description provided for @adminErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That record could not be found.'**
+  String get adminErrorNotFound;
+
+  /// No description provided for @adminErrorMfaRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor authentication is required. Please verify again.'**
+  String get adminErrorMfaRequired;
+
+  /// No description provided for @adminErrorReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a reason before changing this account.'**
+  String get adminErrorReasonRequired;
+
+  /// No description provided for @adminDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get adminDashboardTitle;
+
+  /// No description provided for @adminDashboardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview of users, donors, requests, and reports across Nepal.'**
+  String get adminDashboardSubtitle;
+
+  /// No description provided for @adminStatTotalUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Total users'**
+  String get adminStatTotalUsers;
+
+  /// No description provided for @adminStatTotalDonors.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor profiles'**
+  String get adminStatTotalDonors;
+
+  /// No description provided for @adminStatVerifiedDonors.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified donors'**
+  String get adminStatVerifiedDonors;
+
+  /// No description provided for @adminStatUnverifiedDonors.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified donors'**
+  String get adminStatUnverifiedDonors;
+
+  /// No description provided for @adminStatSuspendedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended accounts'**
+  String get adminStatSuspendedUsers;
+
+  /// No description provided for @adminStatOpenRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Open requests'**
+  String get adminStatOpenRequests;
+
+  /// No description provided for @adminStatOpenReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Open reports'**
+  String get adminStatOpenReports;
+
+  /// No description provided for @adminStatTotalDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed donations'**
+  String get adminStatTotalDonations;
+
+  /// No description provided for @adminQuickActionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get adminQuickActionsTitle;
+
+  /// No description provided for @adminManageDonors.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage donors'**
+  String get adminManageDonors;
+
+  /// No description provided for @adminReviewReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Review reports'**
+  String get adminReviewReports;
+
+  /// No description provided for @adminDonorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donors'**
+  String get adminDonorsTitle;
+
+  /// No description provided for @adminDonorsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and review donor accounts, verification, and suspension status.'**
+  String get adminDonorsSubtitle;
+
+  /// No description provided for @adminDonorsSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search donors'**
+  String get adminDonorsSearchLabel;
+
+  /// No description provided for @adminDonorsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, email, or phone'**
+  String get adminDonorsSearchHint;
+
+  /// No description provided for @adminClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get adminClearSearch;
+
+  /// No description provided for @adminDonorsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No donors found'**
+  String get adminDonorsEmptyTitle;
+
+  /// No description provided for @adminDonorsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different name, email, or phone number.'**
+  String get adminDonorsEmptyBody;
+
+  /// No description provided for @adminDonorsColumnDonor.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor'**
+  String get adminDonorsColumnDonor;
+
+  /// No description provided for @adminDonorsColumnContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get adminDonorsColumnContact;
+
+  /// No description provided for @adminDonorsColumnBloodGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood group'**
+  String get adminDonorsColumnBloodGroup;
+
+  /// No description provided for @adminDonorsColumnDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get adminDonorsColumnDistrict;
+
+  /// No description provided for @adminDonorsColumnStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get adminDonorsColumnStatus;
+
+  /// No description provided for @adminDonorsActionView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get adminDonorsActionView;
+
+  /// No description provided for @adminDonorsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed donor'**
+  String get adminDonorsUnknown;
+
+  /// No description provided for @adminVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get adminVerified;
+
+  /// No description provided for @adminUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified'**
+  String get adminUnverified;
+
+  /// No description provided for @adminSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get adminSuspended;
+
+  /// No description provided for @adminActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminActive;
+
+  /// No description provided for @adminNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not provided'**
+  String get adminNotProvided;
+
+  /// No description provided for @adminPreviousPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get adminPreviousPage;
+
+  /// No description provided for @adminNextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get adminNextPage;
+
+  /// No description provided for @adminPageRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {start}–{end} of {total}'**
+  String adminPageRange(int start, int end, int total);
+
+  /// No description provided for @adminPageRangeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {start}–{end}'**
+  String adminPageRangeUnknown(int start, int end);
+
+  /// No description provided for @adminPageNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String adminPageNumber(int page);
+
+  /// No description provided for @adminUserTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'User details'**
+  String get adminUserTitle;
+
+  /// No description provided for @adminUserSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review account status, donor verification, and access.'**
+  String get adminUserSubtitle;
+
+  /// No description provided for @adminUserIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'User ID'**
+  String get adminUserIdLabel;
+
+  /// No description provided for @adminUserBackToDonors.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to donors'**
+  String get adminUserBackToDonors;
+
+  /// No description provided for @adminUserProfileSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get adminUserProfileSection;
+
+  /// No description provided for @adminUserDonorSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor profile'**
+  String get adminUserDonorSection;
+
+  /// No description provided for @adminUserFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get adminUserFullName;
+
+  /// No description provided for @adminUserEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get adminUserEmail;
+
+  /// No description provided for @adminUserPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get adminUserPhone;
+
+  /// No description provided for @adminUserRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get adminUserRole;
+
+  /// No description provided for @adminUserJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get adminUserJoined;
+
+  /// No description provided for @adminUserAccountStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Account status'**
+  String get adminUserAccountStatus;
+
+  /// No description provided for @adminUserRoleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get adminUserRoleAdmin;
+
+  /// No description provided for @adminUserRoleUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get adminUserRoleUser;
+
+  /// No description provided for @adminUserBloodGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood group'**
+  String get adminUserBloodGroup;
+
+  /// No description provided for @adminUserDateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get adminUserDateOfBirth;
+
+  /// No description provided for @adminUserDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get adminUserDistrict;
+
+  /// No description provided for @adminUserAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available to donate'**
+  String get adminUserAvailable;
+
+  /// No description provided for @adminUserLastDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Last donation'**
+  String get adminUserLastDonation;
+
+  /// No description provided for @adminUserConsentAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent recorded'**
+  String get adminUserConsentAt;
+
+  /// No description provided for @adminUserDonorUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated'**
+  String get adminUserDonorUpdated;
+
+  /// No description provided for @adminUserNoDonorProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'This account does not have a donor profile yet.'**
+  String get adminUserNoDonorProfile;
+
+  /// No description provided for @adminUserVerifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor verification'**
+  String get adminUserVerifyTitle;
+
+  /// No description provided for @adminUserVerifyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified donors can receive matching requests.'**
+  String get adminUserVerifyBody;
+
+  /// No description provided for @adminUserVerifyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify donor'**
+  String get adminUserVerifyAction;
+
+  /// No description provided for @adminUserUnverifyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove verification'**
+  String get adminUserUnverifyAction;
+
+  /// No description provided for @adminUserVerifySuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor verified.'**
+  String get adminUserVerifySuccess;
+
+  /// No description provided for @adminUserUnverifySuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor verification removed.'**
+  String get adminUserUnverifySuccess;
+
+  /// No description provided for @adminUserSuspendSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Account access'**
+  String get adminUserSuspendSection;
+
+  /// No description provided for @adminUserSuspendBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspending an account blocks the user from signing in and using the app.'**
+  String get adminUserSuspendBody;
+
+  /// No description provided for @adminUserSuspendAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend account'**
+  String get adminUserSuspendAction;
+
+  /// No description provided for @adminUserUnsuspendAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore account'**
+  String get adminUserUnsuspendAction;
+
+  /// No description provided for @adminUserSuspendDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend this account?'**
+  String get adminUserSuspendDialogTitle;
+
+  /// No description provided for @adminUserSuspendDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The user will immediately lose access to the app. This is recorded in the audit log.'**
+  String get adminUserSuspendDialogBody;
+
+  /// No description provided for @adminUserUnsuspendDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this account?'**
+  String get adminUserUnsuspendDialogTitle;
+
+  /// No description provided for @adminUserUnsuspendDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The user will be able to sign in and use the app again.'**
+  String get adminUserUnsuspendDialogBody;
+
+  /// No description provided for @adminUserReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get adminUserReasonLabel;
+
+  /// No description provided for @adminUserReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is this account being suspended?'**
+  String get adminUserReasonHint;
+
+  /// No description provided for @adminUserRestoreReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is access being restored?'**
+  String get adminUserRestoreReasonHint;
+
+  /// No description provided for @adminUserSuspendConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend'**
+  String get adminUserSuspendConfirm;
+
+  /// No description provided for @adminUserUnsuspendConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get adminUserUnsuspendConfirm;
+
+  /// No description provided for @adminUserSuspendSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Account suspended.'**
+  String get adminUserSuspendSuccess;
+
+  /// No description provided for @adminUserUnsuspendSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Account restored.'**
+  String get adminUserUnsuspendSuccess;
+
+  /// No description provided for @adminYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get adminYes;
+
+  /// No description provided for @adminNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get adminNo;
+
+  /// No description provided for @adminReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety reports'**
+  String get adminReportsTitle;
+
+  /// No description provided for @adminReportsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review reports from the community and record outcomes.'**
+  String get adminReportsSubtitle;
+
+  /// No description provided for @adminReportsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get adminReportsFilterAll;
+
+  /// No description provided for @adminReportsFilterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get adminReportsFilterOpen;
+
+  /// No description provided for @adminReportsFilterReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get adminReportsFilterReviewed;
+
+  /// No description provided for @adminReportsFilterDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed'**
+  String get adminReportsFilterDismissed;
+
+  /// No description provided for @adminDonorsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get adminDonorsFilterAll;
+
+  /// No description provided for @adminDonorsFilterVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get adminDonorsFilterVerified;
+
+  /// No description provided for @adminDonorsFilterUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified'**
+  String get adminDonorsFilterUnverified;
+
+  /// No description provided for @adminReportsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports here'**
+  String get adminReportsEmptyTitle;
+
+  /// No description provided for @adminReportsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no reports matching this filter.'**
+  String get adminReportsEmptyBody;
+
+  /// No description provided for @adminReportsColumnReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get adminReportsColumnReport;
+
+  /// No description provided for @adminReportsColumnReporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporter'**
+  String get adminReportsColumnReporter;
+
+  /// No description provided for @adminReportsColumnTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported user'**
+  String get adminReportsColumnTarget;
+
+  /// No description provided for @adminReportsColumnStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get adminReportsColumnStatus;
+
+  /// No description provided for @adminReportsColumnCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get adminReportsColumnCreated;
+
+  /// No description provided for @adminReportDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report details'**
+  String get adminReportDetailTitle;
+
+  /// No description provided for @adminReportBackToReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to reports'**
+  String get adminReportBackToReports;
+
+  /// No description provided for @adminReportReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get adminReportReason;
+
+  /// No description provided for @adminReportDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported details'**
+  String get adminReportDetails;
+
+  /// No description provided for @adminReportDetailsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No additional details were provided.'**
+  String get adminReportDetailsNone;
+
+  /// No description provided for @adminReportReporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporter'**
+  String get adminReportReporter;
+
+  /// No description provided for @adminReportTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported user'**
+  String get adminReportTarget;
+
+  /// No description provided for @adminReportRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Related request'**
+  String get adminReportRequest;
+
+  /// No description provided for @adminReportRequestNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No request linked.'**
+  String get adminReportRequestNone;
+
+  /// No description provided for @adminReportSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get adminReportSubmitted;
+
+  /// No description provided for @adminReportStatusSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Review outcome'**
+  String get adminReportStatusSection;
+
+  /// No description provided for @adminReportStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get adminReportStatusLabel;
+
+  /// No description provided for @adminReportNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal note'**
+  String get adminReportNoteLabel;
+
+  /// No description provided for @adminReportNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add context for other admins (optional)'**
+  String get adminReportNoteHint;
+
+  /// No description provided for @adminReportSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save outcome'**
+  String get adminReportSaveAction;
+
+  /// No description provided for @adminReportSaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Report outcome saved.'**
+  String get adminReportSaveSuccess;
+
+  /// No description provided for @adminReportNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown user'**
+  String get adminReportNoName;
+
+  /// No description provided for @adminReportDetailSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the report and record an outcome.'**
+  String get adminReportDetailSubtitle;
+
+  /// No description provided for @adminReportDetailBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to reports'**
+  String get adminReportDetailBack;
+
+  /// No description provided for @adminReportDetailReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Report reason and details'**
+  String get adminReportDetailReason;
+
+  /// No description provided for @adminReportDetailRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Related request'**
+  String get adminReportDetailRequest;
+
+  /// No description provided for @adminReportDetailPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get adminReportDetailPeople;
+
+  /// No description provided for @adminReportDetailDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Review outcome'**
+  String get adminReportDetailDecision;
+
+  /// No description provided for @adminReportDetailNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal admin note'**
+  String get adminReportDetailNote;
+
+  /// No description provided for @adminReportActionReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark reviewed'**
+  String get adminReportActionReviewed;
+
+  /// No description provided for @adminReportActionDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get adminReportActionDismiss;
+
+  /// No description provided for @adminReportActionReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get adminReportActionReopen;
+
+  /// No description provided for @adminAuditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get adminAuditTitle;
+
+  /// No description provided for @adminAuditSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A record of sensitive admin actions.'**
+  String get adminAuditSubtitle;
+
+  /// No description provided for @adminAuditEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No audit entries yet'**
+  String get adminAuditEmptyTitle;
+
+  /// No description provided for @adminAuditEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin actions will appear here.'**
+  String get adminAuditEmptyBody;
+
+  /// No description provided for @adminAuditColumnAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get adminAuditColumnAction;
+
+  /// No description provided for @adminAuditColumnAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get adminAuditColumnAdmin;
+
+  /// No description provided for @adminAuditColumnTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get adminAuditColumnTarget;
+
+  /// No description provided for @adminAuditColumnDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get adminAuditColumnDetails;
+
+  /// No description provided for @adminAuditColumnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get adminAuditColumnTime;
+
+  /// No description provided for @adminAuditUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get adminAuditUnknown;
+
+  /// No description provided for @adminAuditSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get adminAuditSystem;
 }
 
 class _AppLocalizationsDelegate

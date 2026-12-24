@@ -127,6 +127,13 @@ class SessionCubit extends Cubit<SessionState> {
   }
 
   /// Signs out locally and returns a failure when the call did not succeed.
+  /// Clears the in-memory session without making a network call.
+  void clearLocalSession() {
+    if (!isClosed) {
+      _setUnauthenticated();
+    }
+  }
+
   Future<Failure?> signOut() async {
     final result = await _signOut(const NoParams());
     if (isClosed) {

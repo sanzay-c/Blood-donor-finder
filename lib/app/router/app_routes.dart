@@ -1,5 +1,7 @@
 /// Route names and path constants for `GoRouter`.
 abstract final class AppRoutes {
+  static const String accountSuspendedName = 'accountSuspended';
+  static const String accountSuspendedPath = '/account-suspended';
   static const String splashName = 'splash';
   static const String splashPath = '/';
 
@@ -40,6 +42,15 @@ abstract final class AppRoutes {
   static String requestSearchingLocation(String id) =>
       '/requests/$id/searching';
 
+  static const String safetyReportName = 'safetyReport';
+  static const String safetyReportPath = '/safety/report/:matchId';
+
+  static String safetyReportLocation(String matchId, {required String role}) =>
+      Uri(
+        path: '/safety/report/$matchId',
+        queryParameters: {'role': role},
+      ).toString();
+
   static const String historyName = 'history';
   static const String historyPath = '/history';
 
@@ -48,6 +59,21 @@ abstract final class AppRoutes {
 
   static const String profileName = 'profile';
   static const String profilePath = '/profile';
+
+  static const String settingsName = 'settings';
+  static const String settingsPath = '/settings';
+
+  static const String settingsAccountName = 'settingsAccount';
+  static const String settingsAccountPath = '/settings/account';
+
+  static const String settingsDataUseName = 'settingsDataUse';
+  static const String settingsDataUsePath = '/settings/data-use';
+
+  static const String settingsBlockedName = 'settingsBlocked';
+  static const String settingsBlockedPath = '/settings/blocked';
+
+  static const String settingsDeleteAccountName = 'settingsDeleteAccount';
+  static const String settingsDeleteAccountPath = '/settings/delete-account';
 
   static const String notificationsName = 'notifications';
   static const String notificationsPath = '/notifications';

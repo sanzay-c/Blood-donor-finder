@@ -1,3 +1,5 @@
+import 'package:blood_donor_finder/app/di/injection.dart';
+import 'package:blood_donor_finder/core/config/app_env.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -12,4 +14,7 @@ abstract class RegisterModule {
 
   @lazySingleton
   SupabaseClient get supabaseClient => Supabase.instance.client;
+
+  @lazySingleton
+  AppEnv get appEnv => getIt<AppEnv>();
 }

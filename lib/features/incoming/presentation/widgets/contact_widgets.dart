@@ -2,6 +2,8 @@ import 'package:blood_donor_finder/core/error/error_code_mapper.dart';
 import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
 import 'package:blood_donor_finder/features/incoming/domain/entities/incoming_request.dart';
 import 'package:blood_donor_finder/features/incoming/presentation/bloc/contact_cubit.dart';
+import 'package:blood_donor_finder/features/safety/domain/entities/safety_role.dart';
+import 'package:blood_donor_finder/features/safety/presentation/widgets/safety_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,6 +16,7 @@ class IncomingContactCard extends StatelessWidget {
     required this.canWithdraw,
     required this.onWithdraw,
     required this.onDirections,
+    required this.onBlocked,
     super.key,
   });
 
@@ -23,6 +26,7 @@ class IncomingContactCard extends StatelessWidget {
   final bool canWithdraw;
   final VoidCallback onWithdraw;
   final VoidCallback onDirections;
+  final Future<void> Function() onBlocked;
 
   @override
   Widget build(BuildContext context) {
@@ -64,9 +68,11 @@ class IncomingContactCard extends StatelessWidget {
                     ),
                     Align(
                       alignment: AlignmentDirectional.centerStart,
-                      child: TextButton(
-                        onPressed: () => _showReportPlaceholder(context),
-                        child: Text(l10n.incomingReport),
+                      child: SafetyMenu(
+                        matchId: request.matchId,
+                        role: SafetyRole.donor,
+                        showLabel: true,
+                        onBlocked: onBlocked,
                       ),
                     ),
                   ],
@@ -95,9 +101,14 @@ class IncomingContactCard extends StatelessWidget {
 }
 
 class RequesterContactSheet extends StatelessWidget {
-  const RequesterContactSheet({required this.matchId, super.key});
+  const RequesterContactSheet({
+    required this.matchId,
+    this.onBlocked,
+    super.key,
+  });
 
   final String matchId;
+  final Future<void> Function()? onBlocked;
 
   @override
   Widget build(BuildContext context) {
@@ -124,10 +135,27 @@ class RequesterContactSheet extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 16.h),
-                Text(
-                  l10n.requesterContactSheetTitle,
-                  style: theme.textTheme.titleLarge,
-                  textAlign: TextAlign.center,
+                Row(
+                  children: [
+                    const SizedBox(width: 48),
+                    Expanded(
+                      child: Text(
+                        l10n.requesterContactSheetTitle,
+                        style: theme.textTheme.titleLarge,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    SafetyMenu(
+                      matchId: matchId,
+                      role: SafetyRole.requester,
+                      onBlocked: () async {
+                        if (context.mounted) {
+                          Navigator.of(context).maybePop();
+                        }
+                        await onBlocked?.call();
+                      },
+                    ),
+                  ],
                 ),
                 SizedBox(height: 16.h),
                 _ContactBody(state: state, onRetry: () => cubit.load(matchId)),
@@ -286,12 +314,4 @@ class _ContactActions extends StatelessWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(context.l10n.contactNumberCopied)));
   }
-}
-
-void _showReportPlaceholder(BuildContext context) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(content: Text(context.l10n.incomingReportComingSoon)),
-    );
 }

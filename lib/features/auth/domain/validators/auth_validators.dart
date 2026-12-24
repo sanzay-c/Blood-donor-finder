@@ -4,6 +4,8 @@ import 'package:blood_donor_finder/core/error/error_code_mapper.dart';
 abstract final class AuthValidators {
   static const int otpLength = 6;
   static const int localPhoneLength = 10;
+  static const int fullNameMinLength = 2;
+  static const int fullNameMaxLength = 60;
 
   static const String phonePrefix = '+977';
 
@@ -30,6 +32,19 @@ abstract final class AuthValidators {
   /// Returns [BackendErrorCode.nameRequired] or `null` when non-empty.
   static String? validateFullName(String input) {
     return input.trim().isEmpty ? BackendErrorCode.nameRequired : null;
+  }
+
+  /// Validates an editable account name between 2 and 60 characters.
+  static String? validateAccountName(String input) {
+    final trimmed = input.trim();
+    if (trimmed.isEmpty) {
+      return BackendErrorCode.nameRequired;
+    }
+    if (trimmed.length < fullNameMinLength ||
+        trimmed.length > fullNameMaxLength) {
+      return BackendErrorCode.nameInvalid;
+    }
+    return null;
   }
 
   /// Validates the local 10-digit Nepali mobile number (`98XXXXXXXX`).

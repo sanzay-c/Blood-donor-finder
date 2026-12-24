@@ -4,6 +4,7 @@ import 'package:blood_donor_finder/core/error/error_code_mapper.dart';
 import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
 import 'package:blood_donor_finder/features/auth/domain/validators/auth_validators.dart';
 import 'package:blood_donor_finder/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:blood_donor_finder/features/auth/presentation/bloc/login_notice_cubit.dart';
 import 'package:blood_donor_finder/features/auth/presentation/widgets/auth_card.dart';
 import 'package:blood_donor_finder/features/auth/presentation/widgets/auth_error_banner.dart';
 import 'package:blood_donor_finder/features/auth/presentation/widgets/auth_header.dart';
@@ -22,8 +23,13 @@ class EmailLoginPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<AuthCubit>(
-      create: (_) => getIt<AuthCubit>(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<AuthCubit>(create: (_) => getIt<AuthCubit>()),
+        BlocProvider<LoginNoticeCubit>(
+          create: (_) => getIt<LoginNoticeCubit>()..load(),
+        ),
+      ],
       child: _EmailLoginView(initialEmail: initialEmail),
     );
   }
@@ -124,6 +130,20 @@ class _EmailLoginViewState extends State<_EmailLoginView> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             AuthHeader(onBack: _goBack),
+                            BlocBuilder<LoginNoticeCubit, bool>(
+                              builder: (context, showNotice) {
+                                if (!showNotice) {
+                                  return const SizedBox.shrink();
+                                }
+                                return Padding(
+                                  padding: EdgeInsets.only(top: 12.h),
+                                  child: _AccountDeletedBanner(
+                                    message:
+                                        l10n.accountDeletedLoginNotice,
+                                  ),
+                                );
+                              },
+                            ),
                             SizedBox(height: 24.h),
                             Expanded(
                               child: Column(
@@ -220,6 +240,49 @@ class _EmailLoginViewState extends State<_EmailLoginView> {
           ),
         );
       },
+    );
+  }
+}
+
+class _AccountDeletedBanner extends StatelessWidget {
+  const _AccountDeletedBanner({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: colors.primaryContainer,
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.check_circle_outline_rounded,
+              size: 20.r,
+              color: colors.onPrimaryContainer,
+            ),
+            SizedBox(width: 8.w),
+            Expanded(
+              child: Text(
+                message,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colors.onPrimaryContainer,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

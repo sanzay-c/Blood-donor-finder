@@ -8,6 +8,14 @@ abstract final class AuthRouteGuard {
     required SessionState session,
     bool isPhoneEdit = false,
   }) {
+    if (session is SessionAuthenticated && session.profile.isSuspended) {
+      if (path == AppRoutes.accountSuspendedPath ||
+          path == AppRoutes.settingsDeleteAccountPath) {
+        return null;
+      }
+      return AppRoutes.accountSuspendedPath;
+    }
+
     if (path == AppRoutes.splashPath) {
       return null;
     }
@@ -29,6 +37,7 @@ abstract final class AuthRouteGuard {
     AppRoutes.requestsPath,
     AppRoutes.historyPath,
     AppRoutes.profilePath,
+    AppRoutes.settingsPath,
     AppRoutes.notificationsPath,
     AppRoutes.newRequestPath,
     AppRoutes.donorRegisterPath,
@@ -46,7 +55,9 @@ abstract final class AuthRouteGuard {
   static bool _isProtected(String path) {
     return _protectedPaths.contains(path) ||
         path.startsWith('${AppRoutes.requestsPath}/') ||
-        path.startsWith('/incoming/');
+        path.startsWith('${AppRoutes.settingsPath}/') ||
+        path.startsWith('/incoming/') ||
+        path.startsWith('/safety/');
   }
 
   static String? _redirectAuthenticated(

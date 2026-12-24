@@ -4,7 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Persists and emits the active app [Locale] (`en` or `ne`).
-@injectable
+@lazySingleton
 class LocaleCubit extends Cubit<Locale> {
   LocaleCubit(this._prefs) : super(_loadSavedLocale(_prefs));
 

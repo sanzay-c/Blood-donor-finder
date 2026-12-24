@@ -11,6 +11,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:blood_donor_finder/app/di/register_module.dart' as _i4;
+import 'package:blood_donor_finder/core/config/app_env.dart' as _i855;
 import 'package:blood_donor_finder/core/events/request_refresh_signal.dart'
     as _i1035;
 import 'package:blood_donor_finder/core/l10n/locale_cubit.dart' as _i461;
@@ -43,6 +44,8 @@ import 'package:blood_donor_finder/features/auth/domain/usecases/watch_auth_stat
     as _i209;
 import 'package:blood_donor_finder/features/auth/presentation/bloc/auth_cubit.dart'
     as _i659;
+import 'package:blood_donor_finder/features/auth/presentation/bloc/login_notice_cubit.dart'
+    as _i294;
 import 'package:blood_donor_finder/features/auth/presentation/bloc/profile_completion_cubit.dart'
     as _i544;
 import 'package:blood_donor_finder/features/auth/presentation/bloc/session_cubit.dart'
@@ -129,6 +132,24 @@ import 'package:blood_donor_finder/features/matching/domain/usecases/watch_searc
     as _i874;
 import 'package:blood_donor_finder/features/matching/presentation/bloc/search_progress_cubit.dart'
     as _i45;
+import 'package:blood_donor_finder/features/notifications/data/datasources/notification_permission_data_source.dart'
+    as _i572;
+import 'package:blood_donor_finder/features/notifications/data/datasources/push_token_local_data_source.dart'
+    as _i576;
+import 'package:blood_donor_finder/features/notifications/data/datasources/push_token_remote_data_source.dart'
+    as _i388;
+import 'package:blood_donor_finder/features/notifications/data/repositories/notification_permission_repository_impl.dart'
+    as _i170;
+import 'package:blood_donor_finder/features/notifications/data/repositories/push_token_repository_impl.dart'
+    as _i676;
+import 'package:blood_donor_finder/features/notifications/domain/repositories/notification_repositories.dart'
+    as _i518;
+import 'package:blood_donor_finder/features/notifications/domain/usecases/notification_permission_usecases.dart'
+    as _i285;
+import 'package:blood_donor_finder/features/notifications/domain/usecases/push_token_usecases.dart'
+    as _i876;
+import 'package:blood_donor_finder/features/notifications/presentation/bloc/notification_permission_cubit.dart'
+    as _i322;
 import 'package:blood_donor_finder/features/profile/data/datasources/donor_profile_remote_data_source.dart'
     as _i594;
 import 'package:blood_donor_finder/features/profile/data/repositories/donor_profile_repository_impl.dart'
@@ -199,6 +220,92 @@ import 'package:blood_donor_finder/features/request/presentation/bloc/my_request
     as _i44;
 import 'package:blood_donor_finder/features/request/presentation/bloc/request_detail_cubit.dart'
     as _i48;
+import 'package:blood_donor_finder/features/safety/data/datasources/safety_remote_data_source.dart'
+    as _i912;
+import 'package:blood_donor_finder/features/safety/data/repositories/safety_repository_impl.dart'
+    as _i1017;
+import 'package:blood_donor_finder/features/safety/domain/repositories/safety_repository.dart'
+    as _i343;
+import 'package:blood_donor_finder/features/safety/domain/usecases/block_user_for_match.dart'
+    as _i634;
+import 'package:blood_donor_finder/features/safety/domain/usecases/get_reasons_for_role.dart'
+    as _i640;
+import 'package:blood_donor_finder/features/safety/domain/usecases/list_my_blocks.dart'
+    as _i637;
+import 'package:blood_donor_finder/features/safety/domain/usecases/report_match.dart'
+    as _i796;
+import 'package:blood_donor_finder/features/safety/domain/usecases/unblock_user.dart'
+    as _i645;
+import 'package:blood_donor_finder/features/safety/presentation/bloc/block_cubit.dart'
+    as _i655;
+import 'package:blood_donor_finder/features/safety/presentation/bloc/blocked_users_cubit.dart'
+    as _i875;
+import 'package:blood_donor_finder/features/safety/presentation/bloc/report_cubit.dart'
+    as _i790;
+import 'package:blood_donor_finder/features/settings/data/datasources/account_deleted_notice_local_data_source.dart'
+    as _i737;
+import 'package:blood_donor_finder/features/settings/data/datasources/account_deletion_remote_data_source.dart'
+    as _i416;
+import 'package:blood_donor_finder/features/settings/data/datasources/pending_language_store.dart'
+    as _i247;
+import 'package:blood_donor_finder/features/settings/data/datasources/user_local_data_local_data_source.dart'
+    as _i1073;
+import 'package:blood_donor_finder/features/settings/data/repositories/account_deleted_notice_repository_impl.dart'
+    as _i512;
+import 'package:blood_donor_finder/features/settings/data/repositories/account_deletion_repository_impl.dart'
+    as _i501;
+import 'package:blood_donor_finder/features/settings/data/repositories/app_info_repository_impl.dart'
+    as _i551;
+import 'package:blood_donor_finder/features/settings/data/repositories/app_preferences_repository_impl.dart'
+    as _i1053;
+import 'package:blood_donor_finder/features/settings/data/repositories/notification_settings_repository_impl.dart'
+    as _i599;
+import 'package:blood_donor_finder/features/settings/data/repositories/url_launcher_external_link_launcher.dart'
+    as _i864;
+import 'package:blood_donor_finder/features/settings/data/repositories/user_local_data_repository_impl.dart'
+    as _i350;
+import 'package:blood_donor_finder/features/settings/domain/repositories/settings_repositories.dart'
+    as _i306;
+import 'package:blood_donor_finder/features/settings/domain/usecases/clear_user_local_data.dart'
+    as _i503;
+import 'package:blood_donor_finder/features/settings/domain/usecases/consume_account_deleted_notice.dart'
+    as _i406;
+import 'package:blood_donor_finder/features/settings/domain/usecases/delete_account.dart'
+    as _i676;
+import 'package:blood_donor_finder/features/settings/domain/usecases/get_app_info.dart'
+    as _i53;
+import 'package:blood_donor_finder/features/settings/domain/usecases/get_language_preference.dart'
+    as _i995;
+import 'package:blood_donor_finder/features/settings/domain/usecases/get_my_account.dart'
+    as _i318;
+import 'package:blood_donor_finder/features/settings/domain/usecases/get_notification_preferences.dart'
+    as _i250;
+import 'package:blood_donor_finder/features/settings/domain/usecases/get_theme_preference.dart'
+    as _i97;
+import 'package:blood_donor_finder/features/settings/domain/usecases/mark_account_deleted_notice.dart'
+    as _i70;
+import 'package:blood_donor_finder/features/settings/domain/usecases/open_app_link.dart'
+    as _i89;
+import 'package:blood_donor_finder/features/settings/domain/usecases/set_language.dart'
+    as _i317;
+import 'package:blood_donor_finder/features/settings/domain/usecases/set_push_preferences.dart'
+    as _i194;
+import 'package:blood_donor_finder/features/settings/domain/usecases/set_theme_mode.dart'
+    as _i730;
+import 'package:blood_donor_finder/features/settings/domain/usecases/sync_pending_language.dart'
+    as _i510;
+import 'package:blood_donor_finder/features/settings/domain/usecases/update_my_name.dart'
+    as _i189;
+import 'package:blood_donor_finder/features/settings/domain/usecases/update_my_phone.dart'
+    as _i739;
+import 'package:blood_donor_finder/features/settings/presentation/bloc/delete_account_cubit.dart'
+    as _i977;
+import 'package:blood_donor_finder/features/settings/presentation/bloc/edit_account_cubit.dart'
+    as _i95;
+import 'package:blood_donor_finder/features/settings/presentation/bloc/push_preferences_cubit.dart'
+    as _i515;
+import 'package:blood_donor_finder/features/settings/presentation/bloc/settings_cubit.dart'
+    as _i181;
 import 'package:blood_donor_finder/features/splash/data/datasources/app_start_local_datasource.dart'
     as _i775;
 import 'package:blood_donor_finder/features/splash/data/datasources/auth_session_datasource.dart'
@@ -241,25 +348,40 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i632.ValidateRequestDraft>(
       () => const _i632.ValidateRequestDraft(),
     );
+    gh.factory<_i640.GetReasonsForRole>(() => const _i640.GetReasonsForRole());
     await gh.lazySingletonAsync<_i460.SharedPreferences>(
       () => registerModule.sharedPreferences,
       preResolve: true,
     );
     gh.lazySingleton<_i454.SupabaseClient>(() => registerModule.supabaseClient);
+    gh.lazySingleton<_i855.AppEnv>(() => registerModule.appEnv);
     gh.lazySingleton<_i1035.RequestRefreshSignal>(
       () => _i1035.RequestRefreshSignal(),
     );
     gh.lazySingleton<_i771.MapTileProvider>(
       () => const _i1013.OpenStreetMapTileProvider(),
     );
-    gh.factory<_i461.LocaleCubit>(
+    gh.lazySingleton<_i306.PendingLanguageStore>(
+      () => _i247.SharedPreferencesPendingLanguageStore(
+        gh<_i460.SharedPreferences>(),
+      ),
+    );
+    gh.lazySingleton<_i461.LocaleCubit>(
       () => _i461.LocaleCubit(gh<_i460.SharedPreferences>()),
     );
-    gh.factory<_i571.ThemeCubit>(
+    gh.lazySingleton<_i571.ThemeCubit>(
       () => _i571.ThemeCubit(gh<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i173.PhoneActionLauncher>(
       () => const _i456.UrlLauncherPhoneActionLauncher(),
+    );
+    gh.lazySingleton<_i1073.UserLocalDataDataSource>(
+      () => _i1073.SharedPreferencesUserLocalDataDataSource(
+        gh<_i460.SharedPreferences>(),
+      ),
+    );
+    gh.lazySingleton<_i572.NotificationPermissionDataSource>(
+      () => const _i572.PermissionHandlerNotificationPermissionDataSource(),
     );
     gh.lazySingleton<_i775.AppStartLocalDataSource>(
       () => _i775.AppStartLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
@@ -267,13 +389,35 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i386.LocationService>(
       () => const _i144.GeolocatorLocationService(),
     );
+    gh.lazySingleton<_i306.ExternalLinkLauncher>(
+      () => const _i864.UrlLauncherExternalLinkLauncher(),
+    );
     gh.lazySingleton<_i388.DirectionsLauncher>(
       () => const _i64.UrlLauncherDirectionsLauncher(),
+    );
+    gh.lazySingleton<_i576.PushTokenLocalDataSource>(
+      () => _i576.SharedPreferencesPushTokenLocalDataSource(
+        gh<_i460.SharedPreferences>(),
+      ),
     );
     gh.lazySingleton<_i103.RecentHospitalsLocalDataSource>(
       () => _i103.SharedPreferencesRecentHospitalsLocalDataSource(
         gh<_i460.SharedPreferences>(),
       ),
+    );
+    gh.lazySingleton<_i737.AccountDeletedNoticeLocalDataSource>(
+      () => _i737.SharedPreferencesAccountDeletedNoticeLocalDataSource(
+        gh<_i460.SharedPreferences>(),
+      ),
+    );
+    gh.lazySingleton<_i306.AppPreferencesRepository>(
+      () => _i1053.AppPreferencesRepositoryImpl(
+        gh<_i461.LocaleCubit>(),
+        gh<_i571.ThemeCubit>(),
+      ),
+    );
+    gh.factory<_i89.OpenAppLink>(
+      () => _i89.OpenAppLink(gh<_i306.ExternalLinkLauncher>()),
     );
     gh.lazySingleton<_i387.RecentHospitalsRepository>(
       () => _i790.RecentHospitalsRepositoryImpl(
@@ -282,6 +426,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i693.OpenDirections>(
       () => _i693.OpenDirections(gh<_i388.DirectionsLauncher>()),
+    );
+    gh.factory<_i995.GetLanguagePreference>(
+      () => _i995.GetLanguagePreference(gh<_i306.AppPreferencesRepository>()),
+    );
+    gh.factory<_i97.GetThemePreference>(
+      () => _i97.GetThemePreference(gh<_i306.AppPreferencesRepository>()),
+    );
+    gh.factory<_i730.SetThemeMode>(
+      () => _i730.SetThemeMode(gh<_i306.AppPreferencesRepository>()),
     );
     gh.lazySingleton<_i156.HistoryRemoteDataSource>(
       () => _i156.SupabaseHistoryRemoteDataSource(gh<_i454.SupabaseClient>()),
@@ -300,6 +453,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i454.SupabaseClient>(),
       ),
     );
+    gh.lazySingleton<_i416.AccountDeletionRemoteDataSource>(
+      () => _i416.SupabaseAccountDeletionRemoteDataSource(
+        gh<_i454.SupabaseClient>(),
+      ),
+    );
+    gh.lazySingleton<_i551.AppInfoDataSource>(
+      () => _i551.PlatformAppInfoDataSource(gh<_i855.AppEnv>()),
+    );
+    gh.lazySingleton<_i912.SafetyRemoteDataSource>(
+      () => _i912.SupabaseSafetyRemoteDataSource(gh<_i454.SupabaseClient>()),
+    );
     gh.lazySingleton<_i544.RequestRemoteDataSource>(
       () => _i544.SupabaseRequestRemoteDataSource(gh<_i454.SupabaseClient>()),
     );
@@ -312,8 +476,31 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i324.GetCurrentMapLocation>(
       () => _i324.GetCurrentMapLocation(gh<_i386.LocationService>()),
     );
+    gh.lazySingleton<_i306.UserLocalDataRepository>(
+      () => _i350.UserLocalDataRepositoryImpl(
+        gh<_i1073.UserLocalDataDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i388.PushTokenRemoteDataSource>(
+      () => _i388.SupabasePushTokenRemoteDataSource(gh<_i454.SupabaseClient>()),
+    );
+    gh.lazySingleton<_i306.AccountDeletedNoticeRepository>(
+      () => _i512.AccountDeletedNoticeRepositoryImpl(
+        gh<_i737.AccountDeletedNoticeLocalDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i496.MatchingRemoteDataSource>(
       () => _i496.SupabaseMatchingRemoteDataSource(gh<_i454.SupabaseClient>()),
+    );
+    gh.factory<_i406.ConsumeAccountDeletedNotice>(
+      () => _i406.ConsumeAccountDeletedNotice(
+        gh<_i306.AccountDeletedNoticeRepository>(),
+      ),
+    );
+    gh.factory<_i70.MarkAccountDeletedNotice>(
+      () => _i70.MarkAccountDeletedNotice(
+        gh<_i306.AccountDeletedNoticeRepository>(),
+      ),
     );
     gh.factory<_i675.GetRecentHospitals>(
       () => _i675.GetRecentHospitals(gh<_i387.RecentHospitalsRepository>()),
@@ -327,8 +514,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i609.AuthRemoteDataSource>(
       () => _i609.SupabaseAuthRemoteDataSource(gh<_i454.SupabaseClient>()),
     );
+    gh.lazySingleton<_i518.NotificationPermissionRepository>(
+      () => _i170.NotificationPermissionRepositoryImpl(
+        gh<_i572.NotificationPermissionDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i166.AuthSessionDataSource>(
       () => _i166.SupabaseAuthSessionDataSource(gh<_i454.SupabaseClient>()),
+    );
+    gh.factory<_i294.LoginNoticeCubit>(
+      () => _i294.LoginNoticeCubit(gh<_i406.ConsumeAccountDeletedNotice>()),
     );
     gh.lazySingleton<_i1058.HistoryRepository>(
       () => _i664.HistoryRepositoryImpl(gh<_i156.HistoryRemoteDataSource>()),
@@ -344,6 +539,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i962.HomeRepository>(
       () => _i683.HomeRepositoryImpl(gh<_i822.HomeRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i343.SafetyRepository>(
+      () => _i1017.SafetyRepositoryImpl(gh<_i912.SafetyRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i306.AccountDeletionRepository>(
+      () => _i501.AccountDeletionRepositoryImpl(
+        gh<_i416.AccountDeletionRemoteDataSource>(),
+      ),
     );
     gh.factory<_i1034.GetDonationGapDays>(
       () => _i1034.GetDonationGapDays(gh<_i962.HomeRepository>()),
@@ -361,6 +564,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i361.AppStartRepositoryImpl(
         gh<_i775.AppStartLocalDataSource>(),
         gh<_i166.AuthSessionDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i518.PushTokenRepository>(
+      () => _i676.PushTokenRepositoryImpl(
+        gh<_i576.PushTokenLocalDataSource>(),
+        gh<_i388.PushTokenRemoteDataSource>(),
       ),
     );
     gh.lazySingleton<_i387.RequestRepository>(
@@ -393,6 +602,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i170.OpenSettings>(),
       ),
     );
+    gh.lazySingleton<_i306.NotificationSettingsRepository>(
+      () => _i599.NotificationSettingsRepositoryImpl(
+        gh<_i301.ProfileRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i306.AppInfoRepository>(
+      () => _i551.AppInfoRepositoryImpl(gh<_i551.AppInfoDataSource>()),
+    );
     gh.factory<_i239.CreateRequestCubit>(
       () => _i239.CreateRequestCubit(
         gh<_i632.ValidateRequestDraft>(),
@@ -401,6 +618,18 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i797.SaveRecentHospital>(),
         gh<_i763.GetMyOpenRequests>(),
       ),
+    );
+    gh.factory<_i634.BlockUserForMatch>(
+      () => _i634.BlockUserForMatch(gh<_i343.SafetyRepository>()),
+    );
+    gh.factory<_i637.ListMyBlocks>(
+      () => _i637.ListMyBlocks(gh<_i343.SafetyRepository>()),
+    );
+    gh.factory<_i796.ReportMatch>(
+      () => _i796.ReportMatch(gh<_i343.SafetyRepository>()),
+    );
+    gh.factory<_i645.UnblockUser>(
+      () => _i645.UnblockUser(gh<_i343.SafetyRepository>()),
     );
     gh.factory<_i44.MyRequestsCubit>(
       () => _i44.MyRequestsCubit(
@@ -411,6 +640,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i815.DonorProfileRepository>(
       () => _i990.DonorProfileRepositoryImpl(
         gh<_i594.DonorProfileRemoteDataSource>(),
+      ),
+    );
+    gh.factory<_i876.UnregisterPushToken>(
+      () => _i876.UnregisterPushToken(gh<_i518.PushTokenRepository>()),
+    );
+    gh.factory<_i876.DeleteLocalPushToken>(
+      () => _i876.DeleteLocalPushToken(gh<_i518.PushTokenRepository>()),
+    );
+    gh.factory<_i510.SyncPendingLanguage>(
+      () => _i510.SyncPendingLanguage(
+        gh<_i301.ProfileRepository>(),
+        gh<_i306.PendingLanguageStore>(),
       ),
     );
     gh.factory<_i785.GetContact>(
@@ -428,6 +669,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i285.WithdrawAcceptance>(
       () => _i285.WithdrawAcceptance(gh<_i465.IncomingRepository>()),
     );
+    gh.factory<_i53.GetAppInfo>(
+      () => _i53.GetAppInfo(gh<_i306.AppInfoRepository>()),
+    );
     gh.factory<_i831.GetMyDonorProfile>(
       () => _i831.GetMyDonorProfile(gh<_i815.DonorProfileRepository>()),
     );
@@ -436,6 +680,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i93.SetAvailability>(
       () => _i93.SetAvailability(gh<_i815.DonorProfileRepository>()),
+    );
+    gh.factory<_i503.ClearUserLocalData>(
+      () => _i503.ClearUserLocalData(gh<_i306.UserLocalDataRepository>()),
+    );
+    gh.factory<_i676.DeleteAccount>(
+      () => _i676.DeleteAccount(gh<_i306.AccountDeletionRepository>()),
     );
     gh.factory<_i283.HistoryDonationsCubit>(
       () => _i283.HistoryDonationsCubit(
@@ -461,8 +711,48 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i127.SaveMyProfile>(
       () => _i127.SaveMyProfile(gh<_i301.ProfileRepository>()),
     );
+    gh.factory<_i318.GetMyAccount>(
+      () => _i318.GetMyAccount(gh<_i301.ProfileRepository>()),
+    );
+    gh.factory<_i189.UpdateMyName>(
+      () => _i189.UpdateMyName(gh<_i301.ProfileRepository>()),
+    );
+    gh.factory<_i739.UpdateMyPhone>(
+      () => _i739.UpdateMyPhone(gh<_i301.ProfileRepository>()),
+    );
     gh.lazySingleton<_i948.AuthRepository>(
       () => _i288.AuthRepositoryImpl(gh<_i609.AuthRemoteDataSource>()),
+    );
+    gh.factory<_i285.GetNotificationPermission>(
+      () => _i285.GetNotificationPermission(
+        gh<_i518.NotificationPermissionRepository>(),
+      ),
+    );
+    gh.factory<_i285.RequestNotificationPermission>(
+      () => _i285.RequestNotificationPermission(
+        gh<_i518.NotificationPermissionRepository>(),
+      ),
+    );
+    gh.factory<_i285.OpenNotificationSettings>(
+      () => _i285.OpenNotificationSettings(
+        gh<_i518.NotificationPermissionRepository>(),
+      ),
+    );
+    gh.factory<_i250.GetNotificationPreferences>(
+      () => _i250.GetNotificationPreferences(
+        gh<_i306.NotificationSettingsRepository>(),
+      ),
+    );
+    gh.factory<_i194.SetPushPreferences>(
+      () =>
+          _i194.SetPushPreferences(gh<_i306.NotificationSettingsRepository>()),
+    );
+    gh.factory<_i317.SetLanguage>(
+      () => _i317.SetLanguage(
+        gh<_i306.AppPreferencesRepository>(),
+        gh<_i301.ProfileRepository>(),
+        gh<_i306.PendingLanguageStore>(),
+      ),
     );
     gh.factory<_i745.IncomingDetailCubit>(
       () => _i745.IncomingDetailCubit(
@@ -503,6 +793,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i878.IsCompatible>(),
       ),
     );
+    gh.factory<_i655.BlockCubit>(
+      () => _i655.BlockCubit(gh<_i634.BlockUserForMatch>()),
+    );
     gh.factory<_i519.GetAppStartState>(
       () => _i519.GetAppStartState(
         gh<_i268.AppStartRepository>(),
@@ -515,6 +808,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i173.PhoneActionLauncher>(),
       ),
     );
+    gh.factory<_i95.EditAccountCubit>(
+      () => _i95.EditAccountCubit(
+        gh<_i318.GetMyAccount>(),
+        gh<_i189.UpdateMyName>(),
+        gh<_i739.UpdateMyPhone>(),
+      ),
+    );
     gh.factory<_i1063.SplashCubit>(
       () => _i1063.SplashCubit(gh<_i519.GetAppStartState>()),
     );
@@ -525,11 +825,24 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1035.RequestRefreshSignal>(),
       ),
     );
+    gh.factory<_i322.NotificationPermissionCubit>(
+      () => _i322.NotificationPermissionCubit(
+        gh<_i285.GetNotificationPermission>(),
+        gh<_i285.RequestNotificationPermission>(),
+        gh<_i285.OpenNotificationSettings>(),
+      ),
+    );
     gh.factory<_i823.DonorRegistrationCubit>(
       () => _i823.DonorRegistrationCubit(
         gh<_i755.GetCurrentLocation>(),
         gh<_i195.SaveDonorProfile>(),
         gh<_i170.OpenSettings>(),
+      ),
+    );
+    gh.factory<_i790.ReportCubit>(
+      () => _i790.ReportCubit(
+        gh<_i640.GetReasonsForRole>(),
+        gh<_i796.ReportMatch>(),
       ),
     );
     gh.factory<_i711.LanguageChoiceCubit>(
@@ -538,10 +851,25 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i584.OnboardingCubit>(
       () => _i584.OnboardingCubit(gh<_i801.SaveOnboardingSeen>()),
     );
+    gh.factory<_i515.PushPreferencesCubit>(
+      () => _i515.PushPreferencesCubit(
+        gh<_i250.GetNotificationPreferences>(),
+        gh<_i194.SetPushPreferences>(),
+        gh<_i285.GetNotificationPermission>(),
+        gh<_i285.RequestNotificationPermission>(),
+        gh<_i285.OpenNotificationSettings>(),
+      ),
+    );
     gh.factory<_i45.SearchProgressCubit>(
       () => _i45.SearchProgressCubit(
         gh<_i874.WatchSearchProgress>(),
         gh<_i558.CloseRequest>(),
+      ),
+    );
+    gh.factory<_i875.BlockedUsersCubit>(
+      () => _i875.BlockedUsersCubit(
+        gh<_i637.ListMyBlocks>(),
+        gh<_i645.UnblockUser>(),
       ),
     );
     gh.factory<_i692.PendingConfirmationsCubit>(
@@ -585,6 +913,31 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i659.AuthCubit>(
       () =>
           _i659.AuthCubit(gh<_i180.SendEmailOtp>(), gh<_i719.VerifyEmailOtp>()),
+    );
+    gh.factory<_i181.SettingsCubit>(
+      () => _i181.SettingsCubit(
+        gh<_i318.GetMyAccount>(),
+        gh<_i53.GetAppInfo>(),
+        gh<_i995.GetLanguagePreference>(),
+        gh<_i97.GetThemePreference>(),
+        gh<_i317.SetLanguage>(),
+        gh<_i730.SetThemeMode>(),
+        gh<_i510.SyncPendingLanguage>(),
+        gh<_i89.OpenAppLink>(),
+        gh<_i1062.SignOut>(),
+        gh<_i876.UnregisterPushToken>(),
+        gh<_i503.ClearUserLocalData>(),
+      ),
+    );
+    gh.factory<_i977.DeleteAccountCubit>(
+      () => _i977.DeleteAccountCubit(
+        gh<_i318.GetMyAccount>(),
+        gh<_i676.DeleteAccount>(),
+        gh<_i876.DeleteLocalPushToken>(),
+        gh<_i70.MarkAccountDeletedNotice>(),
+        gh<_i1062.SignOut>(),
+        gh<_i503.ClearUserLocalData>(),
+      ),
     );
     gh.factory<_i32.GetRequestDetail>(
       () => _i32.GetRequestDetail(

@@ -5,6 +5,7 @@ import 'package:blood_donor_finder/app/router/auth_route_guard.dart';
 import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
 import 'package:blood_donor_finder/features/auth/presentation/bloc/session_cubit.dart';
 import 'package:blood_donor_finder/features/auth/presentation/pages/complete_profile_page.dart';
+import 'package:blood_donor_finder/features/auth/presentation/pages/account_suspended_page.dart';
 import 'package:blood_donor_finder/features/auth/presentation/pages/email_login_page.dart';
 import 'package:blood_donor_finder/features/auth/presentation/pages/otp_verification_page.dart';
 import 'package:blood_donor_finder/features/home/presentation/pages/home_page.dart';
@@ -20,6 +21,13 @@ import 'package:blood_donor_finder/features/request/domain/entities/new_request_
 import 'package:blood_donor_finder/features/request/presentation/pages/create_request_page.dart';
 import 'package:blood_donor_finder/features/request/presentation/pages/my_requests_page.dart';
 import 'package:blood_donor_finder/features/request/presentation/pages/request_detail_page.dart';
+import 'package:blood_donor_finder/features/safety/domain/entities/safety_role.dart';
+import 'package:blood_donor_finder/features/safety/presentation/pages/blocked_users_page.dart';
+import 'package:blood_donor_finder/features/safety/presentation/pages/report_page.dart';
+import 'package:blood_donor_finder/features/settings/presentation/pages/data_use_page.dart';
+import 'package:blood_donor_finder/features/settings/presentation/pages/delete_account_page.dart';
+import 'package:blood_donor_finder/features/settings/presentation/pages/edit_account_page.dart';
+import 'package:blood_donor_finder/features/settings/presentation/pages/settings_page.dart';
 import 'package:blood_donor_finder/features/splash/presentation/pages/language_choice_page.dart';
 import 'package:blood_donor_finder/features/splash/presentation/pages/onboarding_page.dart';
 import 'package:blood_donor_finder/features/splash/presentation/pages/splash_page.dart';
@@ -40,6 +48,11 @@ GoRouter createAppRouter({
       isPhoneEdit: state.uri.queryParameters['mode'] == 'phone',
     ),
     routes: [
+      GoRoute(
+        name: AppRoutes.accountSuspendedName,
+        path: AppRoutes.accountSuspendedPath,
+        builder: (context, state) => const AccountSuspendedPage(),
+      ),
       GoRoute(
         name: AppRoutes.splashName,
         path: AppRoutes.splashPath,
@@ -121,6 +134,41 @@ GoRouter createAppRouter({
             ],
           ),
         ],
+      ),
+      GoRoute(
+        name: AppRoutes.settingsName,
+        path: AppRoutes.settingsPath,
+        builder: (context, state) => const SettingsPage(),
+      ),
+      GoRoute(
+        name: AppRoutes.settingsAccountName,
+        path: AppRoutes.settingsAccountPath,
+        builder: (context, state) => const EditAccountPage(),
+      ),
+      GoRoute(
+        name: AppRoutes.settingsDataUseName,
+        path: AppRoutes.settingsDataUsePath,
+        builder: (context, state) => const DataUsePage(),
+      ),
+      GoRoute(
+        name: AppRoutes.settingsBlockedName,
+        path: AppRoutes.settingsBlockedPath,
+        builder: (context, state) => const BlockedUsersPage(),
+      ),
+      GoRoute(
+        name: AppRoutes.safetyReportName,
+        path: AppRoutes.safetyReportPath,
+        builder: (context, state) => ReportPage(
+          matchId: state.pathParameters['matchId'] ?? '',
+          role: state.uri.queryParameters['role'] == SafetyRole.requester.name
+              ? SafetyRole.requester
+              : SafetyRole.donor,
+        ),
+      ),
+      GoRoute(
+        name: AppRoutes.settingsDeleteAccountName,
+        path: AppRoutes.settingsDeleteAccountPath,
+        builder: (context, state) => const DeleteAccountPage(),
       ),
       GoRoute(
         name: AppRoutes.historyDonationsName,

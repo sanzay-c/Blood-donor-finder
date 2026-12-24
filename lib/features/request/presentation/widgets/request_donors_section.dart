@@ -1,6 +1,8 @@
 import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
 import 'package:blood_donor_finder/features/home/presentation/widgets/home_tokens.dart';
 import 'package:blood_donor_finder/features/request/domain/entities/match_summary.dart';
+import 'package:blood_donor_finder/features/safety/domain/entities/safety_role.dart';
+import 'package:blood_donor_finder/features/safety/presentation/widgets/safety_menu.dart';
 import 'package:blood_donor_finder/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,6 +17,7 @@ class RequestDonorsSection extends StatelessWidget {
     required this.isMarkingDonation,
     required this.markingMatchId,
     required this.onMarkDonated,
+    this.onDonorBlocked,
     super.key,
   });
 
@@ -25,6 +28,7 @@ class RequestDonorsSection extends StatelessWidget {
   final bool isMarkingDonation;
   final String? markingMatchId;
   final ValueChanged<MatchSummary> onMarkDonated;
+  final Future<void> Function(String matchId)? onDonorBlocked;
 
   @override
   Widget build(BuildContext context) {
@@ -94,6 +98,9 @@ class RequestDonorsSection extends StatelessWidget {
                   markingMatchId == visibleDonors[index].id,
               markEnabled: !isMarkingDonation,
               onMarkDonated: () => onMarkDonated(visibleDonors[index]),
+              onBlocked: () async {
+                await onDonorBlocked?.call(visibleDonors[index].id);
+              },
             ),
             if (index != visibleDonors.length - 1) SizedBox(height: 10.h),
           ],
@@ -112,6 +119,7 @@ class _AnonymousDonorCard extends StatelessWidget {
     required this.isMarking,
     required this.markEnabled,
     required this.onMarkDonated,
+    required this.onBlocked,
   });
 
   final int index;
@@ -122,6 +130,7 @@ class _AnonymousDonorCard extends StatelessWidget {
   final bool isMarking;
   final bool markEnabled;
   final VoidCallback onMarkDonated;
+  final Future<void> Function() onBlocked;
 
   @override
   Widget build(BuildContext context) {
@@ -166,11 +175,22 @@ class _AnonymousDonorCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 12.w),
-                OutlinedButton.icon(
-                  onPressed: onContact,
-                  icon: Icon(Icons.call_outlined, size: 18.r),
-                  label: Text(l10n.requestDetailContactButton),
+                SizedBox(width: 8.w),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: onContact,
+                      icon: Icon(Icons.call_outlined, size: 18.r),
+                      label: Text(l10n.requestDetailContactButton),
+                    ),
+                    SizedBox(width: 2.w),
+                    SafetyMenu(
+                      matchId: match.id,
+                      role: SafetyRole.requester,
+                      onBlocked: onBlocked,
+                    ),
+                  ],
                 ),
               ],
             ),

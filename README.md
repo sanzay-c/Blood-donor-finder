@@ -46,6 +46,36 @@ flutter build apk --flavor dev -t lib/main_dev.dart
 flutter build apk --flavor prod -t lib/main_prod.dart
 ```
 
+## Admin web
+
+Run the separate admin web entry point:
+
+```sh
+flutter run -d chrome -t lib/main_admin.dart --dart-define=APP_ENV=dev
+```
+
+Build for production:
+
+```sh
+flutter build web -t lib/main_admin.dart --release --dart-define=APP_ENV=prod
+```
+
+Upload the generated `build/web` directory to a private static host. Configure
+the host to serve `robots.txt` and keep the admin address unpublished. Enable
+TOTP admin MFA in Supabase before launch.
+
+### Admin web test checklist
+
+1. Sign in with an admin email and verify the 6-digit email OTP and TOTP flow.
+2. Confirm non-admin accounts see “You do not have access to this area.”
+3. Verify dashboard numbers against Supabase.
+4. Test Unverified/Verified/All donor filters, search, pagination, and user details.
+5. Verify a donor, suspend and unsuspend a user, and inspect the audit log.
+6. Open a report, mark it reviewed or dismissed, reopen it, and confirm the new status.
+7. Confirm mobile suspended users can only reach the suspended-account/delete-account flow.
+8. Wait 30 minutes in the admin web or temporarily lower the idle timeout constant.
+9. Test narrow-width, wide-width, light-mode, and dark-mode layouts.
+
 ## 📱 Screenshots
 
 <p align="center">

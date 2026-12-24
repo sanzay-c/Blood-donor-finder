@@ -5,6 +5,7 @@ import 'package:blood_donor_finder/features/request/domain/entities/request_summ
 import 'package:blood_donor_finder/features/request/domain/entities/request_urgency.dart';
 import 'package:blood_donor_finder/features/request/presentation/widgets/request_donors_section.dart';
 import 'package:blood_donor_finder/features/request/presentation/widgets/request_summary_card.dart';
+import 'package:blood_donor_finder/features/safety/presentation/widgets/safety_menu.dart';
 import 'package:blood_donor_finder/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,6 +61,7 @@ void main() {
     expect(find.text('Accepted'), findsOneWidget);
     expect(find.text('Donated'), findsOneWidget);
     expect(find.text('Mark as donated'), findsOneWidget);
+    expect(find.byType(SafetyMenu), findsNWidgets(2));
 
     await tester.tap(find.text('Contact').first);
     expect(contacted, 'm1');

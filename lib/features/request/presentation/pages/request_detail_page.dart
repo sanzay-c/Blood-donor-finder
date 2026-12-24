@@ -115,9 +115,20 @@ class _RequestDetailPageState extends State<RequestDetailPage> {
       ),
       builder: (context) => BlocProvider<ContactCubit>(
         create: (_) => getIt<ContactCubit>()..load(matchId),
-        child: RequesterContactSheet(matchId: matchId),
+        child: RequesterContactSheet(
+          matchId: matchId,
+          onBlocked: () async {
+            if (mounted) {
+              await _cubit.refresh();
+            }
+          },
+        ),
       ),
     );
+  }
+
+  Future<void> _handleDonorBlocked(String _) async {
+    await _cubit.refresh();
   }
 
   Future<void> _share(RequestDetail detail) async {
@@ -403,6 +414,7 @@ class _RequestDetailPageState extends State<RequestDetailPage> {
         onCreateSimilar: () => _createSimilar(detail),
         onContact: (matchId) => unawaited(_openDonorContact(matchId)),
         onMarkDonated: (match) => unawaited(_markDonated(match)),
+        onDonorBlocked: _handleDonorBlocked,
       );
     }
 
@@ -453,6 +465,7 @@ class _DetailContent extends StatelessWidget {
     required this.onCreateSimilar,
     required this.onContact,
     required this.onMarkDonated,
+    required this.onDonorBlocked,
   });
 
   final RequestDetailState state;
@@ -469,6 +482,7 @@ class _DetailContent extends StatelessWidget {
   final VoidCallback onCreateSimilar;
   final ValueChanged<String> onContact;
   final ValueChanged<MatchSummary> onMarkDonated;
+  final Future<void> Function(String) onDonorBlocked;
 
   @override
   Widget build(BuildContext context) {
@@ -519,6 +533,7 @@ class _DetailContent extends StatelessWidget {
             isMarkingDonation: isMarkingDonation,
             markingMatchId: markingMatchId,
             onMarkDonated: onMarkDonated,
+            onDonorBlocked: onDonorBlocked,
           ),
           SizedBox(height: 20.h),
           _ActionsSection(

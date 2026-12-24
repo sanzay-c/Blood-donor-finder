@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:blood_donor_finder/app/app.dart';
 import 'package:blood_donor_finder/app/di/injection.dart';
 import 'package:blood_donor_finder/core/config/app_env.dart';
+import 'package:blood_donor_finder/core/usecase/usecase.dart';
 import 'package:blood_donor_finder/core/config/flavor.dart';
 import 'package:blood_donor_finder/features/auth/data/dev/dev_dummy_auth.dart';
 import 'package:blood_donor_finder/features/auth/domain/repositories/auth_repository.dart';
@@ -16,6 +19,7 @@ import 'package:blood_donor_finder/features/profile/domain/repositories/donor_pr
 import 'package:blood_donor_finder/features/request/data/dev/dev_dummy_request_repository.dart';
 import 'package:blood_donor_finder/features/request/data/dev/dev_dummy_request_store.dart';
 import 'package:blood_donor_finder/features/request/domain/repositories/request_repository.dart';
+import 'package:blood_donor_finder/features/settings/domain/usecases/sync_pending_language.dart';
 import 'package:blood_donor_finder/features/splash/data/datasources/auth_session_datasource.dart';
 import 'package:blood_donor_finder/features/splash/data/dev/dev_dummy_auth_session_data_source.dart';
 import 'package:flutter/foundation.dart';
@@ -77,6 +81,8 @@ Future<void> bootstrap(Flavor flavor) async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(statusBarColor: Colors.transparent),
   );
+
+  unawaited(getIt<SyncPendingLanguage>()(const NoParams()));
 
   runApp(const BloodDonorFinderApp());
 }
