@@ -19,9 +19,7 @@ void main() {
   blocTest<LoginNoticeCubit, bool>(
     'shows the account deleted notice when one is consumed',
     setUp: () {
-      when(
-        () => consumeNotice(),
-      ).thenAnswer((_) async => const Right(true));
+      when(() => consumeNotice()).thenAnswer((_) async => const Right(true));
     },
     build: () => LoginNoticeCubit(consumeNotice),
     act: (cubit) => cubit.load(),
@@ -31,9 +29,7 @@ void main() {
   blocTest<LoginNoticeCubit, bool>(
     'hides the notice when none is stored',
     setUp: () {
-      when(
-        () => consumeNotice(),
-      ).thenAnswer((_) async => const Right(false));
+      when(() => consumeNotice()).thenAnswer((_) async => const Right(false));
     },
     build: () => LoginNoticeCubit(consumeNotice),
     act: (cubit) => cubit.load(),

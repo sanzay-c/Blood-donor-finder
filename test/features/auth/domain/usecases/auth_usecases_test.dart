@@ -38,7 +38,10 @@ void main() {
 
   test('SendEmailOtp delegates the email to the repository', () async {
     when(
-      () => authRepository.sendEmailOtp('donor@example.com'),
+      () => authRepository.sendEmailOtp(
+        'donor@example.com',
+        shouldCreateUser: true,
+      ),
     ).thenAnswer((_) async => const Right(unit));
 
     final result = await SendEmailOtp(authRepository)(
@@ -46,7 +49,12 @@ void main() {
     );
 
     expect(result.isRight(), isTrue);
-    verify(() => authRepository.sendEmailOtp('donor@example.com')).called(1);
+    verify(
+      () => authRepository.sendEmailOtp(
+        'donor@example.com',
+        shouldCreateUser: true,
+      ),
+    ).called(1);
   });
 
   test('VerifyEmailOtp delegates email and token to the repository', () async {

@@ -19,23 +19,35 @@ import 'package:go_router/go_router.dart';
 
 /// Minimal profile completion screen styled after Stitch `06. Profile Setup`.
 class CompleteProfilePage extends StatelessWidget {
-  const CompleteProfilePage({this.isPhoneEdit = false, super.key});
+  const CompleteProfilePage({
+    this.isPhoneEdit = false,
+    this.requiresPassword = false,
+    super.key,
+  });
 
   final bool isPhoneEdit;
+  final bool requiresPassword;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ProfileCompletionCubit>(
       create: (_) => getIt<ProfileCompletionCubit>()..load(),
-      child: _CompleteProfileView(isPhoneEdit: isPhoneEdit),
+      child: _CompleteProfileView(
+        isPhoneEdit: isPhoneEdit,
+        requiresPassword: requiresPassword,
+      ),
     );
   }
 }
 
 class _CompleteProfileView extends StatefulWidget {
-  const _CompleteProfileView({required this.isPhoneEdit});
+  const _CompleteProfileView({
+    required this.isPhoneEdit,
+    required this.requiresPassword,
+  });
 
   final bool isPhoneEdit;
+  final bool requiresPassword;
 
   @override
   State<_CompleteProfileView> createState() => _CompleteProfileViewState();
@@ -44,6 +56,9 @@ class _CompleteProfileView extends StatefulWidget {
 class _CompleteProfileViewState extends State<_CompleteProfileView> {
   final TextEditingController _fullNameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
   final FocusNode _phoneFocusNode = FocusNode();
   bool _prefilled = false;
   bool _profileApplied = false;
@@ -52,6 +67,8 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
   void dispose() {
     _fullNameController.dispose();
     _phoneController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
     _phoneFocusNode.dispose();
     super.dispose();
   }
@@ -103,6 +120,9 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
     context.read<ProfileCompletionCubit>().save(
       fullNameInput: _fullNameController.text,
       phoneInput: _phoneController.text,
+      passwordInput: _passwordController.text,
+      confirmationInput: _confirmPasswordController.text,
+      setPassword: widget.requiresPassword,
     );
   }
 
@@ -284,6 +304,59 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
                             ),
                           ),
                         ),
+                        if (widget.requiresPassword) ...[
+                          SizedBox(height: 16.h),
+                          Text(
+                            l10n.authPasswordLabel,
+                            style: theme.textTheme.labelLarge,
+                          ),
+                          SizedBox(height: 4.h),
+                          TextField(
+                            controller: _passwordController,
+                            enabled: !isSaving,
+                            obscureText: true,
+                            textInputAction: TextInputAction.next,
+                            autofillHints: const [AutofillHints.newPassword],
+                            onChanged: (_) => cubit.clearErrors(),
+                            decoration: InputDecoration(
+                              hintText: l10n.authPasswordHint,
+                              errorText: state.passwordErrorCode == null
+                                  ? null
+                                  : ErrorCodeMapper.map(
+                                      state.passwordErrorCode,
+                                      l10n,
+                                    ),
+                            ),
+                          ),
+                          SizedBox(height: 16.h),
+                          Text(
+                            l10n.authConfirmPasswordLabel,
+                            style: theme.textTheme.labelLarge,
+                          ),
+                          SizedBox(height: 4.h),
+                          TextField(
+                            controller: _confirmPasswordController,
+                            enabled: !isSaving,
+                            obscureText: true,
+                            textInputAction: TextInputAction.done,
+                            autofillHints: const [AutofillHints.newPassword],
+                            onChanged: (_) => cubit.clearErrors(),
+                            onSubmitted: (_) {
+                              if (!isSaving) {
+                                _save();
+                              }
+                            },
+                            decoration: InputDecoration(
+                              hintText: l10n.authConfirmPasswordHint,
+                              errorText: state.confirmPasswordErrorCode == null
+                                  ? null
+                                  : ErrorCodeMapper.map(
+                                      state.confirmPasswordErrorCode,
+                                      l10n,
+                                    ),
+                            ),
+                          ),
+                        ],
                         SizedBox(height: 16.h),
                         AuthPrivacyNote(text: l10n.phonePrivacyNote),
                       ],

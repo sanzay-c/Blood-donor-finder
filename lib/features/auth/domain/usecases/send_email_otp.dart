@@ -7,12 +7,13 @@ import 'package:injectable/injectable.dart';
 
 /// Parameters for [SendEmailOtp].
 class SendEmailOtpParams extends Equatable {
-  const SendEmailOtpParams({required this.email});
+  const SendEmailOtpParams({required this.email, this.shouldCreateUser = true});
 
   final String email;
+  final bool shouldCreateUser;
 
   @override
-  List<Object?> get props => [email];
+  List<Object?> get props => [email, shouldCreateUser];
 }
 
 /// Sends a 6-digit OTP to the normalized email address.
@@ -24,6 +25,9 @@ class SendEmailOtp implements UseCase<Unit, SendEmailOtpParams> {
 
   @override
   Future<Either<Failure, Unit>> call(SendEmailOtpParams params) {
-    return _repository.sendEmailOtp(params.email);
+    return _repository.sendEmailOtp(
+      params.email,
+      shouldCreateUser: params.shouldCreateUser,
+    );
   }
 }

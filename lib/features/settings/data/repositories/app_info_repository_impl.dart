@@ -1,4 +1,3 @@
-import 'package:blood_donor_finder/core/config/app_env.dart';
 import 'package:blood_donor_finder/core/error/exceptions.dart';
 import 'package:blood_donor_finder/core/error/failures.dart';
 import 'package:blood_donor_finder/features/settings/domain/entities/app_settings.dart';
@@ -13,9 +12,7 @@ abstract interface class AppInfoDataSource {
 
 @LazySingleton(as: AppInfoDataSource)
 class PlatformAppInfoDataSource implements AppInfoDataSource {
-  const PlatformAppInfoDataSource(this._env);
-
-  final AppEnv _env;
+  const PlatformAppInfoDataSource();
 
   @override
   Future<AppInfo> getAppInfo() async {
@@ -24,7 +21,7 @@ class PlatformAppInfoDataSource implements AppInfoDataSource {
       return AppInfo(
         version: info.version,
         buildNumber: info.buildNumber,
-        flavor: _env.flavor.name,
+        flavor: info.packageName.endsWith('.dev') ? 'dev' : 'prod',
       );
     } catch (_) {
       throw const CacheException('Could not read app information');

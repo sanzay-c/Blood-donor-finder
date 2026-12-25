@@ -8,6 +8,7 @@ import 'package:blood_donor_finder/features/auth/presentation/pages/complete_pro
 import 'package:blood_donor_finder/features/auth/presentation/pages/account_suspended_page.dart';
 import 'package:blood_donor_finder/features/auth/presentation/pages/email_login_page.dart';
 import 'package:blood_donor_finder/features/auth/presentation/pages/otp_verification_page.dart';
+import 'package:blood_donor_finder/features/auth/presentation/pages/password_reset_page.dart';
 import 'package:blood_donor_finder/features/home/presentation/pages/home_page.dart';
 import 'package:blood_donor_finder/features/history/presentation/pages/history_donations_page.dart';
 import 'package:blood_donor_finder/features/history/presentation/pages/history_page.dart';
@@ -46,6 +47,7 @@ GoRouter createAppRouter({
       path: state.uri.path,
       session: sessionCubit.state,
       isPhoneEdit: state.uri.queryParameters['mode'] == 'phone',
+      isSignUp: state.uri.queryParameters['flow'] == 'signup',
     ),
     routes: [
       GoRoute(
@@ -83,14 +85,23 @@ GoRouter createAppRouter({
           if (rawEmail.isEmpty) {
             return EmailLoginPage(initialEmail: rawEmail);
           }
-          return OtpVerificationPage(email: rawEmail);
+          return OtpVerificationPage(
+            email: rawEmail,
+            isSignUp: state.uri.queryParameters['flow'] == 'signup',
+          );
         },
+      ),
+      GoRoute(
+        name: AppRoutes.passwordResetName,
+        path: AppRoutes.passwordResetPath,
+        builder: (context, state) => const PasswordResetPage(),
       ),
       GoRoute(
         name: AppRoutes.completeProfileName,
         path: AppRoutes.completeProfilePath,
         builder: (context, state) => CompleteProfilePage(
           isPhoneEdit: state.uri.queryParameters['mode'] == 'phone',
+          requiresPassword: state.uri.queryParameters['mode'] == 'signup',
         ),
       ),
       StatefulShellRoute.indexedStack(

@@ -3,6 +3,7 @@ import 'package:blood_donor_finder/core/usecase/usecase.dart';
 import 'package:blood_donor_finder/features/auth/domain/entities/profile.dart';
 import 'package:blood_donor_finder/features/auth/domain/usecases/get_my_profile.dart';
 import 'package:blood_donor_finder/features/auth/domain/usecases/save_my_profile.dart';
+import 'package:blood_donor_finder/features/auth/domain/usecases/update_password.dart';
 import 'package:blood_donor_finder/features/auth/domain/validators/auth_validators.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,6 +20,8 @@ class ProfileCompletionState extends Equatable {
     this.phoneLocal = '',
     this.fullNameErrorCode,
     this.phoneLocalErrorCode,
+    this.passwordErrorCode,
+    this.confirmPasswordErrorCode,
     this.failureCode,
     this.profile,
   });
@@ -28,6 +31,8 @@ class ProfileCompletionState extends Equatable {
   final String phoneLocal;
   final String? fullNameErrorCode;
   final String? phoneLocalErrorCode;
+  final String? passwordErrorCode;
+  final String? confirmPasswordErrorCode;
   final String? failureCode;
   final Profile? profile;
 
@@ -43,6 +48,8 @@ class ProfileCompletionState extends Equatable {
     phoneLocal,
     fullNameErrorCode,
     phoneLocalErrorCode,
+    passwordErrorCode,
+    confirmPasswordErrorCode,
     failureCode,
     profile,
   ];
@@ -51,11 +58,15 @@ class ProfileCompletionState extends Equatable {
 /// Loads the existing profile and saves the completed name/phone fields.
 @injectable
 class ProfileCompletionCubit extends Cubit<ProfileCompletionState> {
-  ProfileCompletionCubit(this._getMyProfile, this._saveMyProfile)
-    : super(const ProfileCompletionState());
+  ProfileCompletionCubit(
+    this._getMyProfile,
+    this._saveMyProfile,
+    this._updatePassword,
+  ) : super(const ProfileCompletionState());
 
   final GetMyProfile _getMyProfile;
   final SaveMyProfile _saveMyProfile;
+  final UpdatePassword _updatePassword;
 
   /// Loads the current profile to prefill fields and show loading/error states.
   Future<void> load() async {
@@ -97,6 +108,9 @@ class ProfileCompletionCubit extends Cubit<ProfileCompletionState> {
   Future<void> save({
     required String fullNameInput,
     required String phoneInput,
+    String passwordInput = '',
+    String confirmationInput = '',
+    bool setPassword = false,
   }) async {
     if (state.isSaving) {
       return;
@@ -105,8 +119,20 @@ class ProfileCompletionCubit extends Cubit<ProfileCompletionState> {
     final phoneLocal = phoneInput.trim();
     final nameError = AuthValidators.validateFullName(fullName);
     final phoneError = AuthValidators.validateLocalPhone(phoneLocal);
+    final passwordError = setPassword
+        ? AuthValidators.validatePassword(passwordInput)
+        : null;
+    final confirmationError = setPassword
+        ? AuthValidators.validatePasswordConfirmation(
+            passwordInput,
+            confirmationInput,
+          )
+        : null;
 
-    if (nameError != null || phoneError != null) {
+    if (nameError != null ||
+        phoneError != null ||
+        passwordError != null ||
+        confirmationError != null) {
       emit(
         ProfileCompletionState(
           status: ProfileCompletionStatus.ready,
@@ -114,6 +140,8 @@ class ProfileCompletionCubit extends Cubit<ProfileCompletionState> {
           phoneLocal: phoneLocal,
           fullNameErrorCode: nameError,
           phoneLocalErrorCode: phoneError,
+          passwordErrorCode: passwordError,
+          confirmPasswordErrorCode: confirmationError,
           profile: state.profile,
         ),
       );
@@ -128,6 +156,31 @@ class ProfileCompletionCubit extends Cubit<ProfileCompletionState> {
         profile: state.profile,
       ),
     );
+
+    if (setPassword) {
+      final passwordResult = await _updatePassword(
+        UpdatePasswordParams(password: passwordInput),
+      );
+      if (isClosed) {
+        return;
+      }
+      final passwordFailure = passwordResult.fold(
+        (failure) => errorCodeOf(failure),
+        (_) => null,
+      );
+      if (passwordFailure != null) {
+        emit(
+          ProfileCompletionState(
+            status: ProfileCompletionStatus.ready,
+            fullName: fullName,
+            phoneLocal: phoneLocal,
+            failureCode: passwordFailure,
+            profile: state.profile,
+          ),
+        );
+        return;
+      }
+    }
 
     final result = await _saveMyProfile(
       SaveMyProfileParams(
@@ -166,6 +219,8 @@ class ProfileCompletionCubit extends Cubit<ProfileCompletionState> {
     }
     if (state.fullNameErrorCode == null &&
         state.phoneLocalErrorCode == null &&
+        state.passwordErrorCode == null &&
+        state.confirmPasswordErrorCode == null &&
         state.failureCode == null) {
       return;
     }

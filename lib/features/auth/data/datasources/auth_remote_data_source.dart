@@ -7,12 +7,19 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Remote authentication operations.
 abstract interface class AuthRemoteDataSource {
-  Future<void> sendEmailOtp(String email);
+  Future<void> sendEmailOtp(String email, {required bool shouldCreateUser});
 
   Future<AppUser> verifyEmailOtp({
     required String email,
     required String token,
   });
+
+  Future<AppUser> signInWithPassword({
+    required String email,
+    required String password,
+  });
+
+  Future<void> updatePassword(String password);
 
   Future<void> signOut();
 
@@ -22,7 +29,10 @@ abstract interface class AuthRemoteDataSource {
 }
 
 /// Maps Supabase auth errors to typed app exceptions with error codes.
-app_exceptions.AppException mapSupabaseAuthException(AuthException exception) {
+app_exceptions.AppException mapSupabaseAuthException(
+  AuthException exception, {
+  bool isPasswordSignIn = false,
+}) {
   final code = exception.code?.trim().toLowerCase() ?? '';
   final status = exception.statusCode?.trim();
   final message = exception.message.toLowerCase();
@@ -66,13 +76,26 @@ app_exceptions.AppException mapSupabaseAuthException(AuthException exception) {
   }
 
   if (code == 'invalid_otp' ||
-      code == 'invalid_credentials' ||
+      (!isPasswordSignIn && code == 'invalid_credentials') ||
       code == 'otp_disabled' ||
       message.contains('invalid otp') ||
       message.contains('incorrect')) {
     return app_exceptions.AuthException(
       exception.message,
       BackendErrorCode.otpInvalid,
+    );
+  }
+
+  if (code == 'invalid_credentials' && isPasswordSignIn) {
+    return app_exceptions.AuthException(
+      exception.message,
+      BackendErrorCode.invalidCredentials,
+    );
+  }
+  if (code == 'weak_password' || code == 'password_too_short') {
+    return app_exceptions.AuthException(
+      exception.message,
+      BackendErrorCode.passwordTooShort,
     );
   }
 
@@ -105,15 +128,60 @@ class SupabaseAuthRemoteDataSource implements AuthRemoteDataSource {
   final SupabaseClient _client;
 
   @override
-  Future<void> sendEmailOtp(String email) async {
+  Future<void> sendEmailOtp(
+    String email, {
+    required bool shouldCreateUser,
+  }) async {
     try {
-      await _client.auth.signInWithOtp(email: email, shouldCreateUser: true);
+      await _client.auth.signInWithOtp(
+        email: email,
+        shouldCreateUser: shouldCreateUser,
+      );
     } on AuthException catch (e) {
       throw mapSupabaseAuthException(e);
     } catch (_) {
       throw const app_exceptions.AuthException(
         'Could not send the verification code',
       );
+    }
+  }
+
+  @override
+  Future<AppUser> signInWithPassword({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final response = await _client.auth.signInWithPassword(
+        email: email,
+        password: password,
+      );
+      final user = _mapUser(response.user ?? _client.auth.currentUser);
+      if (user == null) {
+        throw const app_exceptions.AuthException(
+          'Could not read the signed-in user',
+        );
+      }
+      return user;
+    } on AuthException catch (e) {
+      throw mapSupabaseAuthException(e, isPasswordSignIn: true);
+    } on app_exceptions.AppException {
+      rethrow;
+    } catch (_) {
+      throw const app_exceptions.AuthException('Could not sign in');
+    }
+  }
+
+  @override
+  Future<void> updatePassword(String password) async {
+    try {
+      await _client.auth.updateUser(UserAttributes(password: password));
+    } on AuthException catch (e) {
+      throw mapSupabaseAuthException(e);
+    } on app_exceptions.AppException {
+      rethrow;
+    } catch (_) {
+      throw const app_exceptions.AuthException('Could not update password');
     }
   }
 

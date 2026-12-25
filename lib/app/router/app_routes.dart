@@ -17,6 +17,9 @@ abstract final class AppRoutes {
   static const String otpName = 'otp';
   static const String otpPath = '/login/otp';
 
+  static const String passwordResetName = 'passwordReset';
+  static const String passwordResetPath = '/password-reset';
+
   static const String completeProfileName = 'completeProfile';
   static const String completeProfilePath = '/complete-profile';
 

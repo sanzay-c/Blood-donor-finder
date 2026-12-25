@@ -5,6 +5,7 @@ import 'package:blood_donor_finder/core/l10n/l10n_extension.dart';
 import 'package:blood_donor_finder/features/auth/domain/validators/auth_validators.dart';
 import 'package:blood_donor_finder/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:blood_donor_finder/features/auth/presentation/bloc/login_notice_cubit.dart';
+import 'package:blood_donor_finder/features/auth/presentation/bloc/session_cubit.dart';
 import 'package:blood_donor_finder/features/auth/presentation/widgets/auth_card.dart';
 import 'package:blood_donor_finder/features/auth/presentation/widgets/auth_error_banner.dart';
 import 'package:blood_donor_finder/features/auth/presentation/widgets/auth_header.dart';
@@ -46,7 +47,9 @@ class _EmailLoginView extends StatefulWidget {
 
 class _EmailLoginViewState extends State<_EmailLoginView> {
   late final TextEditingController _emailController;
+  final TextEditingController _passwordController = TextEditingController();
   bool _navigated = false;
+  bool _isSignUp = false;
 
   @override
   void initState() {
@@ -57,6 +60,7 @@ class _EmailLoginViewState extends State<_EmailLoginView> {
   @override
   void dispose() {
     _emailController.dispose();
+    _passwordController.dispose();
     super.dispose();
   }
 
@@ -66,7 +70,18 @@ class _EmailLoginViewState extends State<_EmailLoginView> {
 
   void _send() {
     FocusScope.of(context).unfocus();
-    context.read<AuthCubit>().sendCode(_emailController.text);
+    context.read<AuthCubit>().sendCode(
+      _emailController.text,
+      shouldCreateUser: true,
+    );
+  }
+
+  void _signIn() {
+    FocusScope.of(context).unfocus();
+    context.read<AuthCubit>().signInWithPassword(
+      rawEmail: _emailController.text,
+      password: _passwordController.text,
+    );
   }
 
   void _navigateToOtp() {
@@ -75,7 +90,10 @@ class _EmailLoginViewState extends State<_EmailLoginView> {
     }
     _navigated = true;
     final email = AuthValidators.normalizeEmail(_emailController.text);
-    context.goNamed(AppRoutes.otpName, queryParameters: {'email': email});
+    context.goNamed(
+      AppRoutes.otpName,
+      queryParameters: {'email': email, 'flow': 'signup'},
+    );
   }
 
   @override
@@ -88,10 +106,15 @@ class _EmailLoginViewState extends State<_EmailLoginView> {
       listener: (context, state) {
         if (state is AuthCodeSent) {
           _navigateToOtp();
+        } else if (state is AuthVerified) {
+          context.read<SessionCubit>().handleSignedIn(state.user);
         }
       },
       builder: (context, state) {
-        final isLoading = state is AuthSendingCode;
+        final isLoading =
+            state is AuthSendingCode ||
+            state is AuthVerifying ||
+            state is AuthUpdatingPassword;
         final error = state is AuthError
             ? ErrorCodeMapper.map(state.code, l10n)
             : null;
@@ -138,8 +161,7 @@ class _EmailLoginViewState extends State<_EmailLoginView> {
                                 return Padding(
                                   padding: EdgeInsets.only(top: 12.h),
                                   child: _AccountDeletedBanner(
-                                    message:
-                                        l10n.accountDeletedLoginNotice,
+                                    message: l10n.accountDeletedLoginNotice,
                                   ),
                                 );
                               },
@@ -151,12 +173,16 @@ class _EmailLoginViewState extends State<_EmailLoginView> {
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   Text(
-                                    l10n.emailLoginTitle,
+                                    _isSignUp
+                                        ? l10n.authSignUpTitle
+                                        : l10n.emailLoginTitle,
                                     style: theme.textTheme.headlineLarge,
                                   ),
                                   SizedBox(height: 4.h),
                                   Text(
-                                    l10n.emailLoginSubtitle,
+                                    _isSignUp
+                                        ? l10n.authSignUpSubtitle
+                                        : l10n.authPasswordLoginSubtitle,
                                     style: theme.textTheme.bodyMedium?.copyWith(
                                       color: colors.onSurfaceVariant,
                                     ),
@@ -206,6 +232,49 @@ class _EmailLoginViewState extends State<_EmailLoginView> {
                                                 ),
                                           ),
                                         ),
+                                        if (!_isSignUp) ...[
+                                          SizedBox(height: 16.h),
+                                          TextField(
+                                            controller: _passwordController,
+                                            enabled: !isLoading,
+                                            obscureText: true,
+                                            textInputAction:
+                                                TextInputAction.done,
+                                            autofillHints: const [
+                                              AutofillHints.password,
+                                            ],
+                                            onChanged: (_) => context
+                                                .read<AuthCubit>()
+                                                .resetError(),
+                                            onSubmitted: (_) {
+                                              if (!isLoading) {
+                                                _signIn();
+                                              }
+                                            },
+                                            decoration: InputDecoration(
+                                              labelText: l10n.authPasswordLabel,
+                                              hintText: l10n.authPasswordHint,
+                                              prefixIcon: Icon(
+                                                Icons.lock_outline_rounded,
+                                                size: 20.r,
+                                              ),
+                                            ),
+                                          ),
+                                          Align(
+                                            alignment: Alignment.centerRight,
+                                            child: TextButton(
+                                              onPressed: isLoading
+                                                  ? null
+                                                  : () => context.go(
+                                                      AppRoutes
+                                                          .passwordResetPath,
+                                                    ),
+                                              child: Text(
+                                                l10n.authForgotPassword,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                         if (generalError != null) ...[
                                           SizedBox(height: 12.h),
                                           AuthErrorBanner(
@@ -224,10 +293,31 @@ class _EmailLoginViewState extends State<_EmailLoginView> {
                             ),
                             SizedBox(height: 24.h),
                             AuthPrimaryButton(
-                              label: l10n.sendCode,
-                              icon: Icons.login_rounded,
+                              label: _isSignUp
+                                  ? l10n.sendCode
+                                  : l10n.authSignIn,
+                              icon: _isSignUp
+                                  ? Icons.mail_outline_rounded
+                                  : Icons.login_rounded,
                               isLoading: isLoading,
-                              onPressed: _send,
+                              onPressed: _isSignUp ? _send : _signIn,
+                            ),
+                            SizedBox(height: 8.h),
+                            TextButton(
+                              onPressed: isLoading
+                                  ? null
+                                  : () {
+                                      setState(() {
+                                        _isSignUp = !_isSignUp;
+                                      });
+                                      context.read<AuthCubit>().resetError();
+                                    },
+                              child: Text(
+                                _isSignUp
+                                    ? l10n.authAlreadyHaveAccount
+                                    : l10n.authCreateAccount,
+                                textAlign: TextAlign.center,
+                              ),
                             ),
                           ],
                         ),

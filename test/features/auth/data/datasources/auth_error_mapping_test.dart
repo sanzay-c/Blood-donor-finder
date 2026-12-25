@@ -91,6 +91,25 @@ void main() {
       }
     });
 
+    test('maps invalid password credentials to invalid_credentials', () {
+      final mapped = mapSupabaseAuthException(
+        const AuthException(
+          'Invalid login credentials',
+          code: 'invalid_credentials',
+        ),
+        isPasswordSignIn: true,
+      );
+
+      expect(
+        mapped,
+        isA<app_exceptions.AuthException>().having(
+          (exception) => exception.code,
+          'code',
+          BackendErrorCode.invalidCredentials,
+        ),
+      );
+    });
+
     test('maps an incorrect-code message to otp_invalid', () {
       final mapped = mapSupabaseAuthException(
         const AuthException('The code is incorrect'),

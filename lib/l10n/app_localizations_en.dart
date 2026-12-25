@@ -120,6 +120,71 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter your email and we\'ll send you a 6-digit verification code.';
 
   @override
+  String get authPasswordLoginSubtitle =>
+      'Sign in using the email and password you set up.';
+
+  @override
+  String get authSignIn => 'Sign in';
+
+  @override
+  String get authSignUpTitle => 'Create your account';
+
+  @override
+  String get authSignUpSubtitle =>
+      'Verify your email, then add your name, phone number, and password.';
+
+  @override
+  String get authCreateAccount => 'New here? Create an account';
+
+  @override
+  String get authAlreadyHaveAccount => 'Already have an account? Sign in';
+
+  @override
+  String get authPasswordLabel => 'Password';
+
+  @override
+  String get authPasswordHint => 'At least 8 characters';
+
+  @override
+  String get authConfirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get authConfirmPasswordHint => 'Enter the password again';
+
+  @override
+  String get authForgotPassword => 'Forgot or need to set your password?';
+
+  @override
+  String get authSetPassword => 'Set password';
+
+  @override
+  String get authPasswordUpdated => 'Your password has been updated.';
+
+  @override
+  String get authResetEmailSubtitle =>
+      'Enter your account email. We\'ll send a code to verify it and let you set a password.';
+
+  @override
+  String get authResetCodeSubtitle =>
+      'Enter the 6-digit code sent to your email.';
+
+  @override
+  String get authResetPasswordSubtitle =>
+      'Choose a new password for your account.';
+
+  @override
+  String get authPasswordRequired => 'Enter a password.';
+
+  @override
+  String get authPasswordTooShort => 'Password must be at least 8 characters.';
+
+  @override
+  String get authPasswordMismatch => 'Passwords do not match.';
+
+  @override
+  String get authInvalidCredentials => 'Email or password is incorrect.';
+
+  @override
   String get emailLabel => 'Email address';
 
   @override

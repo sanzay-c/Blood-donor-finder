@@ -6,6 +6,7 @@ abstract final class AuthValidators {
   static const int localPhoneLength = 10;
   static const int fullNameMinLength = 2;
   static const int fullNameMaxLength = 60;
+  static const int passwordMinLength = 8;
 
   static const String phonePrefix = '+977';
 
@@ -27,6 +28,25 @@ abstract final class AuthValidators {
     return _otpRegex.hasMatch(input.trim())
         ? null
         : BackendErrorCode.otpInvalid;
+  }
+
+  static String? validatePassword(String input) {
+    if (input.isEmpty) {
+      return BackendErrorCode.passwordRequired;
+    }
+    return input.length >= passwordMinLength
+        ? null
+        : BackendErrorCode.passwordTooShort;
+  }
+
+  static String? validatePasswordConfirmation(
+    String password,
+    String confirmation,
+  ) {
+    if (confirmation.isEmpty) {
+      return BackendErrorCode.passwordRequired;
+    }
+    return password == confirmation ? null : BackendErrorCode.passwordMismatch;
   }
 
   /// Returns [BackendErrorCode.nameRequired] or `null` when non-empty.

@@ -51,6 +51,10 @@ abstract final class BackendErrorCode {
   static const String notFound = 'not_found';
   static const String mfaRequired = 'mfa_required';
   static const String reasonRequired = 'reason_required';
+  static const String passwordRequired = 'password_required';
+  static const String passwordTooShort = 'password_too_short';
+  static const String passwordMismatch = 'password_mismatch';
+  static const String invalidCredentials = 'invalid_credentials';
   static const String serverError = 'server_error';
 
   static const List<String> all = [
@@ -102,6 +106,10 @@ abstract final class BackendErrorCode {
     notFound,
     mfaRequired,
     reasonRequired,
+    passwordRequired,
+    passwordTooShort,
+    passwordMismatch,
+    invalidCredentials,
   ];
 }
 
@@ -162,6 +170,10 @@ abstract final class ErrorCodeMapper {
       BackendErrorCode.notFound => l10n.adminErrorNotFound,
       BackendErrorCode.mfaRequired => l10n.adminErrorMfaRequired,
       BackendErrorCode.reasonRequired => l10n.adminErrorReasonRequired,
+      BackendErrorCode.passwordRequired => l10n.authPasswordRequired,
+      BackendErrorCode.passwordTooShort => l10n.authPasswordTooShort,
+      BackendErrorCode.passwordMismatch => l10n.authPasswordMismatch,
+      BackendErrorCode.invalidCredentials => l10n.authInvalidCredentials,
       BackendErrorCode.serverError => l10n.errorUnknown,
       _ => l10n.errorUnknown,
     };

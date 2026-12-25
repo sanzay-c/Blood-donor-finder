@@ -5,6 +5,8 @@ import 'package:blood_donor_finder/core/error/error_code_mapper.dart';
 import 'package:blood_donor_finder/core/error/failures.dart';
 import 'package:blood_donor_finder/features/auth/domain/entities/app_user.dart';
 import 'package:blood_donor_finder/features/auth/domain/usecases/send_email_otp.dart';
+import 'package:blood_donor_finder/features/auth/domain/usecases/sign_in_with_password.dart';
+import 'package:blood_donor_finder/features/auth/domain/usecases/update_password.dart';
 import 'package:blood_donor_finder/features/auth/domain/usecases/verify_email_otp.dart';
 import 'package:blood_donor_finder/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,23 +17,40 @@ class MockSendEmailOtp extends Mock implements SendEmailOtp {}
 
 class MockVerifyEmailOtp extends Mock implements VerifyEmailOtp {}
 
+class MockSignInWithPassword extends Mock implements SignInWithPassword {}
+
+class MockUpdatePassword extends Mock implements UpdatePassword {}
+
 void main() {
   late MockSendEmailOtp sendEmailOtp;
   late MockVerifyEmailOtp verifyEmailOtp;
+  late MockSignInWithPassword signInWithPassword;
+  late MockUpdatePassword updatePassword;
 
   const user = AppUser(id: 'user-1', email: 'donor@example.com');
 
   setUpAll(() {
     registerFallbackValue(const SendEmailOtpParams(email: ''));
     registerFallbackValue(const VerifyEmailOtpParams(email: '', token: ''));
+    registerFallbackValue(
+      const SignInWithPasswordParams(email: '', password: ''),
+    );
+    registerFallbackValue(const UpdatePasswordParams(password: ''));
   });
 
   setUp(() {
     sendEmailOtp = MockSendEmailOtp();
     verifyEmailOtp = MockVerifyEmailOtp();
+    signInWithPassword = MockSignInWithPassword();
+    updatePassword = MockUpdatePassword();
   });
 
-  AuthCubit buildCubit() => AuthCubit(sendEmailOtp, verifyEmailOtp);
+  AuthCubit buildCubit() => AuthCubit(
+    sendEmailOtp,
+    verifyEmailOtp,
+    signInWithPassword,
+    updatePassword,
+  );
 
   group('sendCode', () {
     blocTest<AuthCubit, AuthState>(
@@ -166,6 +185,73 @@ void main() {
 
       await subscription.cancel();
       await cubit.close();
+    });
+
+    group('signInWithPassword', () {
+      blocTest<AuthCubit, AuthState>(
+        'emits verified after successful password login',
+        setUp: () {
+          when(
+            () => signInWithPassword(any()),
+          ).thenAnswer((_) async => const Right(user));
+        },
+        build: buildCubit,
+        act: (cubit) => cubit.signInWithPassword(
+          rawEmail: ' Donor@Example.COM ',
+          password: 'securepass1',
+        ),
+        expect: () => const [AuthVerifying(), AuthVerified(user)],
+        verify: (_) {
+          final params =
+              verify(() => signInWithPassword(captureAny())).captured.single
+                  as SignInWithPasswordParams;
+          expect(params.email, 'donor@example.com');
+          expect(params.password, 'securepass1');
+        },
+      );
+
+      blocTest<AuthCubit, AuthState>(
+        'validates password before calling the sign-in use case',
+        build: buildCubit,
+        act: (cubit) => cubit.signInWithPassword(
+          rawEmail: 'donor@example.com',
+          password: 'short',
+        ),
+        expect: () => const [AuthError(BackendErrorCode.passwordTooShort)],
+        verify: (_) {
+          verifyNever(() => signInWithPassword(any()));
+        },
+      );
+    });
+
+    group('setPassword', () {
+      blocTest<AuthCubit, AuthState>(
+        'rejects mismatched confirmation without calling update',
+        build: buildCubit,
+        act: (cubit) => cubit.setPassword(
+          password: 'securepass1',
+          confirmation: 'securepass2',
+        ),
+        expect: () => const [AuthError(BackendErrorCode.passwordMismatch)],
+        verify: (_) {
+          verifyNever(() => updatePassword(any()));
+        },
+      );
+
+      blocTest<AuthCubit, AuthState>(
+        'updates the password after validation',
+        setUp: () {
+          when(
+            () => updatePassword(any()),
+          ).thenAnswer((_) async => const Right(unit));
+        },
+        build: buildCubit,
+        act: (cubit) => cubit.setPassword(
+          password: 'securepass1',
+          confirmation: 'securepass1',
+        ),
+        expect: () => const [AuthUpdatingPassword(), AuthPasswordUpdated()],
+      );
     });
   });
 

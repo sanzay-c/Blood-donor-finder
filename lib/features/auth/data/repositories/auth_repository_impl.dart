@@ -14,8 +14,28 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _remote;
 
   @override
-  Future<Either<Failure, Unit>> sendEmailOtp(String email) {
-    return _runUnit(() => _remote.sendEmailOtp(email));
+  Future<Either<Failure, Unit>> sendEmailOtp(
+    String email, {
+    bool shouldCreateUser = true,
+  }) {
+    return _runUnit(
+      () => _remote.sendEmailOtp(email, shouldCreateUser: shouldCreateUser),
+    );
+  }
+
+  @override
+  Future<Either<Failure, AppUser>> signInWithPassword({
+    required String email,
+    required String password,
+  }) {
+    return _run(
+      () => _remote.signInWithPassword(email: email, password: password),
+    );
+  }
+
+  @override
+  Future<Either<Failure, Unit>> updatePassword(String password) {
+    return _runUnit(() => _remote.updatePassword(password));
   }
 
   @override

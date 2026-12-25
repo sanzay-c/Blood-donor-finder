@@ -190,6 +190,17 @@ void main() {
         );
       }
     });
+
+    test('preserves signup mode when OTP verification authenticates', () {
+      expect(
+        AuthRouteGuard.redirect(
+          path: AppRoutes.otpPath,
+          session: session,
+          isSignUp: true,
+        ),
+        '${AppRoutes.completeProfilePath}?mode=signup',
+      );
+    });
   });
 
   group('authenticated with complete profile', () {

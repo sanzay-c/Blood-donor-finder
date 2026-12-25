@@ -5,6 +5,7 @@ import 'package:blood_donor_finder/core/usecase/usecase.dart';
 import 'package:blood_donor_finder/features/auth/domain/entities/profile.dart';
 import 'package:blood_donor_finder/features/auth/domain/usecases/get_my_profile.dart';
 import 'package:blood_donor_finder/features/auth/domain/usecases/save_my_profile.dart';
+import 'package:blood_donor_finder/features/auth/domain/usecases/update_password.dart';
 import 'package:blood_donor_finder/features/auth/presentation/bloc/profile_completion_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
@@ -14,9 +15,12 @@ class MockGetMyProfile extends Mock implements GetMyProfile {}
 
 class MockSaveMyProfile extends Mock implements SaveMyProfile {}
 
+class MockUpdatePassword extends Mock implements UpdatePassword {}
+
 void main() {
   late MockGetMyProfile getMyProfile;
   late MockSaveMyProfile saveMyProfile;
+  late MockUpdatePassword updatePassword;
 
   const existingProfile = Profile(
     id: 'user-1',
@@ -34,15 +38,17 @@ void main() {
   setUpAll(() {
     registerFallbackValue(const NoParams());
     registerFallbackValue(const SaveMyProfileParams(fullName: '', phone: ''));
+    registerFallbackValue(const UpdatePasswordParams(password: ''));
   });
 
   setUp(() {
     getMyProfile = MockGetMyProfile();
     saveMyProfile = MockSaveMyProfile();
+    updatePassword = MockUpdatePassword();
   });
 
   ProfileCompletionCubit buildCubit() =>
-      ProfileCompletionCubit(getMyProfile, saveMyProfile);
+      ProfileCompletionCubit(getMyProfile, saveMyProfile, updatePassword);
 
   group('load', () {
     blocTest<ProfileCompletionCubit, ProfileCompletionState>(
@@ -111,6 +117,30 @@ void main() {
   });
 
   group('save', () {
+    blocTest<ProfileCompletionCubit, ProfileCompletionState>(
+      'requires a valid password when completing signup',
+      build: buildCubit,
+      act: (cubit) => cubit.save(
+        fullNameInput: 'Asha Rai',
+        phoneInput: '9812345678',
+        passwordInput: 'short',
+        confirmationInput: 'short',
+        setPassword: true,
+      ),
+      expect: () => const [
+        ProfileCompletionState(
+          status: ProfileCompletionStatus.ready,
+          fullName: 'Asha Rai',
+          phoneLocal: '9812345678',
+          passwordErrorCode: BackendErrorCode.passwordTooShort,
+        ),
+      ],
+      verify: (_) {
+        verifyNever(() => updatePassword(any()));
+        verifyNever(() => saveMyProfile(any()));
+      },
+    );
+
     blocTest<ProfileCompletionCubit, ProfileCompletionState>(
       'validates empty name and malformed phone without saving',
       build: buildCubit,

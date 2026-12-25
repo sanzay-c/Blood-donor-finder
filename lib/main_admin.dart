@@ -18,13 +18,16 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await getIt.reset(dispose: false);
 
   const appEnvironment = String.fromEnvironment('APP_ENV', defaultValue: 'dev');
   final flavor = appEnvironment.toLowerCase() == 'prod'
       ? Flavor.prod
       : Flavor.dev;
   final env = await AppEnv.load(flavor);
-  getIt.registerSingleton<AppEnv>(env);
+  if (!getIt.isRegistered<AppEnv>()) {
+    getIt.registerSingleton<AppEnv>(env);
+  }
 
   await Supabase.initialize(
     url: env.supabaseUrl,

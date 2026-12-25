@@ -23,18 +23,23 @@ void main() {
   group('sendEmailOtp', () {
     test('returns unit on success', () async {
       when(
-        () => remote.sendEmailOtp('donor@example.com'),
+        () => remote.sendEmailOtp('donor@example.com', shouldCreateUser: true),
       ).thenAnswer((_) async {});
 
       final result = await repository.sendEmailOtp('donor@example.com');
 
       expect(result.isRight(), isTrue);
-      verify(() => remote.sendEmailOtp('donor@example.com')).called(1);
+      verify(
+        () => remote.sendEmailOtp('donor@example.com', shouldCreateUser: true),
+      ).called(1);
     });
 
     test('maps NetworkException to NetworkFailure', () async {
       when(
-        () => remote.sendEmailOtp(any()),
+        () => remote.sendEmailOtp(
+          any(),
+          shouldCreateUser: any(named: 'shouldCreateUser'),
+        ),
       ).thenThrow(const NetworkException('offline'));
 
       final result = await repository.sendEmailOtp('donor@example.com');
@@ -44,7 +49,10 @@ void main() {
 
     test('maps AuthException to AuthFailure with code', () async {
       when(
-        () => remote.sendEmailOtp(any()),
+        () => remote.sendEmailOtp(
+          any(),
+          shouldCreateUser: any(named: 'shouldCreateUser'),
+        ),
       ).thenThrow(const AuthException('rate limited', 'too_many_requests'));
 
       final result = await repository.sendEmailOtp('donor@example.com');
@@ -59,7 +67,10 @@ void main() {
 
     test('maps ValidationException to ValidationFailure', () async {
       when(
-        () => remote.sendEmailOtp(any()),
+        () => remote.sendEmailOtp(
+          any(),
+          shouldCreateUser: any(named: 'shouldCreateUser'),
+        ),
       ).thenThrow(const ValidationException('invalid email'));
 
       final result = await repository.sendEmailOtp('donor@example.com');
@@ -72,7 +83,10 @@ void main() {
 
     test('maps ServerException to ServerFailure with code', () async {
       when(
-        () => remote.sendEmailOtp(any()),
+        () => remote.sendEmailOtp(
+          any(),
+          shouldCreateUser: any(named: 'shouldCreateUser'),
+        ),
       ).thenThrow(const ServerException(code: 'phone_taken', message: 'taken'));
 
       final result = await repository.sendEmailOtp('donor@example.com');
@@ -87,7 +101,10 @@ void main() {
 
     test('maps CacheException to UnknownFailure', () async {
       when(
-        () => remote.sendEmailOtp(any()),
+        () => remote.sendEmailOtp(
+          any(),
+          shouldCreateUser: any(named: 'shouldCreateUser'),
+        ),
       ).thenThrow(const CacheException('cache error'));
 
       final result = await repository.sendEmailOtp('donor@example.com');
@@ -100,7 +117,12 @@ void main() {
     });
 
     test('maps unexpected exceptions to UnknownFailure', () async {
-      when(() => remote.sendEmailOtp(any())).thenThrow(Exception('boom'));
+      when(
+        () => remote.sendEmailOtp(
+          any(),
+          shouldCreateUser: any(named: 'shouldCreateUser'),
+        ),
+      ).thenThrow(Exception('boom'));
 
       final result = await repository.sendEmailOtp('donor@example.com');
 

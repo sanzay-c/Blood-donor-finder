@@ -11,7 +11,6 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:blood_donor_finder/app/di/register_module.dart' as _i4;
-import 'package:blood_donor_finder/core/config/app_env.dart' as _i855;
 import 'package:blood_donor_finder/core/events/request_refresh_signal.dart'
     as _i1035;
 import 'package:blood_donor_finder/core/l10n/locale_cubit.dart' as _i461;
@@ -36,8 +35,12 @@ import 'package:blood_donor_finder/features/auth/domain/usecases/save_my_profile
     as _i127;
 import 'package:blood_donor_finder/features/auth/domain/usecases/send_email_otp.dart'
     as _i180;
+import 'package:blood_donor_finder/features/auth/domain/usecases/sign_in_with_password.dart'
+    as _i417;
 import 'package:blood_donor_finder/features/auth/domain/usecases/sign_out.dart'
     as _i1062;
+import 'package:blood_donor_finder/features/auth/domain/usecases/update_password.dart'
+    as _i298;
 import 'package:blood_donor_finder/features/auth/domain/usecases/verify_email_otp.dart'
     as _i719;
 import 'package:blood_donor_finder/features/auth/domain/usecases/watch_auth_state.dart'
@@ -354,7 +357,6 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.lazySingleton<_i454.SupabaseClient>(() => registerModule.supabaseClient);
-    gh.lazySingleton<_i855.AppEnv>(() => registerModule.appEnv);
     gh.lazySingleton<_i1035.RequestRefreshSignal>(
       () => _i1035.RequestRefreshSignal(),
     );
@@ -405,6 +407,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i460.SharedPreferences>(),
       ),
     );
+    gh.lazySingleton<_i551.AppInfoDataSource>(
+      () => const _i551.PlatformAppInfoDataSource(),
+    );
     gh.lazySingleton<_i737.AccountDeletedNoticeLocalDataSource>(
       () => _i737.SharedPreferencesAccountDeletedNoticeLocalDataSource(
         gh<_i460.SharedPreferences>(),
@@ -439,6 +444,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i156.HistoryRemoteDataSource>(
       () => _i156.SupabaseHistoryRemoteDataSource(gh<_i454.SupabaseClient>()),
     );
+    gh.lazySingleton<_i306.AppInfoRepository>(
+      () => _i551.AppInfoRepositoryImpl(gh<_i551.AppInfoDataSource>()),
+    );
     gh.lazySingleton<_i1038.ProfileRemoteDataSource>(
       () => _i1038.SupabaseProfileRemoteDataSource(gh<_i454.SupabaseClient>()),
     );
@@ -458,8 +466,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i454.SupabaseClient>(),
       ),
     );
-    gh.lazySingleton<_i551.AppInfoDataSource>(
-      () => _i551.PlatformAppInfoDataSource(gh<_i855.AppEnv>()),
+    gh.factory<_i53.GetAppInfo>(
+      () => _i53.GetAppInfo(gh<_i306.AppInfoRepository>()),
     );
     gh.lazySingleton<_i912.SafetyRemoteDataSource>(
       () => _i912.SupabaseSafetyRemoteDataSource(gh<_i454.SupabaseClient>()),
@@ -607,9 +615,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i301.ProfileRepository>(),
       ),
     );
-    gh.lazySingleton<_i306.AppInfoRepository>(
-      () => _i551.AppInfoRepositoryImpl(gh<_i551.AppInfoDataSource>()),
-    );
     gh.factory<_i239.CreateRequestCubit>(
       () => _i239.CreateRequestCubit(
         gh<_i632.ValidateRequestDraft>(),
@@ -668,9 +673,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i285.WithdrawAcceptance>(
       () => _i285.WithdrawAcceptance(gh<_i465.IncomingRepository>()),
-    );
-    gh.factory<_i53.GetAppInfo>(
-      () => _i53.GetAppInfo(gh<_i306.AppInfoRepository>()),
     );
     gh.factory<_i831.GetMyDonorProfile>(
       () => _i831.GetMyDonorProfile(gh<_i815.DonorProfileRepository>()),
@@ -878,12 +880,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1035.RequestRefreshSignal>(),
       ),
     );
-    gh.factory<_i544.ProfileCompletionCubit>(
-      () => _i544.ProfileCompletionCubit(
-        gh<_i91.GetMyProfile>(),
-        gh<_i127.SaveMyProfile>(),
-      ),
-    );
     gh.factory<_i698.IncomingListCubit>(
       () => _i698.IncomingListCubit(gh<_i293.ListIncomingRequests>()),
     );
@@ -893,8 +889,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i180.SendEmailOtp>(
       () => _i180.SendEmailOtp(gh<_i948.AuthRepository>()),
     );
+    gh.factory<_i417.SignInWithPassword>(
+      () => _i417.SignInWithPassword(gh<_i948.AuthRepository>()),
+    );
     gh.factory<_i1062.SignOut>(
       () => _i1062.SignOut(gh<_i948.AuthRepository>()),
+    );
+    gh.factory<_i298.UpdatePassword>(
+      () => _i298.UpdatePassword(gh<_i948.AuthRepository>()),
     );
     gh.factory<_i719.VerifyEmailOtp>(
       () => _i719.VerifyEmailOtp(gh<_i948.AuthRepository>()),
@@ -911,8 +913,19 @@ extension GetItInjectableX on _i174.GetIt {
       ),
     );
     gh.factory<_i659.AuthCubit>(
-      () =>
-          _i659.AuthCubit(gh<_i180.SendEmailOtp>(), gh<_i719.VerifyEmailOtp>()),
+      () => _i659.AuthCubit(
+        gh<_i180.SendEmailOtp>(),
+        gh<_i719.VerifyEmailOtp>(),
+        gh<_i417.SignInWithPassword>(),
+        gh<_i298.UpdatePassword>(),
+      ),
+    );
+    gh.factory<_i544.ProfileCompletionCubit>(
+      () => _i544.ProfileCompletionCubit(
+        gh<_i91.GetMyProfile>(),
+        gh<_i127.SaveMyProfile>(),
+        gh<_i298.UpdatePassword>(),
+      ),
     );
     gh.factory<_i181.SettingsCubit>(
       () => _i181.SettingsCubit(

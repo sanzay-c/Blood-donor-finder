@@ -7,10 +7,9 @@ import 'package:blood_donor_finder/features/auth/domain/repositories/auth_reposi
 import 'package:blood_donor_finder/features/auth/domain/repositories/profile_repository.dart';
 import 'package:fpdart/fpdart.dart';
 
-/// In-memory state shared by the dev-only dummy auth repositories.
+/// In-memory state shared by dev-only mock repositories and auth tests.
 ///
-/// This is registered only for debug builds of the `dev` flavor. It never
-/// talks to Supabase and must not be used in production.
+/// It never talks to Supabase and must not be used for real authentication.
 class DevDummyBackend {
   final StreamController<AppUser?> _authChanges =
       StreamController<AppUser?>.broadcast();
@@ -46,7 +45,7 @@ class DevDummyBackend {
   Future<void> dispose() => _authChanges.close();
 }
 
-/// Dev-only auth repository: any valid email + any 6-digit code signs in.
+/// Test-only auth repository: any valid email + any 6-digit code signs in.
 class DevDummyAuthRepository implements AuthRepository {
   const DevDummyAuthRepository(this._backend);
 
@@ -55,7 +54,25 @@ class DevDummyAuthRepository implements AuthRepository {
   final DevDummyBackend _backend;
 
   @override
-  Future<Either<Failure, Unit>> sendEmailOtp(String email) async {
+  Future<Either<Failure, Unit>> sendEmailOtp(
+    String email, {
+    bool shouldCreateUser = true,
+  }) async {
+    return const Right(unit);
+  }
+
+  @override
+  Future<Either<Failure, AppUser>> signInWithPassword({
+    required String email,
+    required String password,
+  }) async {
+    final user = AppUser(id: userId, email: email);
+    _backend.signIn(user);
+    return Right(user);
+  }
+
+  @override
+  Future<Either<Failure, Unit>> updatePassword(String password) async {
     return const Right(unit);
   }
 

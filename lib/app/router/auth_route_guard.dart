@@ -7,6 +7,7 @@ abstract final class AuthRouteGuard {
     required String path,
     required SessionState session,
     bool isPhoneEdit = false,
+    bool isSignUp = false,
   }) {
     if (session is SessionAuthenticated && session.profile.isSuspended) {
       if (path == AppRoutes.accountSuspendedPath ||
@@ -19,6 +20,9 @@ abstract final class AuthRouteGuard {
     if (path == AppRoutes.splashPath) {
       return null;
     }
+    if (path == AppRoutes.passwordResetPath) {
+      return null;
+    }
 
     return switch (session) {
       SessionLoading() || SessionFailure() => null,
@@ -27,6 +31,7 @@ abstract final class AuthRouteGuard {
         path,
         isProfileComplete: isProfileComplete,
         isPhoneEdit: isPhoneEdit,
+        isSignUp: isSignUp,
       ),
     };
   }
@@ -64,10 +69,14 @@ abstract final class AuthRouteGuard {
     String path, {
     required bool isProfileComplete,
     required bool isPhoneEdit,
+    required bool isSignUp,
   }) {
     if (!isProfileComplete) {
-      return path == AppRoutes.completeProfilePath
-          ? null
+      if (path == AppRoutes.completeProfilePath) {
+        return null;
+      }
+      return isSignUp
+          ? '${AppRoutes.completeProfilePath}?mode=signup'
           : AppRoutes.completeProfilePath;
     }
 

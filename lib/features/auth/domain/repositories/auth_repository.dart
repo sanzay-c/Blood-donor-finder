@@ -5,13 +5,23 @@ import 'package:fpdart/fpdart.dart';
 /// Authentication operations backed by Supabase Auth.
 abstract interface class AuthRepository {
   /// Sends a 6-digit email OTP, creating the account if needed.
-  Future<Either<Failure, Unit>> sendEmailOtp(String email);
+  Future<Either<Failure, Unit>> sendEmailOtp(
+    String email, {
+    bool shouldCreateUser = true,
+  });
 
   /// Verifies the email OTP and returns the signed-in user.
   Future<Either<Failure, AppUser>> verifyEmailOtp({
     required String email,
     required String token,
   });
+
+  Future<Either<Failure, AppUser>> signInWithPassword({
+    required String email,
+    required String password,
+  });
+
+  Future<Either<Failure, Unit>> updatePassword(String password);
 
   /// Signs the current user out of this device.
   Future<Either<Failure, Unit>> signOut();

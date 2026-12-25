@@ -120,6 +120,71 @@ class AppLocalizationsNe extends AppLocalizations {
       'आफ्नो इमेल हाल्नुहोस्, हामी ६ अङ्कको प्रमाणीकरण कोड पठाउनेछौं।';
 
   @override
+  String get authPasswordLoginSubtitle =>
+      'तपाईंले सेट गर्नुभएको इमेल र पासवर्ड प्रयोग गरेर लगइन गर्नुहोस्।';
+
+  @override
+  String get authSignIn => 'लगइन गर्नुहोस्';
+
+  @override
+  String get authSignUpTitle => 'खाता बनाउनुहोस्';
+
+  @override
+  String get authSignUpSubtitle =>
+      'इमेल प्रमाणित गरेपछि नाम, फोन नम्बर र पासवर्ड राख्नुहोस्।';
+
+  @override
+  String get authCreateAccount => 'नयाँ हुनुहुन्छ? खाता बनाउनुहोस्';
+
+  @override
+  String get authAlreadyHaveAccount => 'पहिले नै खाता छ? लगइन गर्नुहोस्';
+
+  @override
+  String get authPasswordLabel => 'पासवर्ड';
+
+  @override
+  String get authPasswordHint => 'कम्तीमा ८ अक्षर';
+
+  @override
+  String get authConfirmPasswordLabel => 'पासवर्ड पुष्टि गर्नुहोस्';
+
+  @override
+  String get authConfirmPasswordHint => 'फेरि पासवर्ड लेख्नुहोस्';
+
+  @override
+  String get authForgotPassword => 'पासवर्ड बिर्सनुभयो वा सेट गर्न बाँकी छ?';
+
+  @override
+  String get authSetPassword => 'पासवर्ड सेट गर्नुहोस्';
+
+  @override
+  String get authPasswordUpdated => 'तपाईंको पासवर्ड परिवर्तन भयो।';
+
+  @override
+  String get authResetEmailSubtitle =>
+      'आफ्नो खाताको इमेल लेख्नुहोस्। पहिचान पुष्टि र पासवर्ड सेट गर्न कोड पठाइनेछ।';
+
+  @override
+  String get authResetCodeSubtitle =>
+      'तपाईंको इमेलमा पठाइएको ६ अङ्कको कोड लेख्नुहोस्।';
+
+  @override
+  String get authResetPasswordSubtitle =>
+      'आफ्नो खाताका लागि नयाँ पासवर्ड छान्नुहोस्।';
+
+  @override
+  String get authPasswordRequired => 'पासवर्ड लेख्नुहोस्।';
+
+  @override
+  String get authPasswordTooShort => 'पासवर्ड कम्तीमा ८ अक्षरको हुनुपर्छ।';
+
+  @override
+  String get authPasswordMismatch => 'दुवै पासवर्ड मिलेनन्।';
+
+  @override
+  String get authInvalidCredentials => 'इमेल वा पासवर्ड गलत छ।';
+
+  @override
   String get emailLabel => 'इमेल ठेगाना';
 
   @override

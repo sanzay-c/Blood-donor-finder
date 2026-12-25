@@ -19,23 +19,29 @@ import 'package:go_router/go_router.dart';
 
 /// OTP verification screen matching Stitch `05. OTP Verification`.
 class OtpVerificationPage extends StatelessWidget {
-  const OtpVerificationPage({required this.email, super.key});
+  const OtpVerificationPage({
+    required this.email,
+    this.isSignUp = false,
+    super.key,
+  });
 
   final String email;
+  final bool isSignUp;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<AuthCubit>(
       create: (_) => getIt<AuthCubit>(),
-      child: _OtpVerificationView(email: email),
+      child: _OtpVerificationView(email: email, isSignUp: isSignUp),
     );
   }
 }
 
 class _OtpVerificationView extends StatefulWidget {
-  const _OtpVerificationView({required this.email});
+  const _OtpVerificationView({required this.email, required this.isSignUp});
 
   final String email;
+  final bool isSignUp;
 
   @override
   State<_OtpVerificationView> createState() => _OtpVerificationViewState();
@@ -132,7 +138,15 @@ class _OtpVerificationViewState extends State<_OtpVerificationView> {
         return;
       }
       _sessionHandled = true;
-      unawaited(context.read<SessionCubit>().handleSignedIn(state.user));
+      unawaited(() async {
+        await context.read<SessionCubit>().handleSignedIn(state.user);
+        if (mounted && widget.isSignUp) {
+          context.goNamed(
+            AppRoutes.completeProfileName,
+            queryParameters: const {'mode': 'signup'},
+          );
+        }
+      }());
     }
   }
 
